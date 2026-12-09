@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Catalogues Sono ESEO</title>
+<meta name="claude:search" content="Outil de gestion et de génération des catalogues matériel de Sono ESEO, association étudiante de sonorisation et d'éclairage. On y compose plusieurs versions du catalogue en cochant les références, en modifiant fiches, photos, tarifs, sections et couverture, avec un aperçu page par page et un export PDF. Barre sombre, couvertures photo et pages au style du catalogue imprimé, comme un éditeur de brochure ou un configurateur de catalogue.">
+<style>
+/* VOICE   work: a production tool for the association's catalogue, precise and calm
+   IDEA    the backstage regie: dark top bar like a console, white work surfaces, blue as the "live" signal
+   PICTURE the catalogues themselves: real covers on the home screen, real pages in the preview
+   COLOUR  ink #0d1115 bar, white / #f3f5f8 surfaces, Sono ESEO blue #209fe8, amber for warnings
+   TYPE    Anton for names and numbers (as in the printed catalogue) + Inter for everything else
+   LAYOUT  bar, then the working list or grid full width; editors open as a side drawer; stacks below 700px */
+:root { color-scheme: light dark;
+  --bg: light-dark(#f3f5f8, #0b0f13); --surface: light-dark(#ffffff, #151b22); --surface-2: light-dark(#f6f8fa, #1b232c);
+  --line: light-dark(#dfe4ea, #26303a); --ink: light-dark(#141a21, #e8edf2); --muted: light-dark(#5b6673, #98a4b1);
+  --brand: #209fe8; --brand-ink: light-dark(#0b6fae, #6cc3f5); --brand-soft: light-dark(#e3f2fc, #10324a);
+  --warn: light-dark(#9a5800, #f0b45a); --warn-soft: light-dark(#fff3df, #3a2a10); --danger: light-dark(#b42318, #ff8a80);
+  --ok: light-dark(#17803d, #6bd38f); --bar: #0d1115; --r: 10px; }
+:root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 Inter, system-ui, sans-serif; overflow-x: clip; }
+button, input, select, textarea { font: inherit; color: inherit; }
+img { max-width: 100%; }
+a { color: var(--brand-ink); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* barre du haut */
+.top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 18px; padding: 10px max(2vw, 16px); background: var(--bar); color: #e9eef3; }
+.top .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.top .brand img { height: 26px; width: auto; }
+.top .brand span { font: 400 19px/1 Anton, Impact, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { flex: none; color: #c8d2dc; text-decoration: none; padding: 8px 12px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+.top nav a[aria-current] { background: #1d2731; color: #fff; }
+.top .status { margin-left: auto; font-size: 13px; color: #9aa6b2; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.top .status i { width: 8px; height: 8px; border-radius: 50%; background: #4b5662; }
+.top .status.ok i { background: #3fbf73; } .top .status.busy i { background: var(--brand); } .top .status.local i, .top .status.ro i { background: #f0b45a; }
+@media (max-width: 640px) { .top .brand span { display: none; } .top .status b { display: none; } }
+
+.band { padding: clamp(18px, 3vw, 34px) max(2.5vw, 16px); max-width: 1320px; margin: 0 auto; }
+h1.big { font: 400 clamp(32px, 4.4vw, 48px)/1.02 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; margin: 0; }
+.lede { color: var(--muted); max-width: 68ch; margin: 8px 0 0; font-size: 16px; }
+
+/* boutons et champs */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { border-color: var(--brand); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn.primary:hover { background: #148bd0; }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--danger); }
+.btn.sm { min-height: 34px; padding: 5px 12px; font-size: 13px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.ib { width: 34px; height: 34px; display: inline-grid; place-items: center; border-radius: 8px; border: 1px solid transparent; background: transparent; cursor: pointer; color: var(--muted); padding: 0; }
+.ib:hover { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+.ib[disabled] { opacity: .3; cursor: default; }
+.ib svg, .btn svg { width: 18px; height: 18px; }
+label.f { display: grid; gap: 5px; font-size: 13px; font-weight: 600; color: var(--muted); }
+label.f input, label.f select, label.f textarea { font-weight: 400; color: var(--ink); }
+label.f > span { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+input[type=text], input[type=number], input[type=url], input[type=search], select, textarea {
+  width: 100%; font-size: 16px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+textarea { resize: vertical; min-height: 84px; line-height: 1.45; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent); }
+.chk { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; font-weight: 500; color: var(--ink); font-size: 14px; }
+.chk input { width: 20px; height: 20px; accent-color: var(--brand); margin: 0; flex: none; }
+.mod { font-size: 11px; font-weight: 700; color: var(--brand-ink); background: var(--brand-soft); border-radius: 999px; padding: 2px 8px; display: inline-flex; align-items: center; gap: 4px; }
+.mod button { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; font: inherit; text-decoration: underline; }
+.badge { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; white-space: nowrap; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.badge.blue { background: var(--brand-soft); color: var(--brand-ink); border-color: transparent; }
+.badge.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.notice { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r); background: var(--brand-soft); color: var(--ink); font-size: 14px; }
+.notice.warn { background: var(--warn-soft); }
+
+/* accueil : les catalogues */
+.home-head { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+.home-head .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 18px; }
+.cat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; }
+.cat-card .cover { position: relative; aspect-ratio: 210 / 150; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px 18px; text-decoration: none; color: #fff;
+  background: #0d1115 var(--img) center 40% / cover no-repeat; }
+.cat-card .cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,17,21,.2), rgba(13,17,21,.15) 35%, rgba(13,17,21,.88)); }
+.cat-card .cover > * { position: relative; }
+.cat-card .cover img { position: absolute; top: 14px; left: 16px; height: 20px; width: auto; }
+.cat-card .cover .l1, .cat-card .cover .l2 { font: 400 30px/1 Anton, Impact, sans-serif; text-transform: uppercase; }
+.cat-card .cover .l2 { color: var(--brand); }
+.cat-card .cover .cl { margin-top: 8px; font-size: 12px; font-weight: 700; color: #dfe7ee; border-left: 3px solid var(--brand); padding-left: 8px; }
+.cat-card .meta { padding: 14px 18px 6px; }
+.cat-card h2 { margin: 0; font-size: 18px; line-height: 1.25; }
+.cat-card .meta p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.cat-card .nums { color: var(--ink) !important; font-size: 14px; }
+.cat-card .nums b { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 17px; letter-spacing: .02em; }
+.cat-card .row-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 18px 16px; align-items: center; }
+.cat-card .row-actions .push { margin-left: auto; }
+.cat-card.new { border-style: dashed; display: grid; place-items: center; min-height: 260px; text-align: center; padding: 24px; cursor: pointer; background: transparent; }
+.cat-card.new b { display: block; font: 400 24px/1.1 Anton, Impact, sans-serif; text-transform: uppercase; margin-bottom: 6px; }
+
+/* en-tête d'un catalogue et onglets */
+.cat-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; padding-bottom: 14px; }
+.crumb { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.crumb a { color: var(--muted); }
+input.cat-name[type=text] { font: 400 clamp(28px, 3.6vw, 42px)/1.05 Anton, Impact, sans-serif; text-transform: uppercase; border: 1px solid transparent; background: transparent; padding: 2px 6px; margin-left: -7px; border-radius: 8px; width: 100%; }
+input.cat-name[type=text]:hover, input.cat-name[type=text]:focus { border-color: var(--line); background: var(--surface); }
+.cat-stats { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 14px; margin-top: 4px; }
+.cat-stats b { color: var(--ink); font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: .02em; margin-right: 3px; }
+.cat-head .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.tabs { position: sticky; top: 52px; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tabs .in { max-width: 1320px; margin: 0 auto; padding: 0 max(2.5vw, 16px); display: flex; gap: 2px; overflow-x: auto; }
+.tabs button { flex: none; border: 0; background: none; padding: 13px 14px 11px; font-weight: 650; font-size: 14.5px; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+.tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--brand); }
+.tabs button small { font-weight: 600; color: var(--muted); margin-left: 4px; }
+@media (max-width: 760px) { .cat-head { grid-template-columns: 1fr; } .cat-head .actions { justify-content: flex-start; } }
+
+/* liste des produits */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.toolbar input[type=search] { flex: 1 1 260px; max-width: 420px; }
+.seg { max-width: 100%; overflow-x: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+.seg button { flex: none; border: 0; background: none; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+.sec-block { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 16px; overflow: hidden; }
+.sec-block.off { opacity: .72; }
+.sec-top { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.sec-top .num { font: 400 22px/1 Anton, Impact, sans-serif; color: var(--brand); width: 30px; }
+.sec-top h2 { margin: 0; font-size: 17px; flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.sec-top h2 small { font-size: 13px; color: var(--muted); font-weight: 600; }
+.grp-top { display: flex; align-items: center; gap: 10px; padding: 9px 14px 7px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--muted); text-transform: none; }
+.grp-top:first-child { border-top: 0; }
+.grp-top span { flex: 1; }
+.prow { display: grid; grid-template-columns: 26px 54px minmax(0, 1fr) auto 168px 44px auto; gap: 12px; align-items: center; padding: 8px 14px; border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.prow.off .pinfo, .prow.off .pthumb, .prow.off .pprice { opacity: .5; }
+.pthumb { width: 54px; height: 54px; border-radius: 8px; background: #f2f4f7; display: grid; place-items: center; overflow: hidden; }
+.pthumb img { max-width: 92%; max-height: 92%; object-fit: contain; mix-blend-mode: multiply; }
+.pinfo b { display: block; font-size: 15px; line-height: 1.3; }
+.pinfo small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.pinfo .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.pprice { font: 400 17px/1 Anton, Impact, sans-serif; letter-spacing: .02em; white-space: nowrap; text-align: right; }
+.pprice small { font: 600 11px Inter, sans-serif; color: var(--muted); }
+.prow select { font-size: 14px; padding: 6px 8px; }
+.ppage { font-size: 12px; color: var(--muted); text-align: center; white-space: nowrap; }
+.ppage b { display: block; color: var(--ink); font: 400 16px/1 Anton, Impact, sans-serif; }
+.pacts { display: flex; gap: 2px; }
+@media (max-width: 860px) {
+  .prow { grid-template-columns: 26px 48px minmax(0, 1fr) auto; grid-template-areas: "c t i p" ". . s s" ". . a a"; row-gap: 6px; }
+  .prow > :nth-child(1) { grid-area: c; } .prow > :nth-child(2) { grid-area: t; } .prow > :nth-child(3) { grid-area: i; } .prow > :nth-child(4) { grid-area: p; }
+  .prow > :nth-child(5) { grid-area: s; } .prow > :nth-child(6) { display: none; } .prow > :nth-child(7) { grid-area: a; }
+  .pthumb { width: 48px; height: 48px; }
+}
+.empty-note { padding: 18px; color: var(--muted); text-align: center; }
+
+/* tiroir d'édition */
+.scrim { position: fixed; inset: 0; background: rgba(8,12,16,.48); z-index: 40; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--surface); z-index: 41; display: grid; grid-template-rows: auto auto 1fr auto; box-shadow: -10px 0 30px rgba(0,0,0,.25); }
+.drawer header { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.drawer header .pthumb { width: 56px; height: 56px; }
+.drawer header h2 { margin: 0; font-size: 18px; line-height: 1.25; flex: 1; }
+.drawer .scope { padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); display: grid; gap: 8px; font-size: 13px; }
+.drawer .body { overflow-y: auto; padding: 16px; display: grid; gap: 16px; align-content: start; }
+.drawer footer { padding: 12px 16px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .two, .three { grid-template-columns: 1fr; } }
+.specrow { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr) auto; gap: 6px; margin-bottom: 6px; align-items: center; }
+.specrow .ib { width: 30px; height: 30px; }
+.photo-edit { display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center; }
+.photo-edit .pv { width: 130px; height: 110px; border-radius: 10px; background: #f2f4f7; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); }
+.photo-edit .pv img { max-width: 92%; max-height: 92%; object-fit: contain; }
+.photo-edit .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.photo-edit small { color: var(--muted); display: block; margin-top: 6px; }
+fieldset.box { border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px 14px; margin: 0; display: grid; gap: 12px; }
+fieldset.box legend { font-weight: 700; font-size: 13px; padding: 0 6px; color: var(--ink); }
+
+/* modales */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(8,12,16,.55); }
+.modal .card { width: min(720px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--surface); border-radius: 16px; padding: 22px; display: grid; gap: 16px; }
+.modal .card.wide { width: min(1100px, 100%); }
+.modal h2 { margin: 0; font: 400 26px/1.1 Anton, Impact, sans-serif; text-transform: uppercase; }
+.modal .foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.choice { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.choice label { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; display: grid; gap: 4px; }
+.choice label:has(input:checked) { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand) inset; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice b { font-size: 15px; } .choice span { font-size: 13px; color: var(--muted); }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.pgrid button { border: 2px solid transparent; border-radius: 10px; padding: 0; overflow: hidden; cursor: pointer; background: #f2f4f7; aspect-ratio: 4 / 3; display: grid; place-items: center; position: relative; }
+.pgrid button img { width: 100%; height: 100%; object-fit: cover; }
+.pgrid.prod button img { object-fit: contain; width: 90%; height: 90%; mix-blend-mode: multiply; }
+.pgrid button[aria-pressed=true] { border-color: var(--brand); }
+.pgrid button small { position: absolute; left: 6px; bottom: 6px; right: 6px; font-size: 11px; color: #fff; background: rgba(13,17,21,.7); border-radius: 4px; padding: 1px 5px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.progress { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+.progress i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .2s; }
+ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+
+/* sections */
+.secedit { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+.secedit > .sec-top { border-bottom: 0; }
+.secedit[open] > .sec-top { border-bottom: 1px solid var(--line); }
+.secedit .inner { padding: 16px; display: grid; gap: 14px; }
+.hero-pick { display: grid; grid-template-columns: 180px 1fr; gap: 14px; align-items: center; }
+.hero-pick .pv { width: 180px; aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; background: #0d1115; }
+.hero-pick .pv img { width: 100%; height: 100%; object-fit: cover; }
+.hero-pick .btn { justify-self: start; }
+@media (max-width: 520px) { .hero-pick, .photo-edit { grid-template-columns: 1fr; } }
+.glist { display: grid; gap: 6px; }
+.glist .g { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
+.glist .g small { color: var(--muted); white-space: nowrap; font-size: 13px; }
+
+/* couverture et pages */
+.pages-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .pages-layout { grid-template-columns: 1fr; } }
+.cover-pv { position: sticky; top: 120px; }
+.cover-host { width: 100%; aspect-ratio: 210 / 297; border-radius: 6px; overflow: hidden; background: #0d1115; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.opts { display: grid; gap: 18px; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px 16px; }
+.swatches { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.swatches input[type=color] { width: 44px; height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--surface); }
+
+/* aperçu */
+.pv-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.pv-bar input[type=range] { width: 160px; accent-color: var(--brand); }
+.pv-wrap { background: #2b3138; border-radius: 14px; padding: 24px 10px; overflow: auto; min-height: 60vh; }
+.pv-host { margin: 0 auto; }
+.warns { display: grid; gap: 6px; margin: 0 0 14px; padding: 12px 14px; border-radius: var(--r); background: var(--warn-soft); font-size: 14px; }
+.warns.okay { background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+.warns ul { margin: 0; padding-left: 18px; }
+.warns button { border: 0; background: none; color: var(--brand-ink); text-decoration: underline; cursor: pointer; padding: 0; font: inherit; }
+.loading { display: grid; place-items: center; gap: 12px; padding: 80px 16px; color: var(--muted); text-align: center; }
+.loading .progress { width: min(320px, 80vw); }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(8,12,16,.9); display: grid; grid-template-columns: auto 1fr auto; align-items: center; justify-items: center; }
+.lightbox .lb-host { max-height: 100vh; overflow: auto; padding: 16px 0; }
+.lightbox .ib { color: #fff; width: 48px; height: 48px; margin: 8px; }
+.lightbox .ib:hover { background: #222a33; }
+.lightbox .close { position: absolute; top: 8px; right: 8px; }
+
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 70; background: #0d1115; color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.3); max-width: min(560px, calc(100vw - 32px)); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#catalogues"><img src="assets/logo/logo_white.png" alt="Sono ESEO"><span>Catalogues</span></a>
+  <nav aria-label="Navigation"><a href="#catalogues" data-v="home">Catalogues</a><a href="#bibliotheque" data-v="lib">Bibliothèque</a></nav>
+  <div class="status busy" id="status" role="status"><i></i><b>Chargement…</b></div>
+</header>
+<main id="view"><div class="loading"><b style="font:400 28px/1 Anton, Impact, sans-serif;text-transform:uppercase;color:var(--ink)">Catalogues Sono ESEO</b><span id="bootmsg">Chargement de la base produits…</span></div></main>
+<div id="drawer"></div>
+<div id="modal"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+/* =====================================================================
+   Moteur de mise en page du catalogue Sono ESEO (portage du gabarit
+   d'origine). renderCatalogue() renvoie le HTML de toutes les pages ;
+   fitPages() ajuste le texte des fiches une fois les pages dans le DOM.
+   ===================================================================== */
+const Render = (() => {
+  const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
+  const UNITS = "W|kW|kg|g|mm|cm|m|m²|dB|Hz|kHz|V|A|VA|°|%|€|lux|t|Ω|s|min|h|Mpx|kpps|personnes";
+  const reUnit = new RegExp(`(\\d) (?=(?:${UNITS})(?![\\p{L}\\p{N}]))`, "gu");
+  // espaces insécables à la française (sur du texte déjà échappé)
+  function nb(t) {
+    return t.replace(/ ([:;!?»])/g, " $1").replace(/« /g, "« ")
+      .replace(reUnit, "$1 ").replace(/(\d) (\d{3})(?!\d)/g, "$1 $2");
+  }
+  const txt = (s) => nb(esc(s));
+  // texte riche : seul le gras <b> est conservé
+  const rich = (s) => nb(esc(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>"));
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const NUM_FR = ["zéro", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze",
+    "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf", "vingt"];
+  const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const plural = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+
+  function fmtPrice(p) {
+    if (p.price === null || p.price === undefined || p.price === "") return { main: "Sur devis", unit: "" };
+    const v = Number(p.price);
+    if (!isFinite(v)) return { main: String(p.price), unit: "" };
+    const s = Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ",");
+    return { main: `${s.replace(/\B(?=(\d{3})+(?!\d))/g, " ")} €`, unit: p.unit ? ` ${p.unit}` : "" };
+  }
+
+  function specIcon(label) {
+    const l = label.toLowerCase();
+    const T = [[["amplif", "puissance", "consommation", "lampe", "source", "alimentation"], "bolt"],
+      [["pression", "spl", "sensibilit"], "volume"], [["bande", "réponse", "rafra"], "wave"],
+      [["dispersion", "couverture", "faisceau", "zoom", "angle", "éclairement"], "angle"],
+      [["dimension"], "ruler"], [["poids"], "weight"], [["accroche"], "link"], [["haut-parleur"], "speaker"],
+      [["entrée", "sortie", "voies", "faders", "groupes", "interface", "réseau", "restitution", "écran", "encodeur", "capacité"], "sliders"]];
+    for (const [keys, ic] of T) if (keys.some((k) => l.includes(k))) return ic;
+    return "dot";
+  }
+
+  /* ------------------------------------------------------- pagination */
+  const CAP = { demi: 2, tiers: 3, quart: 4, sixieme: 6 };
+  const LAY = { demi: "duo", tiers: "trio", quart: "quad", sixieme: "six" };
+
+  function packGroup(items) {
+    const out = [];
+    let i = 0;
+    while (i < items.length) {
+      const it = items[i];
+      if (it.size === "une") { out.push({ layout: "feature", prods: [it.p] }); i++; continue; }
+      if (it.size === "une2") {
+        const extra = items.slice(i + 1, i + 3).map((e) => e.p);
+        out.push({ layout: extra.length ? "feature2" : "feature", prods: [it.p, ...extra] });
+        i += 1 + extra.length; continue;
+      }
+      let j = i;
+      while (j < items.length && items[j].size === it.size) j++;
+      const run = items.slice(i, j).map((e) => e.p);
+      const cap = CAP[it.size] || 3;
+      for (let k = 0; k < run.length; k += cap) out.push({ layout: LAY[it.size] || "trio", prods: run.slice(k, k + cap) });
+      i = j;
+    }
+    return out;
+  }
+
+  /* Paginate : ctx = { cat, prod(id) -> produit effectif, base } */
+  function paginate(ctx) {
+    const { cat, base } = ctx;
+    const o = cat.options || {};
+    const show = (k) => !o.pages || o.pages[k] !== false;
+    const pages = [];
+    const add = (kind, kw = {}) => { const pg = { kind, no: pages.length + 1, dark: false, ...kw }; pages.push(pg); return pg; };
+    const prodPage = {};
+
+    add("cover", { dark: true });
+    const toc = show("toc") ? add("toc", { dark: true }) : null;
+    const about = show("about") ? add("about") : null;
+    const domains = show("domains") ? add("domains", { dark: true }) : null;
+    const exp = show("exp") ? add("exp") : null;
+
+    const secs = [];
+    for (const s of cat.sections) {
+      if (s.include === false) continue;
+      const groups = [];
+      for (const g of s.groups || []) {
+        const items = (g.items || []).filter((x) => x.on && ctx.prod(x.id)).map((x) => ({ p: ctx.prod(x.id), size: x.size || "tiers" }));
+        if (items.length) groups.push({ name: g.name, items });
+      }
+      if (!groups.length) continue;
+      secs.push({ ...s, groups });
+    }
+    const nSec = secs.length;
+    secs.forEach((s, idx) => {
+      s.idx = idx; s.num = pad2(idx + 1);
+      s.count = s.groups.reduce((a, g) => a + g.items.length, 0);
+      s.tabTop = 34 + idx * Math.min(21, nSec > 1 ? 205 / (nSec - 1) : 21);
+      const intro = add("sintro", { section: s, dark: true });
+      s.firstPage = intro.no;
+      if (s.guide && s.showGuide !== false && base.guides[s.guide]) add("guide", { section: s, guide: base.guides[s.guide] });
+      for (const g of s.groups) {
+        for (const pk of packGroup(g.items)) {
+          const pg = add("products", { section: s, group: g.name, layout: pk.layout, prods: pk.prods });
+          for (const p of pk.prods) { prodPage[p.id] = pg.no; p._sec = s; }
+        }
+      }
+      s.lastPage = pages[pages.length - 1].no;
+    });
+
+    // configurations types : celles dont tous les produits sont présents (mode auto) ou la liste choisie
+    let cfgs = [];
+    if (show("configs")) {
+      const mode = o.configs || "auto";
+      const list = base.configs.filter((c) => (mode === "auto" ? c.items.every(([id]) => prodPage[id]) : (mode.includes ? mode.includes(c.id) : false)));
+      cfgs = list.map((c, n) => ({ no: n + 1, title: c.title, sub: c.sub, entries: c.items.map(([id, role]) => ({ p: ctx.prod(id), role, page: prodPage[id] })).filter((e) => e.p) }));
+    }
+    const cfgPages = [];
+    for (let k = 0; k < cfgs.length; k += 2) cfgPages.push(add("configs", { configs: cfgs.slice(k, k + 2), first: k === 0, total: cfgs.length }));
+    const presta = show("presta") ? add("presta") : null;
+    const mosaic = show("mosaic") ? add("mosaic", { dark: true }) : null;
+    const infos = show("infos") ? add("infos") : null;
+    const index = show("index") && Object.keys(prodPage).length ? add("index") : null;
+    // complément pour un livret (nombre de pages multiple de 4)
+    const hasBack = show("back");
+    if (o.pad4 !== false) {
+      let n = pages.length + (hasBack ? 1 : 0);
+      while (n % 4) { add("notes"); n++; }
+    }
+    const back = hasBack ? add("back", { dark: true }) : null;
+
+    const E = base.editorial;
+    const front = [];
+    if (about) front.push({ no: about.no, ey: "Découvrir", t: "Qui sommes-nous ?", m: "L'association Sono ESEO", img: E.photos.team });
+    if (domains) front.push({ no: domains.no, ey: "Découvrir", t: "Nos domaines d'intervention", m: "Location, conseil, prestations", img: E.domaines[0][1] });
+    if (exp) front.push({ no: exp.no, ey: "Découvrir", t: "Ils nous ont fait confiance", m: "Événements et artistes", img: E.expPhotos[0] });
+    const mid = secs.map((s) => ({ no: s.firstPage, ey: `Section ${s.num}`, t: s.title, m: `${plural(s.count, "référence")} · ${s.groups.map((g) => g.name).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3).join(", ")}`, img: s.hero, sec: true }));
+    const backE = [];
+    if (cfgPages.length) backE.push({ no: cfgPages[0].no, ey: "Pratique", t: "Nos configurations types", m: `${plural(cfgs.length, "exemple")} d'installation`, img: E.photos.configs });
+    if (presta) backE.push({ no: presta.no, ey: "Pratique", t: "Nos prestations", m: "Son, lumière, vidéo clés en main", img: E.photos.presta1 });
+    if (infos) backE.push({ no: infos.no, ey: "Pratique", t: "Infos pratiques", m: "Conditions de location", img: E.photos.infos });
+    if (index) backE.push({ no: index.no, ey: "Pratique", t: "Index des références", m: "Toutes les fiches de A à Z", type: "az" });
+    if (back) backE.push({ no: back.no, ey: "Pratique", t: "Contact", m: "Devis et renseignements", type: "logo" });
+
+    return { pages, secs, toc: [...front, ...mid, ...backE], prodPage, cfgs, nRefs: Object.keys(prodPage).length };
+  }
+
+  /* ---------------------------------------------------------- rendu */
+  function renderCatalogue(ctx, A) {
+    const { cat, base } = ctx;
+    const o = cat.options || {};
+    const cv = cat.cover || {};
+    const E = base.editorial;
+    const I = (n) => base.icons[n] || "";
+    const P = paginate(ctx);
+    const nRefs = P.nRefs;
+    const showPrice = o.prices !== false;
+    const fillers = (E.fillers || []).slice();
+    const photoLabel = (path) => (base.photos.find((x) => x.path === path) || {}).label || "";
+    let fillN = 0;
+    const filler = (span = "") => {
+      if (o.fillers === false) return `<div class="empty"${span}></div>`;
+      const ph = fillers[fillN++ % fillers.length];
+      return `<figure class="filler"${span}><img src="${A(ph)}" alt=""><figcaption>${esc(photoLabel(ph))}</figcaption></figure>`;
+    };
+    const priceNote = o.priceNote ?? `Tarifs indicatifs relevés sur sonoeseo.com le ${E.dateReleve}.`;
+
+    const runhead = (pg) => `<div class="runhead"><img src="${A("logo/" + (pg.dark ? "icon_white.png" : "icon_dark.png"))}" alt="">` +
+      `<span>Sono ESEO</span><span class="sep"></span><span>${esc(o.runTitle || "Catalogue matériel")}</span>` +
+      (pg.section ? `<span class="sec"><i></i>${pg.section.num} · ${esc(pg.section.title)}</span>` : "") + `</div>`;
+    const folio = (pg) => `<div class="folio"><span class="num">${pad2(pg.no)}</span><a href="${esc(E.site)}">sonoeseo.com</a></div>`;
+    const thumbtab = (pg) => (pg.section ? `<div class="thumbtab" style="top: calc(var(--bleed) + ${pg.section.tabTop.toFixed(1)}mm)"></div>` : "");
+    const imgMax = (p) => {
+      const w = p.imgW || 900, h = p.imgH || 900;
+      return `max-width: min(100%, ${(w / 150 * 25.4).toFixed(1)}mm); max-height: min(100%, ${(h / 150 * 25.4).toFixed(1)}mm)`;
+    };
+    const pimg = (p) => (p.img ? `<img src="${A(p.img)}" alt="${esc(p.name)}" style="${imgMax(p)}">` : `<div class="noimg">${I("photo")}</div>`);
+    const priceHtml = (p) => {
+      if (p.avail === "hors_location") return `<span class="price off">Hors location</span>`;
+      if (!showPrice) return "";
+      const f = fmtPrice(p);
+      return `<span class="price">${esc(f.main)}${f.unit ? `<small>${esc(f.unit)}</small>` : ""}</span>` + (p.avail === "sur_demande" ? `<span class="avail">Sur demande</span>` : "");
+    };
+    const refLink = (p, long) => (p.url && /^https:\/\//.test(p.url)
+      ? `<a class="ref" href="${esc(p.url)}">${long ? "Voir la fiche sur sonoeseo.com" : `Réf. ${esc(p.ref || p.id)}`} ${I("ext")}</a>`
+      : (p.ref ? `<span class="ref">Réf. ${esc(p.ref)}</span>` : ""));
+    const eyebrow = (p) => `${p.brand ? esc(p.brand) + " · " : ""}${esc(p.kind)}`;
+
+    function card(p, lay) {
+      const specs = p.specs || [];
+      const uses = p.uses || [];
+      const one = specs.length < 3 || lay === "six" || (lay === "quad" && specs.length <= 4);
+      return `<article class="card" id="p${esc(p.id)}"><div class="media">${pimg(p)}</div><div class="body fit">` +
+        `<div class="eyebrow">${eyebrow(p)}</div><h3>${esc(p.name)}</h3>` +
+        (lay !== "six" || (p.intro || "").length < 120 ? `<p class="intro">${txt(p.intro)}</p>` : "") +
+        (specs.length ? `<dl class="specs${one ? " one" : ""}">${specs.slice(0, lay === "six" ? 3 : 12).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${txt(v)}</dd></div>`).join("")}</dl>` : "") +
+        (uses.length && lay !== "six" ? `<ul class="uses">${(lay === "quad" ? uses.slice(0, 3) : uses).map((u) => `<li>${I("check")}${esc(u)}</li>`).join("")}</ul>` : "") +
+        (p.note ? `<p class="note">${I("info")}${txt(p.note)}</p>` : "") +
+        `<div class="foot"><span class="left">${priceHtml(p)}</span>${refLink(p)}</div></div></article>`;
+    }
+
+    function featureTop(p) {
+      return `<div class="top"><div class="media"><span class="badge">À la une</span>${pimg(p)}</div><div class="info fit">` +
+        `<div class="eyebrow">${eyebrow(p)}</div><h3>${esc(p.name)}</h3><p class="intro">${txt(p.intro)}</p>` +
+        ((p.uses || []).length ? `<ul class="uses">${p.uses.map((u) => `<li>${I("check")}${esc(u)}</li>`).join("")}</ul>` : "") +
+        (p.note ? `<p class="note">${I("info")}${txt(p.note)}</p>` : "") +
+        `<div class="foot"><span class="left">${priceHtml(p)}</span>${refLink(p, true)}</div></div></div>` +
+        ((p.specs || []).length ? `<div class="specbox fit"><div class="h4">Caractéristiques techniques</div><dl class="sgrid">${p.specs.map(([k, v]) => `<div>${I(specIcon(k))}<dt>${esc(k)}</dt><dd>${txt(v)}</dd></div>`).join("")}</dl></div>` : `<div></div>`);
+    }
+
+    function productsBody(pg) {
+      const ps = pg.prods;
+      if (pg.layout === "feature") return `<div class="feature" id="p${esc(ps[0].id)}">${featureTop(ps[0])}</div>`;
+      if (pg.layout === "feature2") {
+        const under = ps.slice(1).map((p) => card(p, "quad")).join("") + (ps.length < 3 ? filler() : "");
+        return `<div class="feature compact" id="p${esc(ps[0].id)}">${featureTop(ps[0])}<div class="under l-quad">${under}</div></div>`;
+      }
+      let lay = pg.layout, n = ps.length;
+      if (lay === "six" && n <= 4) lay = n <= 2 ? "duo" : "quad";
+      const aside = lay === "duo" && n <= 2 ? ps.find((p) => p.aside && p.aside[1]) : null;
+      let cells = ps.map((p) => card(p, lay)).join("");
+      const capL = { duo: 2, trio: 3, quad: 4, six: 6 }[lay];
+      const free = capL - n;
+      if (free > 0 && !aside) {
+        if (lay === "trio" || lay === "duo") cells += filler(free > 1 ? ` style="grid-row: span ${free}"` : "");
+        else if (lay === "quad") cells += free === 1 ? filler() : free === 2 ? filler(' style="grid-column: span 2"') : filler() + filler(' style="grid-column: span 2"');
+        else if (lay === "six") cells += free === 1 ? filler() : filler(' style="grid-column: span 2"');
+      }
+      if (aside) {
+        cells += `<div class="callout">${I("ear")}<div><div class="h4">${esc(aside.aside[0])}</div><p>${rich(aside.aside[1])}</p></div></div>`;
+      }
+      return `<div class="plist l-${lay}${aside ? " with-callout" + (n === 1 ? " n1" : "") : ""}">${cells}</div>`;
+    }
+
+    const coverStrip = () => {
+      const top = P.secs.slice().sort((a, b) => b.count - a.count).slice(0, 6);
+      const labels = P.secs.filter((s) => top.includes(s)).map((s) => s.short || s.title);
+      return labels.map((l) => `<span>${esc(l)}</span>`).join("") + `<span>${plural(nRefs, "référence")}</span>`;
+    };
+    const statVal = (v) => v.replace("{refs}", nRefs).replace("{sections}", P.secs.length);
+
+    const out = [];
+    for (const pg of P.pages) {
+      const acc = o.accent || "#209fe8";
+      const cls = `page ${pg.kind} ${pg.no % 2 ? "odd" : "even"}${pg.dark ? " dark" : ""}`;
+      let h = "";
+      switch (pg.kind) {
+        case "cover": {
+          const photo = cv.photo || E.photos.cover;
+          h = `<img class="photo" src="${A(photo)}" alt=""><div class="shade"></div>` +
+            `<img class="logo" src="${A("logo/logo_white.png")}" alt="Sono ESEO">` +
+            `<div class="edition">Édition<br>${esc(cv.edition || "")}</div>` +
+            `<div class="titles"><div class="kicker">${esc(cv.kicker ?? "Association étudiante de l'ESEO · Angers")}</div>` +
+            `<h1 class="ctitle" aria-label="${esc((cv.line1 || "") + " " + (cv.line2 || ""))}">${esc(cv.line1 ?? "Catalogue")}<br><span>${esc(cv.line2 ?? "matériel")}</span></h1>` +
+            `<p class="tagline">${esc(cv.tagline ?? "Le matériel au service de vos événements.")}</p>` +
+            (cv.client ? `<div class="client"><small>Préparé pour</small><b>${esc(cv.client)}</b></div>` : "") + `</div>` +
+            `<div class="strip">${coverStrip()}</div>`;
+          break;
+        }
+        case "toc": {
+          const n = P.toc.length;
+          const rows = Math.ceil(n / 2);
+          const rh = Math.min(19, 205 / Math.max(rows, 1));
+          h = runhead(pg) + `<div class="inner"><div class="kicker" style="color: var(--brand)">Au programme</div>` +
+            `<h1 class="display" style="margin-top: 2mm">Sommaire</h1>` +
+            `<p class="toc-intro">${cap1(nSecWords(P.secs.length))} de matériel, ${plural(nRefs, "référence")}${base.guides && P.pages.some((x) => x.kind === "guide") ? ", des conseils pour bien choisir" : ""}${P.cfgs.length ? " et des configurations prêtes à l'emploi" : ""}.</p>` +
+            `<div class="toc-list" style="grid-template-rows: repeat(${rows}, ${rh.toFixed(2)}mm)">` +
+            P.toc.map((e) => `<a class="te${e.sec ? " sec" : ""}" href="#page${e.no}"><span class="pg">${pad2(e.no)}</span>` +
+              (e.img ? `<span class="th"><img src="${A(e.img)}" alt=""></span>` : `<span class="th type">${e.type === "az" ? "<b>A–Z</b>" : `<img src="${A("logo/icon_white.png")}" alt="" style="width:9mm;height:auto;object-fit:contain">`}</span>`) +
+              `<span><span class="ey">${esc(e.ey)}</span><span class="tt" style="display:block">${esc(e.t)}</span><span class="mt" style="display:block">${esc(e.m)}</span></span></a>`).join("") +
+            `</div></div>` + folio(pg);
+          break;
+        }
+        case "about": {
+          const [st, sl] = [E.photos.stage_wide, E.aboutPhotos[1]];
+          h = `<div class="hero"><img src="${A(E.photos.team)}" alt="L'équipe Sono ESEO"><div class="cap"><div class="kicker" style="color: var(--brand)">L'association</div><h1 class="display">Qui sommes-nous&nbsp;?</h1></div></div>` +
+            `<div class="figs">${E.stats.map(([v, l]) => `<div><b>${txt(statVal(v))}</b><span>${esc(l)}</span></div>`).join("")}</div>` +
+            `<div class="txt"><div><p class="lead">Sono ESEO est une association étudiante de l'ESEO, à Angers, spécialisée dans la sonorisation, l'éclairage et l'animation d'événements musicaux.</p></div><div>` +
+            `<div class="blk"><div class="bh">Notre mission</div><p>${txt("Fournir aux étudiants et aux associations du matériel et une prestation technique de qualité, au coût le plus juste : soirées étudiantes, galas, concerts, spectacles et remises de diplômes, de 100 à 4 000 participants.")}</p></div>` +
+            `<div class="blk"><div class="bh">Notre équipe</div><p>${rich("Des étudiants formés au son, à la lumière et à la vidéo, et passionnés de musique. Notre action est <b>100 % bénévole</b> : le prix des locations sert uniquement à entretenir l'équipement et à investir dans du nouveau matériel.")}</p></div>` +
+            `<div class="blk"><div class="bh">Notre parc</div><p>${txt(`Plus de 100 m² de matériel, ${plural(nRefs, "référence")} dans ce catalogue, et l'expérience de scènes où se sont produits des artistes comme Kavinsky, Quintino ou Bassjackers.`)}</p></div>` +
+            `</div></div><div class="ph"><img src="${A(sl)}" alt=""><img src="${A(st)}" alt=""></div>` + folio(pg);
+          break;
+        }
+        case "domains":
+          h = runhead(pg) + `<div class="inner"><div class="kicker" style="color: var(--brand)">Ce que nous faisons</div><h1 class="display" style="margin-top: 2mm">Nos domaines d'intervention</h1>` +
+            `<p class="sub">${txt("Location de matériel, conseil ou prestation complète : nous accompagnons chaque projet, du simple discours au festival.")}</p><div class="grid">` +
+            E.domaines.map(([t, img, d], i) => `<div class="tile"><img src="${A(img)}" alt=""><div class="txt"><div class="n">${pad2(i + 1)}</div><div class="h3">${esc(t)}</div><p>${txt(d)}</p></div></div>`).join("") +
+            `</div></div>` + folio(pg);
+          break;
+        case "exp":
+          h = runhead(pg) + `<div class="inner"><div class="kicker" style="color: var(--brand)">Notre expérience</div><h1 class="display" style="margin-top: 2mm">Ils nous ont fait confiance</h1>` +
+            `<p class="sub">Plus de 340 prestations sont listées sur notre site depuis 2015. Certaines ne sont pas divulguées, à la demande des organisateurs.</p>` +
+            `<div class="chart" style="color: var(--accent)"><div class="h3" style="color: var(--text)">Prestations listées par année</div>${E.chart}<p class="note">${txt("Source : sonoeseo.com/prestations. Les années 2020 et 2021 reflètent la crise sanitaire.")}</p></div>` +
+            `<div class="cols"><div><div class="h4">Quelques événements</div><ul>${E.evenements.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>` +
+            `<div><div class="h4">Artistes côtoyés</div><div class="artists">${E.artistes.map((a) => `<span>${esc(a)}</span>`).join("")}</div></div></div></div>` +
+            `<div class="photo-band">${E.expPhotos.map((p) => `<img src="${A(p)}" alt="">`).join("")}</div>`;
+          break;
+        case "sintro": {
+          const s = pg.section;
+          const groups = s.groups.map((g) => g.name).filter((v, i, a) => a.indexOf(v) === i);
+          h = `<img class="photo" src="${A(s.hero)}" alt="" style="--hp: ${esc(s.heroPos || "50% 50%")}"><div class="shade"></div>` + thumbtab(pg) +
+            `<div class="bar"></div><div class="bigtitle"><div class="num">${s.num}</div><h1 aria-label="${s.num} · ${esc(s.title)}">${esc(s.title)}</h1></div>` +
+            `<div class="panel"><div><p class="lead">${txt(s.lead)}</p><p class="body-lg">${txt(s.intro)}</p>` +
+            `<p class="meta"><b>${s.count}</b> référence${s.count > 1 ? "s" : ""} · ${s.firstPage === s.lastPage ? `page <b>${s.firstPage}</b>` : `pages <b>${s.firstPage}</b> à <b>${s.lastPage}</b>`}</p></div>` +
+            `<div class="types"><div class="h4">Dans cette section</div><ul>${groups.slice(0, 7).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` + folio(pg);
+          break;
+        }
+        case "guide": {
+          const g = pg.guide;
+          h = `<div class="band" style="height: calc(var(--bleed) + ${g.band}mm)"><img src="${A(g.photo)}" alt=""><div class="cap"><div class="kicker">Comprendre · ${esc(pg.section.title)}</div><h2 class="display">${esc(g.title)}</h2></div></div>` +
+            thumbtab(pg) + `<div class="gbody" style="top: calc(var(--bleed) + ${g.band + 8}mm)"><div class="blocks">` +
+            g.blocks.map(([t, d], i) => `<div class="block"><div class="bh"><span>${pad2(i + 1)}</span>${esc(t)}</div><p>${rich(d)}</p></div>`).join("") + `</div>` +
+            (g.svg ? `<div class="diagram" style="color: var(--accent)">${g.svg}</div>` : "") +
+            `<div class="tip">${I("bulb")}<div><div class="h4">${esc(g.tip[0])}</div><p>${txt(g.tip[1])}</p></div></div></div>` + folio(pg);
+          break;
+        }
+        case "products":
+          h = runhead(pg) + thumbtab(pg) + `<div class="inner"><div class="grouphead"><h2><small>${esc(pg.section.title)}</small>${esc(pg.group)}</h2><span class="cnt">${plural(pg.prods.length, "référence")}</span></div>` +
+            productsBody(pg) + `</div>` + folio(pg);
+          break;
+        case "configs":
+          h = runhead(pg) + `<div class="inner">` + (pg.first ? `<div class="cfg-head"><div class="kicker" style="color: var(--brand)">Exemples d'installations</div><h1 class="display" style="margin-top: 1.5mm">Nos configurations types</h1>` +
+            `<p>${txt(`${cap1(nWords(pg.total))} point${pg.total > 1 ? "s" : ""} de départ composé${pg.total > 1 ? "s" : ""} uniquement de matériel de notre catalogue. Les quantités dépendent de la salle et des disponibilités : demandez-nous un devis.`)}</p></div>` : "") +
+            `<div class="cfgs${pg.first ? "" : " nohead"}">` + pg.configs.map((c) => `<div class="cfg"><div class="h"><span class="n">${pad2(c.no)}</span><h2>${esc(c.title)}</h2><span>${esc(c.sub)}</span></div><div class="items">` +
+              c.entries.map((e) => `<div class="it"><div class="im">${e.p.img ? `<img src="${A(e.p.img)}" alt="" style="max-width: min(100%, ${((e.p.imgW || 900) / 150 * 25.4).toFixed(1)}mm)">` : ""}</div>` +
+                `<div><b>${esc(e.p.name)}</b><span>${txt(e.role)}</span>${e.page ? `<a href="#page${e.page}">Fiche page ${e.page} →</a>` : ""}</div></div>`).join("") + `</div></div>`).join("") +
+            `</div></div>` + folio(pg);
+          break;
+        case "presta":
+          h = `<div class="hero"><img src="${A(E.photos.presta1)}" alt=""><div class="cap"><div class="kicker" style="color: var(--brand)">Clés en main</div><h1 class="display">Nos prestations</h1>` +
+            `<p>Au-delà de la location, notre équipe conçoit, installe et exploite le son, la lumière et la vidéo de votre événement, puis démonte le tout.</p></div></div>` +
+            `<div class="svc">${E.prestations.map(([t, d], i) => `<div>${I(["speaker", "light", "tools", "sliders", "disc", "screen"][i] || "dot")}<div class="bh">${esc(t)}</div><p>${txt(d)}</p></div>`).join("")}</div>` +
+            `<div class="pstrip"><img src="${A(E.photos.presta2)}" alt=""><img src="${A(E.photos.presta3)}" alt=""><img src="${A(E.photos.presta4)}" alt=""></div>` +
+            `<div class="steps"><div class="h4">Comment ça se passe&nbsp;?</div><ol><li><b>01</b>Vous nous décrivez votre événement via le formulaire de contact.</li><li><b>02</b>Nous vous conseillons le matériel ou la prestation adaptés.</li><li><b>03</b>Vous recevez un devis détaillé.</li><li><b>04</b>Le jour J, installation, réglages et régie.</li><li><b>05</b>Démontage et retour du matériel.</li></ol></div>` + folio(pg);
+          break;
+        case "mosaic":
+          h = `<div class="mosaic-grid">${E.mosaic.map(([im, c]) => `<figure><img src="${A(im)}" alt=""><figcaption>${esc(c)}</figcaption></figure>`).join("")}` +
+            `<div class="ttl"><div class="kicker" style="color: var(--brand)">En images</div><h1 class="display">Sur le terrain</h1></div></div>`;
+          break;
+        case "infos":
+          h = runhead(pg) + `<div class="inner"><div class="kicker" style="color: var(--brand)">Louer chez Sono ESEO</div><h1 class="display" style="margin-top: 2mm">Infos pratiques</h1>` +
+            `<p class="sub">Extrait des conditions générales de location publiées sur sonoeseo.com. Le texte complet fait foi.</p>` +
+            `<div class="igrid">${E.conditions.map(([t, d]) => `<div><div class="bh">${esc(t)}</div><p>${txt(t === "Les tarifs" ? `Les prix indiqués dans ce catalogue sont des tarifs de location journaliers. ${priceNote} Le devis fait foi.` : d)}</p></div>`).join("")}</div></div>` +
+            `<div class="band"><img src="${A(E.photos.infos)}" alt=""></div>` + folio(pg);
+          break;
+        case "index": {
+          const key = (p) => p.name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+          const ps = Object.keys(P.prodPage).map((id) => ctx.prod(id)).sort((a, b) => key(a).localeCompare(key(b), "fr"));
+          let last = "";
+          const fs = ps.length > 170 ? 6.2 : ps.length > 120 ? 6.8 : 7.6;
+          h = runhead(pg) + `<div class="inner"><h1 class="display">Index des références</h1>` +
+            `<p class="sub">${txt(`${ps.length > 1 ? `Les ${ps.length} références` : "La référence"} du catalogue, par ordre alphabétique, avec leur page. Le petit numéro rappelle la section.`)}</p>` +
+            `<div class="ilist" style="font-size: ${fs}pt">` + ps.map((p) => {
+              let L = key(p).charAt(0).toUpperCase(); if (/\d/.test(L)) L = "0-9";
+              const first = L !== last; last = L;
+              return `<a href="#p${esc(p.id)}"><i>${p._sec ? p._sec.num : ""}</i><span class="n">${first ? `<b class="L">${L}</b>` : ""}${esc(p.name)}</span><span class="p">${P.prodPage[p.id]}</span></a>`;
+            }).join("") + `</div></div>` + folio(pg);
+          break;
+        }
+        case "notes":
+          h = runhead(pg) + `<div class="inner"><h1 class="display">Notes</h1><div class="lines"></div></div>` + folio(pg);
+          break;
+        case "back":
+          h = `<img class="photo" src="${A(E.photos.contact)}" alt=""><div class="shade"></div><div class="wrap"><img class="logo" src="${A("logo/logo_white.png")}" alt="Sono ESEO">` +
+            `<h1 aria-label="Contact">Votre prochain événement<br><span>commence ici.</span></h1>` +
+            `<p class="say">${txt("Une soirée, un gala, un concert ? Parlez-nous de votre projet : nous vous aiderons à choisir le bon matériel, ou nous nous occupons de tout.")}</p>` +
+            `<div class="grid"><div class="lines">` +
+            `<a href="${esc(E.site)}">${I("globe")}<span><small>Site internet</small>www.sonoeseo.com</span></a>` +
+            `<a href="${esc(E.contactUrl)}">${I("mail")}<span><small>Devis et renseignements</small>sonoeseo.com/contact</span></a>` +
+            `<a href="https://www.instagram.com/sonoeseo">${I("insta")}<span><small>Instagram</small>@sonoeseo</span></a>` +
+            `<a href="https://www.facebook.com/sonoeseo">${I("fb")}<span><small>Facebook</small>facebook.com/sonoeseo</span></a>` +
+            `<a href="https://twitter.com/SonoESEO">${I("x")}<span><small>X (Twitter)</small>@SonoESEO</span></a>` +
+            `<div>${I("pin")}<span><small>Siège</small>10 boulevard Jean Jeanneteau, 49107 Angers</span></div></div>` +
+            `<a class="qr" href="${esc(E.catalogueUrl)}"><img src="${A("logo/qr_white.png")}" alt="QR code vers le catalogue en ligne"><span>Catalogue en ligne</span></a></div>` +
+            `<p class="legal">${txt(`Association loi 1901 · SIRET 913 285 946 00012 · Location, prestation et conseil réservés aux associations étudiantes. ${priceNote} Photos produits non contractuelles.`)}</p></div>`;
+          break;
+      }
+      out.push(`<section class="${cls}" id="page${pg.no}" data-no="${pg.no}" style="--accent: ${esc(acc)}">${h}</section>`);
+    }
+    return { html: out.join("\n"), P };
+  }
+  function nWords(n) { return n <= 20 ? NUM_FR[n] : String(n); }
+  function nSecWords(n) { const w = n <= 20 ? NUM_FR[n] : String(n); return `${w} famille${n > 1 ? "s" : ""}`; }
+
+  /* ---------------------------------------------- ajustement du texte */
+  function fitPages(root) {
+    const report = [];
+    root.querySelectorAll(".page.cover").forEach((pg) => {
+      const t = pg.querySelector(".ctitle"); if (!t) return;
+      const box = pg.querySelector(".titles");
+      let k = 1; t.style.setProperty("--ck", "1");
+      while ((t.scrollWidth > box.clientWidth + 1 || t.getBoundingClientRect().top < pg.getBoundingClientRect().top + 70) && k > 0.5) { k -= 0.04; t.style.setProperty("--ck", k.toFixed(2)); }
+    });
+    const fits = [...root.querySelectorAll(".fit")];
+    fits.forEach((el) => (el.closest(".card, .feature") || el).style.removeProperty("--k"));
+    fits.forEach((el) => {
+      const host = el.closest(".card, .feature") || el;
+      let s = parseFloat(host.style.getPropertyValue("--k")) || 1;
+      const over = () => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;
+      while (over() && s > 0.80) { s -= 0.02; host.style.setProperty("--k", s.toFixed(3)); }
+      const page = el.closest(".page");
+      if (s < 1) report.push({ page: +page.dataset.no, id: (host.id || "").replace(/^p/, ""), scale: +s.toFixed(2), still: over() });
+    });
+    root.querySelectorAll(".page").forEach((p) => {
+      const pr = p.getBoundingClientRect();
+      p.querySelectorAll(".inner > *, .card, .feature, .cfg, .tile, .block, .tip, .content, .panel, .svc, .steps, .igrid, .wrap, .txt, .figs").forEach((e) => {
+        const r = e.getBoundingClientRect();
+        if (r.bottom > pr.bottom - 0.5 || r.right > pr.right + 0.5) report.push({ page: +p.dataset.no, cls: e.className, overflowPage: true });
+      });
+      p.querySelectorAll(".panel, .gbody, .igrid, .ilist, .cfg .it, .tile .txt, .toc-list").forEach((e) => {
+        if (e.scrollHeight > e.clientHeight + 1) report.push({ page: +p.dataset.no, cls: e.className, innerOverflow: e.scrollHeight - e.clientHeight });
+      });
+    });
+    return report;
+  }
+
+  /* titres lisibles pour les signets du PDF (chaîne d'impression pro) */
+  function outlineNames(P) {
+    const n = { "Sommaire": "Sommaire", "Qui sommes-nous ?": "Qui sommes-nous ?", "Nos domaines d'intervention": "Nos domaines d'intervention",
+      "Ils nous ont fait confiance": "Ils nous ont fait confiance", "Nos configurations types": "Nos configurations types", "Nos prestations": "Nos prestations",
+      "Sur le terrain": "Sur le terrain", "Infos pratiques": "Infos pratiques", "Index des références": "Index des références", "Contact": "Contact", "Notes": "Notes" };
+    for (const s of P.secs) {
+      n[`${s.num} · ${s.title}`] = `${s.num} · ${s.title}`;
+      n[s.title] = `${s.num} · ${s.title}`;
+      for (const g of s.groups) { n[s.title + g.name] = g.name; for (const it of g.items) n[it.p.name] = it.p.name; }
+    }
+    for (const c of P.cfgs) n[c.title] = /^configuration/i.test(c.title) ? c.title : `Configuration : ${c.title}`;
+    for (const pg of P.pages) if (pg.kind === "guide") n[pg.guide.title] = `Comprendre : ${pg.guide.title}`;
+    return n;
+  }
+
+  return { renderCatalogue, paginate, fitPages, outlineNames, esc, fmtPrice };
+})();
+
+/* =====================================================================
+   Modèle de données : base d'origine + bibliothèque + catalogues.
+   - base     : data/base.json (le premier catalogue, jamais modifié)
+   - lib      : modifications de la bibliothèque, communes à tous les catalogues
+                { id: {champs modifiés} } ; produit ajouté : { custom: true, ... }
+   - catalogue: sélection, ordre, formats, textes et retouches propres à ce catalogue
+   ===================================================================== */
+const Model = (() => {
+  let base = null, byId = new Map();
+  const FIELDS = ["name", "brand", "kind", "intro", "specs", "uses", "note", "price", "unit", "avail", "img", "imgW", "imgH", "url", "ref"];
+  const SIZES = [["une", "À la une"], ["une2", "À la une + 2 fiches"], ["demi", "Demi-page"], ["tiers", "Tiers de page"], ["quart", "Quart de page"], ["sixieme", "Sixième de page"]];
+  const PAGE_KEYS = [["toc", "Sommaire"], ["about", "Qui sommes-nous ?"], ["domains", "Nos domaines d'intervention"], ["exp", "Ils nous ont fait confiance"],
+    ["configs", "Configurations types"], ["presta", "Nos prestations"], ["mosaic", "Sur le terrain (photos)"], ["infos", "Infos pratiques"], ["index", "Index des références"], ["back", "Contact (4e de couverture)"]];
+  const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  function setBase(b) { base = b; byId = new Map(b.products.map((p) => [p.id, p])); }
+  const getBase = () => base;
+
+  function libProduct(id, lib) {
+    const b = byId.get(id), l = lib && lib[id];
+    if (l && l.deleted) return null;
+    if (!b && !(l && l.custom)) return null;
+    return { ...(b || {}), ...(l || {}), id };
+  }
+  function libIds(lib) {
+    const ids = base.products.map((p) => p.id);
+    for (const [id, l] of Object.entries(lib || {})) if (l && l.custom && !byId.has(id)) ids.push(id);
+    return ids.filter((id) => !(lib && lib[id] && lib[id].deleted));
+  }
+  function effProduct(id, lib, cat) {
+    const p = libProduct(id, lib);
+    if (!p) return null;
+    const ov = cat && cat.overrides && cat.overrides[id];
+    return ov ? { ...p, ...ov, id } : p;
+  }
+
+  const baseSection = (key) => base.sections.find((s) => s.key === key);
+  function sectionDefaults(s) {
+    return { key: s.key, include: true, title: s.title, short: s.short, hero: s.hero, heroPos: s.heroPos, lead: s.lead, intro: s.intro, guide: s.guide || null, showGuide: true };
+  }
+
+  /* Range dans la structure du catalogue les produits de la bibliothèque qu'il ne
+     connaît pas encore (décochés), et retire ceux qui n'existent plus. */
+  function reconcile(cat, lib) {
+    const ids = new Set(libIds(lib));
+    const seen = new Set();
+    for (const s of cat.sections) for (const g of s.groups || []) {
+      g.items = (g.items || []).filter((it) => ids.has(it.id) && !seen.has(it.id) && seen.add(it.id));
+    }
+    for (const id of ids) {
+      if (seen.has(id)) continue;
+      const p = libProduct(id, lib);
+      let s = cat.sections.find((x) => x.key === p.section) || cat.sections[0];
+      if (!s) { s = { ...sectionDefaults(base.sections[0]), groups: [] }; cat.sections.push(s); }
+      let g = s.groups.find((x) => x.name === p.group);
+      if (!g) { g = { name: p.group || "Autres références", items: [] }; s.groups.push(g); }
+      g.items.push({ id, size: p.size || "tiers", on: false });
+    }
+    return cat;
+  }
+
+  function today() { const d = new Date(); return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
+  function uid(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  const PRESETS = [
+    { id: "complet", name: "Catalogue complet", desc: "Toutes les sections et toutes les références louables.", line2: "matériel", run: "Catalogue matériel" },
+    { id: "sono", name: "Catalogue sonorisation", desc: "Sonorisation, microphones et traitement audio.", line2: "sonorisation", run: "Catalogue sonorisation",
+      order: ["son", "mic", "trt"], photo: "events/GALA_ASAES_-_2k23/Gala_ASAES-2_1_.jpg" },
+    { id: "lumiere", name: "Catalogue éclairage", desc: "Éclairage, contrôleurs, effets, structure et énergie.", line2: "éclairage", run: "Catalogue éclairage",
+      order: ["lum", "ctl", "fx", "str", "elec"], photo: "events/GALA_ST_CECILE_-_2k24/SainteCecile_2k23-111.jpg" },
+    { id: "dj", name: "Catalogue DJ", desc: "Matériel DJ, enceintes et caissons, effets spéciaux.", line2: "DJ", run: "Catalogue DJ",
+      order: ["dj", "son", "fx"], groups: { son: ["Enceintes actives", "Caissons de basses"] }, photo: "events/GALA_ESEO_-_2k23/GalaESEO_2023-7.jpg" },
+    { id: "client", name: "Catalogue pour un client", desc: "Toutes les sections, rien de coché : composez la sélection du client.", line2: "matériel", run: "Catalogue matériel",
+      none: true, client: true },
+  ];
+
+  function newCatalogue(presetId, lib, extra = {}) {
+    const pr = PRESETS.find((p) => p.id === presetId) || PRESETS[0];
+    const now = new Date().toISOString();
+    let sections = base.sections.map((s) => ({ ...sectionDefaults(s), groups: clone(s.groups) }));
+    if (pr.order) {
+      const inc = pr.order.map((k) => sections.find((s) => s.key === k));
+      const rest = sections.filter((s) => !pr.order.includes(s.key)).map((s) => ({ ...s, include: false }));
+      sections = [...inc, ...rest];
+    }
+    for (const s of sections) for (const g of s.groups) for (const it of g.items) {
+      if (pr.none) it.on = false;
+      else if (pr.groups && pr.groups[s.key] && !pr.groups[s.key].includes(g.name)) it.on = false;
+    }
+    const cat = {
+      id: uid("cat"), name: extra.name || pr.name, description: pr.desc, preset: pr.id, createdAt: now, updatedAt: now,
+      cover: { kicker: "Association étudiante de l'ESEO · Angers", line1: "Catalogue", line2: pr.line2, tagline: "Le matériel au service de vos événements.",
+        edition: today(), client: "", photo: pr.photo || base.editorial.photos.cover },
+      options: { pages: Object.fromEntries(PAGE_KEYS.map(([k]) => [k, true])), prices: true, accent: "#209fe8", pad4: true, fillers: true, configs: "auto",
+        runTitle: pr.run, priceNote: `Tarifs indicatifs relevés sur sonoeseo.com le ${base.editorial.dateReleve}.` },
+      sections, overrides: {},
+    };
+    return reconcile(cat, lib);
+  }
+
+  function duplicate(cat, name) {
+    const c = clone(cat);
+    c.id = uid("cat"); c.name = name; c.createdAt = c.updatedAt = new Date().toISOString(); delete c.preset;
+    return c;
+  }
+
+  function context(cat, lib) {
+    const cache = new Map();
+    return { cat, base, prod: (id) => { if (!cache.has(id)) cache.set(id, effProduct(id, lib, cat)); return cache.get(id); } };
+  }
+
+  return { setBase, getBase, libProduct, libIds, effProduct, reconcile, newCatalogue, duplicate, context, PRESETS, SIZES, PAGE_KEYS, FIELDS, uid, clone, today };
+})();
+
+/* =====================================================================
+   Fichier d'impression autonome : toutes les pages, les photos et les
+   polices dans un seul .html. Ouvert dans Chrome, Edge ou Firefox, il
+   lance la fenêtre d'impression ; « Enregistrer au format PDF » donne
+   le PDF, avec le même moteur de rendu que l'aperçu.
+   ===================================================================== */
+const Exporter = (() => {
+  const FONTS = [["Anton", 400, "normal", "Anton-Regular.ttf"], ["Inter", 400, "normal", "Inter-Regular.ttf"], ["Inter", 400, "italic", "Inter-Italic.ttf"],
+    ["Inter", 500, "normal", "Inter-Medium.ttf"], ["Inter", 600, "normal", "Inter-SemiBold.ttf"], ["Inter", 700, "normal", "Inter-Bold.ttf"], ["Inter", 800, "normal", "Inter-ExtraBold.ttf"]];
+  const fontFaces = (url) => FONTS.map(([f, w, s, file]) => `@font-face{font-family:"${f}";font-weight:${w};font-style:${s};src:url("${url(file)}") format("truetype")}`).join("\n");
+  const resolve = (p) => (/^(data:|blob:|https?:|\/)/.test(p) ? p : "assets/" + p);
+
+  const toDataURL = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
+  async function shrink(blob, max) {
+    if (!/^image\/(jpeg|png|webp)/.test(blob.type)) return blob;
+    let bmp;
+    try { bmp = await createImageBitmap(blob); } catch (e) { return blob; }
+    const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    if (k >= 1 && blob.size < 150000) return blob;
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise((res) => c.toBlob((b) => res(b || blob), "image/jpeg", 0.84));
+  }
+
+  async function build(ctx, opts) {
+    const { bleed = 0, embed = true, quality = "print", css, onProgress = () => {}, title = "Catalogue" } = opts;
+    const used = new Map();
+    const A = (p) => { const k = `__A${used.size}__`; if (!used.has(p)) used.set(p, `__ASSET_${used.size}__`); return used.get(p); };
+    const { html, P } = Render.renderCatalogue(ctx, A);
+    const urls = new Map();
+    let done = 0;
+    const total = used.size + (embed ? FONTS.length : 0);
+    const jobs = [...used.keys()];
+    const worker = async () => {
+      while (jobs.length) {
+        const p = jobs.shift();
+        let u = resolve(p);
+        if (embed && !p.startsWith("data:")) {
+          try {
+            const r = await fetch(u);
+            if (!r.ok) throw new Error(r.status);
+            let b = await r.blob();
+            if (quality === "web") b = await shrink(b, p.startsWith("products/") ? 900 : 1600);
+            u = await toDataURL(b);
+          } catch (e) { console.warn("image non intégrée", p, e); }
+        }
+        urls.set(p, u);
+        onProgress(++done, total);
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    let fontCss;
+    if (embed) {
+      const fu = {};
+      for (const f of FONTS) {
+        const r = await fetch("fonts/" + f[3]);
+        fu[f[3]] = await toDataURL(await r.blob());
+        onProgress(++done, total);
+      }
+      fontCss = fontFaces((file) => fu[file]);
+    } else fontCss = fontFaces((file) => "fonts/" + file);
+
+    let body = html;
+    for (const [p, token] of used) body = body.split(token).join(Render.esc(urls.get(p) || resolve(p)));
+    const W = 210 + 2 * bleed, H = 297 + 2 * bleed;
+    const names = JSON.stringify(Render.outlineNames(P)).replace(/</g, "\\u003c");
+    const fit = Render.fitPages.toString();
+    const doc = `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${Render.esc(title)}</title>
+<style>
+${fontCss}
+${css}
+@page { size: ${W}mm ${H}mm; margin: 0; }
+html, body { margin: 0; padding: 0; }
+@media screen {
+  body { background: #2b3138; font-family: Inter, sans-serif; }
+  .bar { position: sticky; top: 0; z-index: 9; display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 12px 20px;
+    background: #0d1115; color: #e9eef3; font: 14px/1.45 Inter, sans-serif; border-bottom: 3px solid #209fe8; }
+  .bar b { color: #fff; } .bar small { color: #9aa6b2; display: block; }
+  .bar button { font: 600 15px Inter, sans-serif; padding: 10px 18px; border-radius: 999px; border: 0; background: #209fe8; color: #fff; cursor: pointer; white-space: nowrap; }
+  .doc { padding: 24px 0; } .doc .page { margin: 0 auto 24px; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+}
+@media print { .bar { display: none; } body { background: none; } }
+</style></head>
+<body>
+<div class="bar"><div><b>${Render.esc(title)}</b> · ${P.pages.length} pages${bleed ? " · fond perdu " + bleed + " mm" : ""}
+<small>Pour obtenir le PDF : dans la fenêtre d'impression, choisissez « Enregistrer au format PDF », marges « Par défaut » ou « Aucune ».</small></div>
+<button type="button" onclick="window.print()">Imprimer / enregistrer en PDF</button></div>
+<div class="doc" style="--bleed: ${bleed}mm">
+${body}
+</div>
+<script type="application/json" id="outline-names">${names}<\/script>
+<script>
+(async () => {
+  const fitPages = ${fit};
+  try { await document.fonts.ready; } catch (e) {}
+  await Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; })));
+  window.__fitReport = fitPages(document);
+  document.documentElement.dataset.ready = "1";
+  if (!navigator.webdriver && !/noprint/.test(location.search + location.hash)) setTimeout(() => window.print(), 600);
+})();
+<\/script>
+</body></html>`;
+    return { doc, P };
+  }
+
+  return { build, fontFaces, resolve };
+})();
+
+/* =====================================================================
+   Application : gestion des catalogues Sono ESEO
+   ===================================================================== */
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = Render.esc;
+const clone = Model.clone;
+const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const LS_KEY = "sonoeseo-catalogues:v1";
+const ICON = {
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+  right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>',
+  pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+};
+const AVAIL = [["location", "À la location"], ["sur_demande", "Sur demande"], ["hors_location", "Hors location"]];
+const UNITS = [["/ jour", "/ jour"], ["/ week-end", "/ week-end"], ["", "sans unité (forfait)"]];
+const POS = [["50% 50%", "Centre"], ["50% 20%", "Haut"], ["50% 80%", "Bas"], ["25% 50%", "Gauche"], ["75% 50%", "Droite"]];
+
+const S = {
+  base: null, css: "", lib: {}, cats: {}, mode: "loading", canWrite: true, db: null, assets: null, downloads: null,
+  view: "home", catId: null, tab: "produits", q: "", show: "all", hist: {}, redo: {}, collapsed: {}, openSec: null,
+  zoom: Math.max(0.16, Math.min(0.3, (window.innerWidth - 90) / 1600)), spreads: window.innerWidth > 700, drawer: null, ready: false,
+};
+const cur = () => S.cats[S.catId];
+
+/* --------------------------------------------------------------- utils */
+const ASSET = (p) => (!p ? "" : /^(data:|blob:|https?:|\/)/.test(p) ? p : "assets/" + p);
+const THUMB = (p) => (S.base && S.base.photos.some((x) => x.path === p) ? "assets/thumbs/" + p : ASSET(p));
+function toast(msg, ms = 3200) {
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), ms);
+}
+const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return ""; } };
+const priceTxt = (p) => {
+  if (p.avail === "hors_location") return "Hors location";
+  const f = Render.fmtPrice(p);
+  return `${esc(f.main)}${f.unit ? `<small>${esc(f.unit)}</small>` : ""}`;
+};
+function slug(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 60) || "catalogue"; }
+let renderTimer;
+function scheduleRender() { clearTimeout(renderTimer); renderTimer = setTimeout(renderView, 60); }
+
+/* ------------------------------------------------------------ stockage */
+const pending = new Map(); // chemin -> { busy, next }
+const saveTimers = new Map();
+function setStatus() {
+  const el = $("#status"); if (!el) return;
+  const busy = [...pending.values()].some((x) => x.busy || x.next !== undefined) || saveTimers.size > 0;
+  let cls = "ok", txt = "Enregistré";
+  if (S.mode === "loading") { cls = "busy"; txt = "Connexion…"; }
+  else if (S.mode === "local") { cls = "local"; txt = "Enregistré dans ce navigateur"; }
+  else if (!S.canWrite) { cls = "ro"; txt = "Lecture seule"; }
+  else if (busy) { cls = "busy"; txt = "Enregistrement…"; }
+  el.className = "status " + cls;
+  el.innerHTML = `<i></i><b>${esc(txt)}</b>`;
+}
+function persistLocal() {
+  clearTimeout(persistLocal.t);
+  persistLocal.t = setTimeout(() => {
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ lib: S.lib, cats: S.cats })); }
+    catch (e) { toast("Le navigateur refuse d'enregistrer davantage : exportez vos catalogues en JSON pour les garder."); }
+  }, 300);
+}
+function dbWrite(coll, id, data) {
+  if (S.mode === "local") { persistLocal(); return; }
+  if (S.mode !== "db" || !S.canWrite) return;
+  const path = coll + "/" + id;
+  const slot = pending.get(path) || { busy: false, next: undefined };
+  slot.next = data; pending.set(path, slot);
+  if (!slot.busy) flush(path, coll, id);
+  setStatus();
+}
+async function flush(path, coll, id) {
+  const slot = pending.get(path); slot.busy = true;
+  while (slot.next !== undefined) {
+    const data = slot.next; slot.next = undefined;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const ref = S.db.collection(coll).doc(id);
+        if (data === null) await ref.delete(); else await ref.set(data);
+        break;
+      } catch (e) {
+        const code = e && e.code;
+        if (code === "unavailable" && attempt === 0) { await new Promise((r) => setTimeout(r, 600 + Math.random() * 900)); continue; }
+        if (code === "invalid_argument" && data && JSON.stringify(data).length > 250000) toast("Ce catalogue est devenu trop volumineux pour être enregistré : retirez quelques textes ou photos importées.");
+        else if (code === "invalid_argument") { S.canWrite = false; toast("Vous pouvez consulter les catalogues, mais pas les modifier."); renderView(); }
+        else if (code === "quota_exceeded") toast("L'espace de stockage partagé est plein : supprimez des catalogues inutiles.");
+        else toast("Une modification n'a pas pu être enregistrée. Réessayez dans un instant.");
+        break;
+      }
+    }
+  }
+  slot.busy = false; pending.delete(path); setStatus();
+}
+function saveCat(id, now = false) {
+  const go = () => { saveTimers.delete(id); const c = S.cats[id]; if (c) dbWrite("catalogues", id, c); else dbWrite("catalogues", id, null); setStatus(); };
+  clearTimeout(saveTimers.get(id));
+  if (now) go(); else saveTimers.set(id, setTimeout(go, 700));
+  setStatus();
+}
+function saveLib(id) {
+  const d = S.lib[id];
+  dbWrite("library", id, d && Object.keys(d).length ? d : null);
+}
+const isPending = (coll, id) => pending.has(coll + "/" + id) || (coll === "catalogues" && saveTimers.has(id));
+
+async function initStore() {
+  const use = window.claude && window.claude.use ? (n) => Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 20000))]).catch(() => null) : null;
+  const db = use ? await use("db") : null;
+  if (!db) return initLocal();
+  S.db = db; S.mode = "db";
+  use("assets").then((a) => (S.assets = a));
+  use("downloads").then((d) => (S.downloads = d));
+  use("user").then(async (u) => { if (!u) return; const w = await u.can("data.write"); if (w === false) { S.canWrite = false; setStatus(); renderView(); } });
+  let gotCats = false, gotLib = false;
+  const timer = setTimeout(() => { if (!gotCats || !gotLib) { S.ready = true; toast("L'espace partagé répond lentement : les catalogues affichés peuvent ne pas être à jour."); renderView(); } }, 10000);
+  const done = () => { if (gotCats && gotLib && !S.ready) { S.ready = true; clearTimeout(timer); for (const c of Object.values(S.cats)) Model.reconcile(c, S.lib); route(); } };
+  db.collection("library").onSnapshot((snap) => {
+    for (const ch of snap.docChanges()) {
+      const id = ch.doc.id;
+      if (isPending("library", id)) continue;
+      if (ch.type === "removed") delete S.lib[id]; else S.lib[id] = clone(ch.doc.data());
+    }
+    if (!snap.metadata.fromCache) gotLib = true;
+    if (S.ready) { for (const c of Object.values(S.cats)) Model.reconcile(c, S.lib); scheduleRender(); }
+    done();
+  }, () => { gotLib = true; done(); });
+  db.collection("catalogues").onSnapshot((snap) => {
+    for (const ch of snap.docChanges()) {
+      const id = ch.doc.id;
+      if (isPending("catalogues", id) || ch.doc.metadata.hasPendingWrites) continue;
+      if (ch.type === "removed") { delete S.cats[id]; continue; }
+      const d = clone(ch.doc.data());
+      if (!d || !Array.isArray(d.sections)) continue;
+      d.id = id;
+      const local = S.cats[id];
+      if (!local || (d.updatedAt || "") >= (local.updatedAt || "")) S.cats[id] = Model.reconcile(d, S.lib);
+    }
+    if (!snap.metadata.fromCache) gotCats = true;
+    if (S.ready) scheduleRender();
+    done();
+  }, () => { gotCats = true; done(); });
+}
+function initLocal() {
+  S.mode = "local";
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) {}
+  if (data && data.cats) { S.lib = data.lib || {}; S.cats = data.cats; for (const c of Object.values(S.cats)) Model.reconcile(c, S.lib); }
+  else {
+    // premier lancement hors espace partagé : modèles de départ en mémoire, enregistrés à la première modification
+    const t0 = Date.now();
+    ["complet", "sono", "lumiere", "dj"].forEach((id, i) => { const c = Model.newCatalogue(id, S.lib); c.id = "cat-" + id; c.createdAt = c.updatedAt = new Date(t0 - i * 1000).toISOString(); S.cats[c.id] = c; });
+  }
+  S.ready = true;
+  route();
+}
+
+/* --------------------------------------------------------- historique */
+function pushHist(cat, group) {
+  const h = (S.hist[cat.id] = S.hist[cat.id] || []);
+  const now = Date.now();
+  if (group && h.lastGroup === group && now - h.lastAt < 1500) { h.lastAt = now; return; }
+  h.push(JSON.stringify(cat)); if (h.length > 60) h.shift();
+  h.lastGroup = group; h.lastAt = now;
+  S.redo[cat.id] = [];
+}
+function mutate(fn, group, rerender = true) {
+  const cat = cur(); if (!cat) return;
+  if (!S.canWrite) { toast("Lecture seule : vous ne pouvez pas modifier ce catalogue."); return; }
+  pushHist(cat, group);
+  fn(cat);
+  cat.updatedAt = new Date().toISOString();
+  saveCat(cat.id);
+  if (rerender) scheduleRender(); else updateHeadStats();
+}
+function undo() {
+  const cat = cur(); const h = S.hist[S.catId];
+  if (!cat || !h || !h.length) return;
+  (S.redo[cat.id] = S.redo[cat.id] || []).push(JSON.stringify(cat));
+  const prev = JSON.parse(h.pop()); h.lastGroup = null;
+  prev.updatedAt = new Date().toISOString();
+  S.cats[cat.id] = prev; saveCat(cat.id); closeDrawer(); renderView(); toast("Modification annulée.");
+}
+
+/* ----------------------------------------------------------- produits */
+const ctxOf = (cat) => Model.context(cat, S.lib);
+const findItem = (cat, id) => { for (const s of cat.sections) for (const g of s.groups) { const i = g.items.findIndex((x) => x.id === id); if (i >= 0) return { s, g, i, it: g.items[i] }; } return null; };
+function libVal(id, f) { const p = Model.libProduct(id, S.lib); return p ? p[f] : undefined; }
+function setCatField(id, f, v) {
+  mutate((cat) => {
+    const ov = (cat.overrides[id] = cat.overrides[id] || {});
+    if (same(v, libVal(id, f))) delete ov[f]; else ov[f] = v;
+    if (!Object.keys(ov).length) delete cat.overrides[id];
+  }, "f:" + id + f, false);
+  scheduleListRefresh();
+}
+function setLibField(id, f, v) {
+  if (!S.canWrite) return;
+  const b = S.base.products.find((p) => p.id === id);
+  const d = (S.lib[id] = S.lib[id] || {});
+  if (b && !d.custom && same(v, b[f])) delete d[f]; else d[f] = v;
+  if (!Object.keys(d).length) delete S.lib[id];
+  clearTimeout(setLibField.t);
+  setLibField.t = setTimeout(() => saveLib(id), 600);
+  setStatus();
+  scheduleListRefresh();
+}
+function scheduleListRefresh() { clearTimeout(scheduleListRefresh.t); scheduleListRefresh.t = setTimeout(renderView, 400); }
+
+/* -------------------------------------------------------------- routage */
+function route() {
+  const h = location.hash.replace(/^#/, "");
+  if (h === "bibliotheque") { S.view = "lib"; }
+  else if (h.startsWith("cat-") || h.startsWith("cat")) {
+    const id = h; if (S.cats[id]) { if (S.catId !== id) { S.tab = "produits"; } S.view = "cat"; S.catId = id; } else { S.view = "home"; }
+  } else S.view = "home";
+  closeDrawer();
+  $("#modal").innerHTML = "";
+  renderView();
+}
+window.addEventListener("hashchange", route);
+
+function nav() {
+  $$(".top nav a").forEach((a) => a.toggleAttribute("aria-current", (a.dataset.v === "home" && S.view !== "lib") || (a.dataset.v === "lib" && S.view === "lib")));
+}
+
+/* --------------------------------------------------------------- rendu */
+function renderView() {
+  nav(); setStatus();
+  const v = $("#view");
+  if (!S.ready) return;
+  const y = window.scrollY;
+  const focused = document.activeElement && document.activeElement.id;
+  if (S.view === "home") v.innerHTML = homeHTML();
+  else if (S.view === "lib") v.innerHTML = libHTML();
+  else if (S.view === "cat" && cur()) v.innerHTML = catHTML();
+  else { v.innerHTML = homeHTML(); }
+  if (S.view === "cat" && S.tab === "apercu") renderPreview();
+  if (S.view === "cat" && S.tab === "pages") renderCoverPreview();
+  if (focused && document.getElementById(focused)) { const el = document.getElementById(focused); el.focus({ preventScroll: true }); if (el.setSelectionRange && el.value != null && el.type !== "number") { try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} } }
+  window.scrollTo(0, y);
+}
+
+/* ---- accueil */
+function catSummary(cat) {
+  const P = Render.paginate(ctxOf(cat));
+  return { refs: P.nRefs, pages: P.pages.length, secs: P.secs.length };
+}
+function homeHTML() {
+  const rank = (c) => { const i = Model.PRESETS.findIndex((p) => "cat-" + p.id === c.id); return i < 0 ? 99 : i; };
+  const cats = Object.values(S.cats).sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || "") || rank(a) - rank(b));
+  const cards = cats.map((c) => {
+    const s = catSummary(c);
+    return `<article class="cat-card" data-id="${esc(c.id)}">
+      <a class="cover" href="#${esc(c.id)}" style="--img: url('${esc(THUMB(c.cover.photo))}')"><img src="assets/logo/logo_white.png" alt=""><span class="l1">${esc(c.cover.line1)}</span><span class="l2">${esc(c.cover.line2)}</span>${c.cover.client ? `<span class="cl">Préparé pour ${esc(c.cover.client)}</span>` : ""}</a>
+      <div class="meta"><h2>${esc(c.name)}</h2>${c.description ? `<p>${esc(c.description)}</p>` : ""}
+        <p class="nums"><b>${s.refs}</b> références · <b>${s.pages}</b> pages · <b>${s.secs}</b> sections</p>
+        <p>Modifié le ${esc(fmtDate(c.updatedAt))}</p></div>
+      <div class="row-actions"><a class="btn primary sm" href="#${esc(c.id)}">Ouvrir</a>
+        <button class="btn sm" data-act="dup" ${S.canWrite ? "" : "disabled"}>Dupliquer</button>
+        <button class="btn sm ghost" data-act="exportjson">Exporter</button>
+        <button class="ib push" data-act="del" ${S.canWrite ? "" : "disabled"} aria-label="Supprimer ${esc(c.name)}" title="Supprimer">${ICON.trash}</button></div>
+    </article>`;
+  }).join("");
+  return `<section class="band">
+    <div class="home-head"><div><h1 class="big">Catalogues</h1>
+      <p class="lede">Chaque catalogue garde sa propre sélection, ses textes, ses tarifs et sa mise en page. Les modifier n'affecte jamais les autres.</p></div>
+      <div class="actions"><button class="btn primary" data-act="new" ${S.canWrite ? "" : "disabled"}>${ICON.plus}Nouveau catalogue</button>
+        <a class="btn" href="#bibliotheque">Bibliothèque produits</a>
+        <button class="btn ghost" data-act="import" ${S.canWrite ? "" : "disabled"}>Importer un catalogue</button></div></div>
+    ${S.mode === "local" ? `<p class="notice warn" style="margin-bottom:18px">Les catalogues sont enregistrés dans ce navigateur uniquement. Exportez-les en JSON pour les sauvegarder ou les transmettre.</p>` : ""}
+    <div class="cat-grid">${cards}${S.canWrite ? `<div class="cat-card new" data-act="new" role="button" tabindex="0"><div><b>Nouveau catalogue</b><span class="lede" style="font-size:14px">À partir d'un modèle ou d'un catalogue existant</span></div></div>` : ""}</div>
+    ${!cats.length ? `<p class="empty-note">Aucun catalogue pour l'instant. Créez-en un à partir d'un modèle.</p>` : ""}
+  </section>`;
+}
+
+/* ---- vue catalogue */
+function catHTML() {
+  const cat = cur();
+  const s = catSummary(cat);
+  const canUndo = (S.hist[cat.id] || []).length > 0;
+  const tabs = [["produits", "Produits", `${s.refs}`], ["sections", "Sections", `${s.secs}`], ["pages", "Couverture et pages", ""], ["apercu", "Aperçu", `${s.pages} p.`]];
+  let body = "";
+  if (S.tab === "produits") body = productsHTML(cat);
+  else if (S.tab === "sections") body = sectionsHTML(cat);
+  else if (S.tab === "pages") body = pagesHTML(cat);
+  else body = previewHTML(cat);
+  return `<section class="band" style="padding-bottom:10px"><div class="cat-head"><div>
+      <div class="crumb"><a href="#catalogues">Catalogues</a> / ${esc(cat.name)}</div>
+      <input class="cat-name" id="catname" type="text" value="${esc(cat.name)}" aria-label="Nom du catalogue" ${S.canWrite ? "" : "readonly"}>
+      <div class="cat-stats" id="headstats">${headStats(s)}</div></div>
+      <div class="actions"><button class="btn ghost" data-act="undo" ${canUndo ? "" : "disabled"} title="Annuler (Ctrl+Z)">${ICON.undo}Annuler</button>
+        <button class="btn primary" data-act="pdf">${ICON.pdf}Générer le PDF</button></div></div></section>
+    <nav class="tabs" role="tablist"><div class="in">${tabs.map(([k, l, n]) => `<button role="tab" aria-selected="${S.tab === k}" data-tab="${k}">${l}${n ? `<small>${n}</small>` : ""}</button>`).join("")}</div></nav>
+    <section class="band">${S.canWrite ? "" : `<p class="notice warn" style="margin-bottom:16px">Lecture seule : vous pouvez consulter et générer les PDF, mais pas modifier.</p>`}${body}</section>`;
+}
+const headStats = (s) => `<span><b>${s.refs}</b>références</span><span><b>${s.pages}</b>pages</span><span><b>${s.secs}</b>sections</span>`;
+function updateHeadStats() { const el = $("#headstats"); if (el && cur()) el.innerHTML = headStats(catSummary(cur())); }
+
+/* ---- onglet produits */
+function productsHTML(cat) {
+  const ctx = ctxOf(cat);
+  const P = Render.paginate(ctx);
+  const q = S.q.trim().toLowerCase();
+  const nums = {}; P.secs.forEach((s) => (nums[s.key] = s.num));
+  const matches = (p) => !q || [p.name, p.brand, p.kind, p.ref, p.siteName].some((x) => String(x || "").toLowerCase().includes(q));
+  let html = "";
+  for (const s of cat.sections) {
+    const all = s.groups.flatMap((g) => g.items);
+    const on = all.filter((x) => x.on).length;
+    let rows = "";
+    s.groups.forEach((g, gi) => {
+      const items = g.items.filter((it) => {
+        const p = ctx.prod(it.id); if (!p || !matches(p)) return false;
+        if (S.show === "on" && !it.on) return false;
+        if (S.show === "off" && it.on) return false;
+        if (S.show === "mod" && !cat.overrides[it.id]) return false;
+        return true;
+      });
+      if (!items.length && (q || S.show !== "all")) return;
+      const gon = g.items.filter((x) => x.on).length;
+      rows += `<div class="grp-top"><label class="chk"><input type="checkbox" data-act="grp" data-s="${esc(s.key)}" data-g="${gi}" ${gon === g.items.length && g.items.length ? "checked" : ""} ${S.canWrite ? "" : "disabled"} aria-label="Tout le groupe ${esc(g.name)}"></label><span>${esc(g.name)}</span><small>${gon} / ${g.items.length}</small></div>`;
+      rows += items.map((it) => prodRow(cat, ctx, it, P, s.key, gi, g)).join("") || `<p class="empty-note" style="padding:8px 14px;text-align:left">Aucune référence dans ce groupe.</p>`;
+    });
+    if (!rows && (q || S.show !== "all")) continue;
+    const collapsed = S.collapsed[cat.id + s.key];
+    html += `<div class="sec-block${s.include === false ? " off" : ""}">
+      <div class="sec-top"><label class="chk"><input type="checkbox" data-act="sec" data-s="${esc(s.key)}" ${on === all.length && all.length ? "checked" : ""} ${S.canWrite ? "" : "disabled"} aria-label="Toute la section ${esc(s.title)}"></label>
+        <span class="num">${s.include === false ? "–" : nums[s.key] || "–"}</span>
+        <h2>${esc(s.title)} <small>${on} / ${all.length} cochées${s.include === false ? " · section masquée" : ""}</small></h2>
+        <button class="ib" data-act="collapse" data-s="${esc(s.key)}" aria-expanded="${!collapsed}" aria-label="Replier">${collapsed ? ICON.down : ICON.up}</button></div>
+      ${collapsed ? "" : rows}</div>`;
+  }
+  return `<div class="toolbar"><input type="search" id="q" placeholder="Rechercher une référence, une marque…" value="${esc(S.q)}" aria-label="Rechercher">
+      <div class="seg" role="group" aria-label="Filtrer">${[["all", "Toutes"], ["on", "Cochées"], ["off", "Non cochées"], ["mod", "Modifiées ici"]].map(([k, l]) => `<button aria-pressed="${S.show === k}" data-show="${k}">${l}</button>`).join("")}</div>
+      <button class="btn" data-act="addprod" ${S.canWrite ? "" : "disabled"}>${ICON.plus}Ajouter un produit</button></div>
+    ${html || `<p class="empty-note">Aucune référence ne correspond.</p>`}`;
+}
+function prodRow(cat, ctx, it, P, skey, gi, g) {
+  const p = ctx.prod(it.id);
+  const lowres = p.img && Math.max(p.imgW || 0, p.imgH || 0) < 400;
+  const tags = [];
+  if (cat.overrides[it.id]) tags.push(`<span class="badge blue">Modifiée ici</span>`);
+  if (S.lib[it.id] && S.lib[it.id].custom) tags.push(`<span class="badge">Ajoutée</span>`);
+  if (p.avail === "sur_demande") tags.push(`<span class="badge">Sur demande</span>`);
+  if (p.avail === "hors_location") tags.push(`<span class="badge warn">Hors location</span>`);
+  if (lowres && it.on) tags.push(`<span class="badge warn" title="Photo de moins de 400 pixels : elle sera affichée en petit">Photo basse déf.</span>`);
+  const idx = g.items.indexOf(it);
+  const dis = S.canWrite ? "" : "disabled";
+  return `<div class="prow${it.on ? "" : " off"}" data-id="${esc(it.id)}">
+    <label class="chk"><input type="checkbox" data-act="on" ${it.on ? "checked" : ""} ${dis} aria-label="Inclure ${esc(p.name)}"></label>
+    <div class="pthumb">${p.img ? `<img src="${esc(ASSET(p.img))}" alt="" loading="lazy">` : ""}</div>
+    <div class="pinfo"><b>${esc(p.name)}</b><small>${esc([p.brand, p.kind].filter(Boolean).join(" · "))}</small>${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}</div>
+    <div class="pprice">${cat.options.prices === false && p.avail !== "hors_location" ? `<small>tarif masqué</small>` : priceTxt(p)}</div>
+    <select data-act="size" aria-label="Format de la fiche" ${dis}>${Model.SIZES.map(([k, l]) => `<option value="${k}" ${it.size === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
+    <div class="ppage">${P.prodPage[it.id] ? `<b>${P.prodPage[it.id]}</b>page` : "–"}</div>
+    <div class="pacts"><button class="ib" data-act="mv" data-d="-1" ${idx === 0 ? "disabled" : dis} aria-label="Monter">${ICON.up}</button><button class="ib" data-act="mv" data-d="1" ${idx === g.items.length - 1 ? "disabled" : dis} aria-label="Descendre">${ICON.down}</button><button class="ib" data-act="edit" aria-label="Modifier ${esc(p.name)}">${ICON.edit}</button></div>
+  </div>`;
+}
+
+/* ---- onglet sections */
+function sectionsHTML(cat) {
+  const P = Render.paginate(ctxOf(cat));
+  const nums = {}; P.secs.forEach((s) => (nums[s.key] = s));
+  const dis = S.canWrite ? "" : "disabled";
+  return `<p class="lede" style="margin:0 0 16px">L'ordre des sections ici est celui du catalogue. Une section sans référence cochée n'apparaît pas dans le PDF.</p>` +
+    cat.sections.map((s, i) => {
+      const info = nums[s.key];
+      const open = S.openSec === s.key;
+      const total = s.groups.reduce((a, g) => a + g.items.length, 0);
+      const guide = s.guide && S.base.guides[s.guide];
+      return `<div class="secedit"${open ? " open" : ""} data-s="${esc(s.key)}"><div class="sec-top">
+        <label class="chk"><input type="checkbox" data-act="secinc" ${s.include !== false ? "checked" : ""} ${dis} aria-label="Afficher la section"></label>
+        <span class="num">${info ? info.num : "–"}</span>
+        <h2>${esc(s.title)} <small>${info ? `${info.count} réf. · pages ${info.firstPage}–${info.lastPage}` : s.include === false ? "masquée" : "aucune référence cochée"}</small></h2>
+        <button class="ib" data-act="secmv" data-d="-1" ${i === 0 ? "disabled" : dis} aria-label="Monter">${ICON.up}</button>
+        <button class="ib" data-act="secmv" data-d="1" ${i === cat.sections.length - 1 ? "disabled" : dis} aria-label="Descendre">${ICON.down}</button>
+        <button class="btn sm ghost" data-act="secopen">${open ? "Fermer" : "Modifier"}</button></div>
+        ${open ? `<div class="inner">
+          <div class="two"><label class="f"><span>Titre</span><input type="text" id="s-title" data-sf="title" value="${esc(s.title)}" ${dis}></label>
+            <label class="f"><span>Libellé court (bandeau de couverture)</span><input type="text" id="s-short" data-sf="short" value="${esc(s.short || "")}" ${dis}></label></div>
+          <label class="f"><span>Accroche</span><input type="text" id="s-lead" data-sf="lead" value="${esc(s.lead || "")}" ${dis}></label>
+          <label class="f"><span>Texte d'introduction</span><textarea id="s-intro" data-sf="intro" rows="4" ${dis}>${esc(s.intro || "")}</textarea></label>
+          <div class="hero-pick"><div class="pv"><img src="${esc(THUMB(s.hero))}" alt="" style="object-position:${esc(s.heroPos || "50% 50%")}"></div>
+            <div style="display:grid;gap:10px"><button class="btn sm" data-act="secphoto" ${dis}>Changer la photo d'ouverture</button>
+              <label class="f"><span>Cadrage</span><select id="s-pos" data-sf="heroPos" ${dis}>${POS.map(([v, l]) => `<option value="${v}" ${s.heroPos === v ? "selected" : ""}>${l}</option>`).join("")}${POS.some(([v]) => v === s.heroPos) ? "" : `<option selected value="${esc(s.heroPos || "50% 50%")}">Personnalisé</option>`}</select></label></div></div>
+          ${guide ? `<label class="chk"><input type="checkbox" data-act="secguide" ${s.showGuide !== false ? "checked" : ""} ${dis}> Inclure la page « Comprendre » : ${esc(guide.title)}</label>` : ""}
+          <fieldset class="box"><legend>Groupes de la section (dans l'ordre)</legend><div class="glist">
+            ${s.groups.map((g, gi) => `<div class="g"><input type="text" id="g-${esc(s.key)}-${gi}" data-act="grpname" data-g="${gi}" value="${esc(g.name)}" aria-label="Nom du groupe" ${dis}>
+              <small>${g.items.filter((x) => x.on).length} / ${g.items.length}</small>
+              <span style="display:flex"><button class="ib" data-act="grpmv" data-g="${gi}" data-d="-1" ${gi === 0 ? "disabled" : dis} aria-label="Monter">${ICON.up}</button><button class="ib" data-act="grpmv" data-g="${gi}" data-d="1" ${gi === s.groups.length - 1 ? "disabled" : dis} aria-label="Descendre">${ICON.down}</button><button class="ib" data-act="grpdel" data-g="${gi}" ${g.items.length ? "disabled title=\"Déplacez d'abord ses références\"" : dis} aria-label="Supprimer le groupe">${ICON.x}</button></span></div>`).join("")}
+            </div><div><button class="btn sm" data-act="grpadd" ${dis}>${ICON.plus}Ajouter un groupe</button></div></fieldset>
+          ${s.custom && !total ? `<div><button class="btn sm danger" data-act="secdel" ${dis}>Supprimer cette section</button></div>` : ""}
+        </div>` : ""}</div>`;
+    }).join("") + `<button class="btn" data-act="secadd" ${dis}>${ICON.plus}Ajouter une section</button>`;
+}
+
+/* ---- onglet couverture et pages */
+function pagesHTML(cat) {
+  const c = cat.cover, o = cat.options;
+  const dis = S.canWrite ? "" : "disabled";
+  const ctx = ctxOf(cat);
+  const P = Render.paginate(ctx);
+  const inCat = new Set(Object.keys(P.prodPage));
+  const mode = o.configs || "auto";
+  const cfgs = S.base.configs.map((cf) => {
+    const n = cf.items.filter(([id]) => inCat.has(id)).length;
+    const checked = mode === "auto" ? n === cf.items.length : mode.includes(cf.id);
+    return `<label class="chk"><input type="checkbox" data-act="cfg" data-id="${cf.id}" ${checked ? "checked" : ""} ${mode === "auto" ? "disabled" : dis}> ${esc(cf.title)} <small style="color:var(--muted)">${n} / ${cf.items.length} présentes</small></label>`;
+  }).join("");
+  return `<div class="pages-layout"><div class="cover-pv"><div class="cover-host" id="coverhost"></div>
+      <button class="btn sm" style="margin-top:10px" data-act="coverphoto" ${dis}>Changer la photo de couverture</button></div>
+    <div class="opts">
+      <fieldset class="box"><legend>Couverture</legend>
+        <div class="two"><label class="f"><span>Titre, ligne 1</span><input type="text" id="c-line1" data-cf="line1" value="${esc(c.line1)}" ${dis}></label>
+          <label class="f"><span>Titre, ligne 2 (en bleu)</span><input type="text" id="c-line2" data-cf="line2" value="${esc(c.line2)}" ${dis}></label></div>
+        <label class="f"><span>Surtitre</span><input type="text" id="c-kicker" data-cf="kicker" value="${esc(c.kicker)}" ${dis}></label>
+        <label class="f"><span>Accroche</span><input type="text" id="c-tagline" data-cf="tagline" value="${esc(c.tagline)}" ${dis}></label>
+        <div class="two"><label class="f"><span>Édition</span><input type="text" id="c-edition" data-cf="edition" value="${esc(c.edition)}" ${dis}></label>
+          <label class="f"><span>Préparé pour (client, facultatif)</span><input type="text" id="c-client" data-cf="client" value="${esc(c.client || "")}" placeholder="Nom de l'association ou de l'événement" ${dis}></label></div>
+      </fieldset>
+      <fieldset class="box"><legend>Pages du catalogue</legend><div class="checks">
+        ${Model.PAGE_KEYS.map(([k, l]) => `<label class="chk"><input type="checkbox" data-act="page" data-k="${k}" ${o.pages[k] !== false ? "checked" : ""} ${dis}> ${esc(l)}</label>`).join("")}
+      </div><p style="margin:0;color:var(--muted);font-size:13px">Les pages « Comprendre » se règlent section par section, dans l'onglet Sections.</p></fieldset>
+      <fieldset class="box"><legend>Tarifs</legend>
+        <label class="chk"><input type="checkbox" data-act="opt" data-k="prices" ${o.prices !== false ? "checked" : ""} ${dis}> Afficher les tarifs sur les fiches</label>
+        <label class="f"><span>Mention sur les tarifs (infos pratiques et dernière page)</span><input type="text" id="o-pricenote" data-of="priceNote" value="${esc(o.priceNote || "")}" ${dis}></label></fieldset>
+      <fieldset class="box"><legend>Configurations types</legend>
+        <label class="chk"><input type="checkbox" data-act="cfgauto" ${mode === "auto" ? "checked" : ""} ${dis}> Automatique : uniquement celles dont tout le matériel est dans ce catalogue</label>
+        <div class="checks">${cfgs}</div></fieldset>
+      <fieldset class="box"><legend>Mise en page</legend>
+        <label class="chk"><input type="checkbox" data-act="opt" data-k="fillers" ${o.fillers !== false ? "checked" : ""} ${dis}> Compléter les pages incomplètes avec une photo d'événement</label>
+        <label class="chk"><input type="checkbox" data-act="opt" data-k="pad4" ${o.pad4 !== false ? "checked" : ""} ${dis}> Nombre de pages multiple de 4, pour l'impression en livret (pages « Notes » ajoutées)</label>
+        <div class="two"><label class="f"><span>Titre courant (haut des pages)</span><input type="text" id="o-run" data-of="runTitle" value="${esc(o.runTitle || "")}" ${dis}></label>
+          <label class="f"><span>Couleur d'accent</span><span class="swatches"><input type="color" id="o-accent" data-act="accent" value="${esc(o.accent || "#209fe8")}" ${dis} aria-label="Couleur d'accent">
+            ${(o.accent || "#209fe8").toLowerCase() !== "#209fe8" ? `<button class="btn sm ghost" data-act="accentreset" ${dis}>Bleu Sono ESEO</button>` : `<small style="font-weight:500">Bleu Sono ESEO</small>`}</span></label></div></fieldset>
+      <fieldset class="box"><legend>Catalogue</legend>
+        <label class="f"><span>Description (pour vous, n'apparaît pas dans le PDF)</span><input type="text" id="o-desc" data-catf="description" value="${esc(cat.description || "")}" ${dis}></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="exportjson">Exporter ce catalogue (.json)</button></div></fieldset>
+    </div></div>`;
+}
+
+/* ---- onglet aperçu */
+function previewHTML(cat) {
+  return `<div class="pv-bar"><div class="seg" role="group" aria-label="Disposition"><button aria-pressed="${S.spreads}" data-spread="1">Doubles pages</button><button aria-pressed="${!S.spreads}" data-spread="0">Pages</button></div>
+      <label class="chk">Taille <input type="range" id="zoom" min="0.16" max="0.6" step="0.02" value="${S.zoom}" aria-label="Taille de l'aperçu"></label>
+      <span style="flex:1"></span><button class="btn primary" data-act="pdf">${ICON.pdf}Générer le PDF</button></div>
+    <div id="warns"></div>
+    <div class="pv-wrap"><div class="pv-host" id="pvhost"><div class="loading"><div>Mise en page des pages…</div></div></div></div>`;
+}
+let previewSeq = 0;
+function fontFacesCss() { return Exporter.fontFaces((f) => "fonts/" + f); }
+async function renderPreview() {
+  const seq = ++previewSeq;
+  const host = $("#pvhost"); if (!host) return;
+  const cat = cur(); const ctx = ctxOf(cat);
+  const { html, P } = Render.renderCatalogue(ctx, (p) => esc(ASSET(p)));
+  const sh = host.shadowRoot || host.attachShadow({ mode: "open" });
+  const spreads = S.spreads;
+  sh.innerHTML = `<style>${S.css}
+    .doc { --bleed: 0mm; display: grid; gap: 10mm 0; justify-content: center; grid-template-columns: ${spreads ? "repeat(2, 210mm)" : "repeat(auto-fill, 210mm)"}; ${spreads ? "" : "column-gap: 8mm;"} width: max-content; margin: 0 auto; }
+    ${spreads ? ".doc > .page:first-child { grid-column: 2; }" : ""}
+    .doc > .page { box-shadow: 0 2mm 6mm rgba(0,0,0,.45); cursor: zoom-in; }
+    .doc.measuring { zoom: 1 !important; }
+  </style><div class="doc measuring" style="zoom:1">${html}</div>`;
+  const doc = sh.querySelector(".doc");
+  if (!spreads) doc.style.maxWidth = "100%";
+  try { await document.fonts.ready; } catch (e) {}
+  await Promise.all([...sh.querySelectorAll("img")].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))));
+  if (seq !== previewSeq) return;
+  const rep = Render.fitPages(sh);
+  doc.classList.remove("measuring");
+  doc.style.zoom = S.zoom;
+  if (!spreads) doc.style.gridTemplateColumns = `repeat(${Math.max(1, Math.floor((host.clientWidth) / ((210 + 8) * 3.78 * S.zoom)))}, 210mm)`;
+  showWarnings(cat, ctx, P, rep);
+}
+function showWarnings(cat, ctx, P, rep) {
+  const w = [];
+  const byPage = {};
+  for (const r of rep) {
+    if (r.still || r.overflowPage || r.innerOverflow > 2) {
+      const p = r.id && ctx.prod(r.id);
+      const k = r.page + (p ? p.id : r.cls);
+      if (byPage[k]) continue; byPage[k] = 1;
+      w.push(`<li>Page ${r.page} : ${p ? `le texte de « ${esc(p.name)} » dépasse de sa fiche. Raccourcissez-le ou passez la fiche à un format plus grand.` : "un bloc dépasse de la page."} <button data-goto="${r.page}">Voir</button></li>`);
+    }
+  }
+  const low = [];
+  for (const id of Object.keys(P.prodPage)) {
+    const p = ctx.prod(id);
+    if (!p.img) w.push(`<li>« ${esc(p.name)} » n'a pas de photo. <button data-goto="${P.prodPage[id]}">Voir</button></li>`);
+    else if (Math.max(p.imgW || 0, p.imgH || 0) < 400) low.push(`<li>${esc(p.name)} (${p.imgW}×${p.imgH} px), page ${P.prodPage[id]} <button data-goto="${P.prodPage[id]}">Voir</button></li>`);
+  }
+  const fill = P.pages.filter((pg) => pg.kind === "products" && ((pg.layout === "feature2" && pg.prods.length < 3) || ({ duo: 2, trio: 3, quad: 4, six: 6 }[pg.layout] || 0) > pg.prods.length)).length;
+  const el = $("#warns"); if (!el) return;
+  const notes = P.pages.filter((p) => p.kind === "notes").length;
+  el.innerHTML = `<div class="warns${w.length ? "" : " okay"}"><div><b>${P.pages.length} pages</b> · ${P.nRefs} références${fill ? ` · ${fill} page${fill > 1 ? "s" : ""} complétée${fill > 1 ? "s" : ""} par une photo` : ""}${notes ? ` · ${notes} page${notes > 1 ? "s" : ""} « Notes » pour arriver à un multiple de 4` : ""}.</div>
+    ${w.length ? `<details open><summary>${w.length} point${w.length > 1 ? "s" : ""} à vérifier</summary><ul>${w.join("")}</ul></details>` : "<div>Aucun débordement de texte : toutes les fiches tiennent dans leur emplacement.</div>"}
+    ${low.length ? `<details><summary>${low.length} photo${low.length > 1 ? "s" : ""} en basse définition, affichée${low.length > 1 ? "s" : ""} en petit pour rester nette${low.length > 1 ? "s" : ""} : à remplacer si vous en avez de meilleures</summary><ul>${low.join("")}</ul></details>` : ""}</div>`;
+}
+function openLightbox(no) {
+  const host = $("#pvhost"); if (!host || !host.shadowRoot) return;
+  const pages = [...host.shadowRoot.querySelectorAll(".page")];
+  let i = Math.max(0, Math.min(pages.length - 1, no - 1));
+  const lb = document.createElement("div");
+  lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Page en grand");
+  lb.innerHTML = `<button class="ib" data-lb="-1" aria-label="Page précédente">${ICON.left}</button><div class="lb-host"></div><button class="ib" data-lb="1" aria-label="Page suivante">${ICON.right}</button><button class="ib close" data-lb="x" aria-label="Fermer">${ICON.x}</button>`;
+  document.body.appendChild(lb);
+  const h = lb.querySelector(".lb-host");
+  const sh = h.attachShadow({ mode: "open" });
+  const show = () => {
+    const z = Math.min((window.innerHeight - 32) / 1123, (window.innerWidth - 140) / 794);
+    sh.innerHTML = `<style>${S.css} .doc{--bleed:0mm}</style><div class="doc" style="zoom:${z.toFixed(3)}">${pages[i].outerHTML}</div>`;
+  };
+  show();
+  const key = (e) => { if (e.key === "Escape") close(); if (e.key === "ArrowRight") { i = Math.min(pages.length - 1, i + 1); show(); } if (e.key === "ArrowLeft") { i = Math.max(0, i - 1); show(); } };
+  const close = () => { lb.remove(); document.removeEventListener("keydown", key); };
+  lb.addEventListener("click", (e) => { const b = e.target.closest("[data-lb]"); if (!b) { if (e.target === lb) close(); return; } if (b.dataset.lb === "x") close(); else { i = Math.max(0, Math.min(pages.length - 1, i + +b.dataset.lb)); show(); } });
+  document.addEventListener("keydown", key);
+  lb.querySelector(".close").focus();
+}
+function renderCoverPreview() {
+  const host = $("#coverhost"); if (!host) return;
+  const cat = cur();
+  const { html } = Render.renderCatalogue(ctxOf(cat), (p) => esc(ASSET(p)));
+  const first = html.slice(0, html.indexOf("</section>") + 10);
+  const sh = host.shadowRoot || host.attachShadow({ mode: "open" });
+  const z = host.clientWidth / 793.7;
+  sh.innerHTML = `<style>${S.css}</style><div class="doc" style="--bleed:0mm;zoom:${z.toFixed(4)}">${first}</div>`;
+  document.fonts.ready.then(() => Render.fitPages(sh));
+}
+
+/* ---- bibliothèque */
+function libHTML() {
+  const q = S.q.trim().toLowerCase();
+  const ids = Model.libIds(S.lib);
+  const order = new Map(); S.base.sections.forEach((s) => s.groups.forEach((g) => g.items.forEach((it) => order.set(it.id, order.size))));
+  const prods = ids.map((id) => Model.libProduct(id, S.lib)).sort((a, b) => (order.get(a.id) ?? 1e9) - (order.get(b.id) ?? 1e9)).filter((p) => !q || [p.name, p.brand, p.kind, p.ref].some((x) => String(x || "").toLowerCase().includes(q)));
+  const secs = S.base.sections.map((s) => ({ key: s.key, title: s.title }));
+  let html = "";
+  for (const s of secs) {
+    const ps = prods.filter((p) => (p.section || secs[0].key) === s.key);
+    if (!ps.length) continue;
+    html += `<div class="sec-block"><div class="sec-top"><h2>${esc(s.title)} <small>${ps.length} références</small></h2></div>` +
+      ps.map((p) => {
+        const d = S.lib[p.id] || {};
+        const tags = [];
+        if (d.custom) tags.push(`<span class="badge">Ajoutée</span>`);
+        else if (Object.keys(d).length) tags.push(`<span class="badge blue">Modifiée</span>`);
+        if (p.avail === "sur_demande") tags.push(`<span class="badge">Sur demande</span>`);
+        if (p.avail === "hors_location") tags.push(`<span class="badge warn">Hors location</span>`);
+        return `<div class="prow" data-id="${esc(p.id)}" style="grid-template-columns: 54px minmax(0,1fr) auto auto">
+          <div class="pthumb">${p.img ? `<img src="${esc(ASSET(p.img))}" alt="" loading="lazy">` : ""}</div>
+          <div class="pinfo"><b>${esc(p.name)}</b><small>${esc([p.brand, p.kind, p.group].filter(Boolean).join(" · "))}</small>${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}</div>
+          <div class="pprice">${priceTxt(p)}</div>
+          <div class="pacts"><button class="ib" data-act="libedit" aria-label="Modifier ${esc(p.name)}">${ICON.edit}</button></div></div>`;
+      }).join("") + `</div>`;
+  }
+  return `<section class="band"><div class="home-head"><div><h1 class="big">Bibliothèque produits</h1>
+      <p class="lede">Les fiches de référence, communes à tous les catalogues. Une modification faite ici s'applique partout, sauf dans les catalogues qui ont leur propre version de la fiche.</p></div>
+      <div class="actions"><button class="btn primary" data-act="libadd" ${S.canWrite ? "" : "disabled"}>${ICON.plus}Ajouter un produit</button></div></div>
+    <div class="toolbar"><input type="search" id="q" placeholder="Rechercher une référence, une marque…" value="${esc(S.q)}" aria-label="Rechercher"><span style="color:var(--muted);font-size:14px">${prods.length} références</span></div>
+    ${html || `<p class="empty-note">Aucune référence ne correspond.</p>`}</section>`;
+}
+
+/* ------------------------------------------------- tiroir d'édition produit */
+function closeDrawer() { $("#drawer").innerHTML = ""; S.drawer = null; }
+function openProduct(id, scope) {
+  S.drawer = { id, scope: scope || (S.view === "lib" ? "lib" : "cat") };
+  drawProduct();
+}
+function drawProduct() {
+  const { id, scope } = S.drawer;
+  const cat = cur();
+  const inCat = S.view === "cat" && cat;
+  const p = scope === "cat" && inCat ? Model.effProduct(id, S.lib, cat) : Model.libProduct(id, S.lib);
+  if (!p) { closeDrawer(); return; }
+  const ov = inCat ? cat.overrides[id] || {} : {};
+  const libd = S.lib[id] || {};
+  const base = S.base.products.find((x) => x.id === id);
+  const isMod = (f) => (scope === "cat" ? f in ov : base && !libd.custom ? f in libd : false);
+  const dis = S.canWrite ? "" : "disabled";
+  const lab = (f, text) => `<span>${text}${isMod(f) ? ` <span class="mod">${scope === "cat" ? "modifié ici" : "modifié"} <button data-reset="${f}">rétablir</button></span>` : ""}</span>`;
+  const loc = inCat ? findItem(cat, id) : null;
+  const lowres = p.img && Math.max(p.imgW || 0, p.imgH || 0) < 400;
+  const nOv = Object.keys(ov).length;
+  $("#drawer").innerHTML = `<div class="scrim" data-act="dclose"></div>
+  <aside class="drawer" role="dialog" aria-label="Modifier ${esc(p.name)}">
+    <header><div class="pthumb">${p.img ? `<img src="${esc(ASSET(p.img))}" alt="">` : ""}</div><h2>${esc(p.name)}</h2><button class="ib" data-act="dclose" aria-label="Fermer">${ICON.x}</button></header>
+    <div class="scope">${inCat ? `<div class="seg" role="group" aria-label="Portée des modifications"><button aria-pressed="${scope === "cat"}" data-scope="cat">Pour ce catalogue</button><button aria-pressed="${scope === "lib"}" data-scope="lib">Pour tous les catalogues</button></div>
+      <div>${scope === "cat" ? `Les changements ne concernent que « ${esc(cat.name)} ».` : `Les changements s'appliquent à la bibliothèque, donc à tous les catalogues${nOv ? ` (sauf ${nOv} champ${nOv > 1 ? "s" : ""} déjà modifié${nOv > 1 ? "s" : ""} dans ce catalogue)` : ""}.`}</div>`
+      : `<div>Fiche de la bibliothèque : les changements s'appliquent à tous les catalogues, sauf là où la fiche a été modifiée localement.</div>`}</div>
+    <div class="body">
+      ${loc ? `<fieldset class="box"><legend>Dans ce catalogue</legend>
+        <label class="chk"><input type="checkbox" data-act="don" ${loc.it.on ? "checked" : ""} ${dis}> Inclure cette référence</label>
+        <div class="three"><label class="f"><span>Section</span><select id="d-sec" data-act="dsec" ${dis}>${cat.sections.map((s) => `<option value="${esc(s.key)}" ${s === loc.s ? "selected" : ""}>${esc(s.title)}</option>`).join("")}</select></label>
+          <label class="f"><span>Groupe</span><select id="d-grp" data-act="dgrp" ${dis}>${loc.s.groups.map((g, gi) => `<option value="${gi}" ${g === loc.g ? "selected" : ""}>${esc(g.name)}</option>`).join("")}<option value="new">Nouveau groupe…</option></select></label>
+          <label class="f"><span>Format de la fiche</span><select id="d-size" data-act="dsize" ${dis}>${Model.SIZES.map(([k, l]) => `<option value="${k}" ${loc.it.size === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label></div></fieldset>` : ""}
+      <div class="photo-edit"><div class="pv">${p.img ? `<img src="${esc(ASSET(p.img))}" alt="">` : "Pas de photo"}</div>
+        <div><span style="font-weight:600;font-size:13px;color:var(--muted)">${lab("img", "Photo").replace(/^<span>|<\/span>$/g, "")}</span>
+          <div class="acts" style="margin-top:6px"><button class="btn sm" data-act="dphoto" ${dis}>Choisir une photo</button><button class="btn sm" data-act="dupload" ${dis}>Importer une photo</button></div>
+          <small>${p.img ? `${p.imgW || "?"} × ${p.imgH || "?"} px${lowres ? " : basse définition, affichée en petit pour rester nette." : ""}` : ""}</small></div></div>
+      <label class="f">${lab("name", "Nom")}<input type="text" id="d-name" data-f="name" value="${esc(p.name)}" ${dis}></label>
+      <div class="two"><label class="f">${lab("brand", "Marque")}<input type="text" id="d-brand" data-f="brand" value="${esc(p.brand || "")}" ${dis}></label>
+        <label class="f">${lab("kind", "Type de matériel")}<input type="text" id="d-kind" data-f="kind" value="${esc(p.kind || "")}" ${dis}></label></div>
+      <label class="f">${lab("intro", "Présentation")}<textarea id="d-intro" data-f="intro" rows="4" ${dis}>${esc(p.intro || "")}</textarea></label>
+      <fieldset class="box"><legend>Caractéristiques techniques${isMod("specs") ? ` <span class="mod">modifiées <button data-reset="specs">rétablir</button></span>` : ""}</legend>
+        <div id="specs">${(p.specs || []).map(([k, v], i) => specRow(k, v, i, (p.specs || []).length, dis)).join("")}</div>
+        <div><button class="btn sm" data-act="specadd" ${dis}>${ICON.plus}Ajouter une ligne</button></div></fieldset>
+      <label class="f">${lab("uses", "Usages conseillés (un par ligne)")}<textarea id="d-uses" data-f="uses" rows="3" ${dis}>${esc((p.uses || []).join("\n"))}</textarea></label>
+      <label class="f">${lab("note", "Note (encadré orange)")}<textarea id="d-note" data-f="note" rows="2" ${dis}>${esc(p.note || "")}</textarea></label>
+      <div class="three"><label class="f">${lab("price", "Tarif (€)")}<input type="number" id="d-price" data-f="price" min="0" step="0.5" value="${p.price ?? ""}" ${dis}></label>
+        <label class="f">${lab("unit", "Unité")}<select id="d-unit" data-f="unit" ${dis}>${UNITS.map(([v, l]) => `<option value="${esc(v)}" ${p.unit === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+        <label class="f">${lab("avail", "Disponibilité")}<select id="d-avail" data-f="avail" ${dis}>${AVAIL.map(([v, l]) => `<option value="${v}" ${p.avail === v ? "selected" : ""}>${l}</option>`).join("")}</select></label></div>
+      <div class="two"><label class="f">${lab("ref", "Référence")}<input type="text" id="d-ref" data-f="ref" value="${esc(p.ref || "")}" ${dis}></label>
+        <label class="f">${lab("url", "Lien de la fiche (https://…)")}<input type="url" id="d-url" data-f="url" value="${esc(p.url || "")}" ${dis}></label></div>
+      ${scope === "lib" ? `<fieldset class="box"><legend>Place par défaut (nouveaux catalogues)</legend><div class="three">
+        <label class="f"><span>Section</span><select id="d-dsec" data-f="section" ${dis}>${S.base.sections.map((s) => `<option value="${s.key}" ${p.section === s.key ? "selected" : ""}>${esc(s.title)}</option>`).join("")}</select></label>
+        <label class="f"><span>Groupe</span><input type="text" id="d-dgrp" data-f="group" value="${esc(p.group || "")}" ${dis}></label>
+        <label class="f"><span>Format</span><select id="d-dsize" data-f="size" ${dis}>${Model.SIZES.map(([k, l]) => `<option value="${k}" ${p.size === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label></div></fieldset>` : ""}
+      ${base && p.sitePrice ? `<p style="margin:0;color:var(--muted);font-size:13px">Sur sonoeseo.com (relevé du ${esc(S.base.editorial.dateReleve)}) : « ${esc(p.siteName)} », ${esc(p.sitePrice)}.${p.source ? ` Caractéristiques vérifiées : ${esc(p.source)}.` : ""}</p>` : ""}
+    </div>
+    <footer>${scope === "cat" && nOv ? `<button class="btn sm ghost" data-act="dresetall" ${dis}>Rétablir la fiche de la bibliothèque</button>` : `<span></span>`}
+      ${scope === "lib" && libd.custom ? `<button class="btn sm danger" data-act="ddelete" ${dis}>Supprimer ce produit</button>` : ""}
+      <button class="btn primary" data-act="dclose">Terminé</button></footer>
+  </aside>`;
+}
+function specRow(k, v, i, n, dis) {
+  return `<div class="specrow" data-i="${i}"><input type="text" id="sk${i}" data-spec="k" value="${esc(k)}" aria-label="Libellé" ${dis}><input type="text" id="sv${i}" data-spec="v" value="${esc(v)}" aria-label="Valeur" ${dis}>
+    <span style="display:flex"><button class="ib" data-act="specmv" data-d="-1" ${i === 0 ? "disabled" : dis} aria-label="Monter">${ICON.up}</button><button class="ib" data-act="specmv" data-d="1" ${i === n - 1 ? "disabled" : dis} aria-label="Descendre">${ICON.down}</button><button class="ib" data-act="specdel" ${dis} aria-label="Supprimer la ligne">${ICON.x}</button></span></div>`;
+}
+function readSpecs() { return $$("#specs .specrow").map((r) => [r.querySelector('[data-spec="k"]').value, r.querySelector('[data-spec="v"]').value]).filter(([k, v]) => k.trim() || v.trim()); }
+function setField(f, v) {
+  const { id, scope } = S.drawer;
+  if (scope === "cat" && S.view === "cat") setCatField(id, f, v); else setLibField(id, f, v);
+}
+function fieldValue(f, el) {
+  if (f === "uses") return el.value.split("\n").map((x) => x.trim()).filter(Boolean);
+  if (f === "price") return el.value === "" ? null : Number(el.value);
+  return el.value;
+}
+
+/* --------------------------------------------------- sélecteur de photos */
+function pickPhoto(kind, current, onPick) {
+  const m = $("#modal");
+  const prod = kind === "product";
+  const list = prod ? S.base.productPhotos : S.base.photos;
+  m.innerHTML = `<div class="modal" role="dialog" aria-label="Choisir une photo"><div class="card wide">
+    <h2>${prod ? "Photos produits" : "Photos d'événements"}</h2>
+    <p style="margin:0;color:var(--muted)">${prod ? "Toutes les photos de produits du catalogue d'origine." : "Photos des prestations Sono ESEO publiées sur sonoeseo.com."} Vous pouvez aussi importer une image depuis votre ordinateur.</p>
+    <div class="pgrid${prod ? " prod" : ""}">${list.map((ph) => `<button type="button" data-path="${esc(ph.path)}" aria-pressed="${ph.path === current}" title="${esc(ph.label || ph.path.split("/").pop())}"><img src="${esc(prod ? ASSET(ph.path) : THUMB(ph.path))}" alt="" loading="lazy">${ph.label ? `<small>${esc(ph.label)}</small>` : ""}</button>`).join("")}</div>
+    <div class="foot"><button class="btn" data-up="1">Importer une image…</button><button class="btn" data-close="1">Annuler</button></div></div></div>`;
+  const close = () => (m.innerHTML = "");
+  m.onclick = async (e) => {
+    const b = e.target.closest("[data-path]");
+    if (b) { const ph = list.find((x) => x.path === b.dataset.path); close(); onPick({ path: ph.path, w: ph.w, h: ph.h }); return; }
+    if (e.target.closest("[data-close]") || e.target.classList.contains("modal")) close();
+    if (e.target.closest("[data-up]")) { close(); uploadPhoto(onPick); }
+  };
+}
+function uploadPhoto(onPick) {
+  if (!S.canWrite) return;
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/jpeg,image/png,image/webp";
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    let bmp; try { bmp = await createImageBitmap(f); } catch (e) { toast("Cette image n'a pas pu être lue. Essayez un fichier JPEG ou PNG."); return; }
+    const w = bmp.width, h = bmp.height;
+    try {
+      if (S.assets) {
+        toast("Import de la photo…", 8000);
+        const r = await S.assets.upload(f);
+        onPick({ path: "/_blob/" + r.id, w, h }); toast("Photo importée.");
+      } else if (S.mode === "local") {
+        const k = Math.min(1, 1400 / Math.max(w, h));
+        const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+        const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+        onPick({ path: c.toDataURL("image/jpeg", 0.85), w: c.width, h: c.height });
+      } else toast("L'import de photos est réservé aux personnes qui peuvent modifier la page.");
+    } catch (e) { toast("L'import de la photo a échoué. Réessayez."); }
+  };
+  inp.click();
+}
+
+/* ------------------------------------------------------------- dialogues */
+function confirmBox(title, text, okLabel, onOk, danger = true) {
+  const m = $("#modal");
+  m.innerHTML = `<div class="modal" role="dialog" aria-label="${esc(title)}"><div class="card" style="width:min(480px,100%)"><h2>${esc(title)}</h2><p style="margin:0">${esc(text)}</p>
+    <div class="foot"><button class="btn" data-c="0">Annuler</button><button class="btn ${danger ? "danger" : "primary"}" data-c="1">${esc(okLabel)}</button></div></div></div>`;
+  m.onclick = (e) => { const b = e.target.closest("[data-c]"); if (b || e.target.classList.contains("modal")) { m.innerHTML = ""; if (b && b.dataset.c === "1") onOk(); } };
+  m.querySelector('[data-c="1"]').focus();
+}
+function promptBox(title, label, value, okLabel, onOk) {
+  const m = $("#modal");
+  m.innerHTML = `<div class="modal" role="dialog" aria-label="${esc(title)}"><div class="card" style="width:min(480px,100%)"><h2>${esc(title)}</h2>
+    <form id="pform" style="display:grid;gap:14px"><label class="f"><span>${esc(label)}</span><input type="text" id="pval" value="${esc(value)}" required></label>
+    <div class="foot"><button class="btn" type="button" data-c="0">Annuler</button><button class="btn primary" type="submit">${esc(okLabel)}</button></div></form></div></div>`;
+  const inp = $("#pval"); inp.focus(); inp.select();
+  m.onclick = (e) => { if (e.target.closest('[data-c="0"]') || e.target.classList.contains("modal")) m.innerHTML = ""; };
+  $("#pform").onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; m.innerHTML = ""; onOk(v); };
+}
+function newCatalogueBox() {
+  const m = $("#modal");
+  const cats = Object.values(S.cats);
+  m.innerHTML = `<div class="modal" role="dialog" aria-label="Nouveau catalogue"><div class="card"><h2>Nouveau catalogue</h2>
+    <form id="nform" style="display:grid;gap:16px">
+      <div class="choice">${Model.PRESETS.map((p, i) => `<label><input type="radio" name="from" value="p:${p.id}" ${i === 0 ? "checked" : ""}><b>${esc(p.name)}</b><span>${esc(p.desc)}</span></label>`).join("")}
+        ${cats.map((c) => `<label><input type="radio" name="from" value="c:${esc(c.id)}"><b>Copie de « ${esc(c.name)} »</b><span>Même sélection, mêmes textes et réglages.</span></label>`).join("")}</div>
+      <div class="two"><label class="f"><span>Nom du catalogue</span><input type="text" id="nname" required placeholder="Par exemple : Gala ASAES 2027"></label>
+        <label class="f"><span>Préparé pour (facultatif, sur la couverture)</span><input type="text" id="nclient" placeholder="Nom du client"></label></div>
+      <div class="foot"><button class="btn" type="button" data-c="0">Annuler</button><button class="btn primary" type="submit">Créer le catalogue</button></div></form></div></div>`;
+  const nm = $("#nname");
+  const sync = () => { const v = (m.querySelector('input[name="from"]:checked') || {}).value || ""; if (!nm.dataset.touched) { nm.value = v.startsWith("p:") ? Model.PRESETS.find((p) => p.id === v.slice(2)).name : "Copie de " + (S.cats[v.slice(2)] || {}).name; } };
+  nm.oninput = () => (nm.dataset.touched = "1");
+  m.onchange = (e) => { if (e.target.name === "from") sync(); };
+  sync(); nm.focus(); nm.select();
+  m.onclick = (e) => { if (e.target.closest('[data-c="0"]') || e.target.classList.contains("modal")) m.innerHTML = ""; };
+  $("#nform").onsubmit = (e) => {
+    e.preventDefault();
+    const from = m.querySelector('input[name="from"]:checked').value;
+    const name = nm.value.trim() || "Nouveau catalogue";
+    let c;
+    if (from.startsWith("p:")) c = Model.newCatalogue(from.slice(2), S.lib, { name });
+    else c = Model.duplicate(S.cats[from.slice(2)], name);
+    const client = $("#nclient").value.trim();
+    if (client) c.cover.client = client;
+    S.cats[c.id] = c; saveCat(c.id, true);
+    m.innerHTML = "";
+    location.hash = c.id;
+  };
+}
+
+/* ----------------------------------------------------------- génération */
+function pdfBox() {
+  const cat = cur(); if (!cat) return;
+  const P = Render.paginate(ctxOf(cat));
+  const m = $("#modal");
+  m.innerHTML = `<div class="modal" role="dialog" aria-label="Générer le PDF"><div class="card"><h2>Générer le PDF</h2>
+    <p style="margin:0">« ${esc(cat.name)} » : ${P.pages.length} pages, ${P.nRefs} références.</p>
+    <div class="choice"><label><input type="radio" name="var" value="web" checked><b>PDF numérique</b><span>Pour l'écran et l'envoi par e-mail : photos allégées, liens cliquables.</span></label>
+      <label><input type="radio" name="var" value="print"><b>PDF imprimeur</b><span>Photos en pleine définition et fond perdu de 3 mm autour de chaque page.</span></label></div>
+    <div class="notice"><div><b>Comment ça marche</b><ol class="steps"><li>L'application prépare un fichier d'impression (.html) qui contient toutes les pages, les photos et les polices.</li>
+      <li>Ouvrez ce fichier dans Chrome, Edge ou Firefox : la fenêtre d'impression s'ouvre seule.</li>
+      <li>Choisissez « Enregistrer au format PDF » comme imprimante, marges « Par défaut » ou « Aucune », puis enregistrez.</li></ol></div></div>
+    <div id="pdfprog" hidden><div class="progress"><i></i></div><small id="pdfmsg" style="color:var(--muted)"></small></div>
+    <div class="foot"><button class="btn" data-c="0">Fermer</button><button class="btn primary" data-c="go">${ICON.pdf}Préparer le fichier</button></div></div></div>`;
+  m.onclick = async (e) => {
+    if (e.target.closest('[data-c="0"]') || e.target.classList.contains("modal")) { m.innerHTML = ""; return; }
+    const go = e.target.closest('[data-c="go"]'); if (!go) return;
+    go.disabled = true;
+    const variant = m.querySelector('input[name="var"]:checked').value;
+    $("#pdfprog").hidden = false;
+    const bar = $("#pdfprog i"), msg = $("#pdfmsg");
+    try {
+      const { doc } = await Exporter.build(ctxOf(cat), { bleed: variant === "print" ? 3 : 0, embed: true, quality: variant === "print" ? "print" : "web", css: S.css,
+        title: `Sono ESEO · ${cat.name}`, onProgress: (d, t) => { bar.style.width = (100 * d / t).toFixed(0) + "%"; msg.textContent = `Intégration des photos et des polices : ${d} / ${t}`; } });
+      const blob = new Blob([doc], { type: "text/html" });
+      const filename = `Catalogue_Sono_ESEO_${slug(cat.name)}_${variant === "print" ? "imprimeur" : "numerique"}.html`;
+      msg.textContent = `Fichier prêt : ${(blob.size / 1048576).toFixed(1)} Mo.`;
+      await saveFile(filename, blob);
+      msg.textContent = `Fichier enregistré (${(blob.size / 1048576).toFixed(1)} Mo). Ouvrez-le pour obtenir le PDF.`;
+    } catch (err) {
+      msg.textContent = err && err.code === "declined" ? "Téléchargement annulé." : err && err.code === "host_unavailable" ? "Cette application ne peut pas enregistrer de fichier : ouvrez le catalogue dans un navigateur sur ordinateur." : "Le fichier n'a pas pu être préparé ou enregistré. Réessayez.";
+    }
+    go.disabled = false;
+  };
+}
+async function saveFile(filename, blob) {
+  if (S.downloads) return S.downloads.save({ filename, data: blob });
+  if (window.claude) { const e = new Error("unavailable"); e.code = "unavailable"; throw e; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+async function exportJSON(cat) {
+  const data = { format: "sonoeseo-catalogue", version: 1, exportedAt: new Date().toISOString(), catalogue: cat,
+    library: Object.fromEntries(Object.entries(S.lib).filter(([id]) => cat.sections.some((s) => s.groups.some((g) => g.items.some((it) => it.id === id && it.on))))) };
+  try { await saveFile(`Catalogue_Sono_ESEO_${slug(cat.name)}.json`, new Blob([JSON.stringify(data, null, 1)], { type: "application/json" })); toast("Catalogue exporté."); }
+  catch (e) { toast(e && e.code === "declined" ? "Export annulé." : "L'export n'a pas pu être enregistré ici."); }
+}
+function importJSON() {
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "application/json,.json";
+  inp.onchange = async () => {
+    try {
+      const d = JSON.parse(await inp.files[0].text());
+      if (d.format !== "sonoeseo-catalogue" || !d.catalogue || !Array.isArray(d.catalogue.sections)) throw new Error("format");
+      for (const [id, v] of Object.entries(d.library || {})) if (v && v.custom && !S.lib[id]) { S.lib[id] = v; saveLib(id); }
+      const c = Model.duplicate(d.catalogue, d.catalogue.name || "Catalogue importé");
+      Model.reconcile(c, S.lib);
+      S.cats[c.id] = c; saveCat(c.id, true); location.hash = c.id; toast("Catalogue importé.");
+    } catch (e) { toast("Ce fichier n'est pas un catalogue exporté depuis cette application."); }
+  };
+  inp.click();
+}
+
+/* --------------------------------------------------------- événements */
+document.addEventListener("click", (e) => {
+  const t = e.target;
+  // liens internes des pages du catalogue : jamais de navigation depuis l'aperçu
+  const an = e.composedPath().find((n) => n.tagName === "A");
+  if (an && an.getRootNode() instanceof ShadowRoot) e.preventDefault();
+  const g = t.closest("[data-goto]"); if (g) { openLightbox(+g.dataset.goto); return; }
+  if (S.view === "cat" && S.tab === "apercu") {
+    const host = t.closest("#pvhost");
+    if (host) { const path = e.composedPath(); const pg = path.find((n) => n.classList && n.classList.contains("page")); if (pg) { e.preventDefault(); openLightbox(+pg.dataset.no); return; } }
+  }
+  const tab = t.closest("[data-tab]"); if (tab) { S.tab = tab.dataset.tab; renderView(); window.scrollTo(0, 0); return; }
+  const sh = t.closest("[data-show]"); if (sh) { S.show = sh.dataset.show; renderView(); return; }
+  const sp = t.closest("[data-spread]"); if (sp) { S.spreads = sp.dataset.spread === "1"; renderView(); return; }
+  const sc = t.closest("[data-scope]"); if (sc && S.drawer) { S.drawer.scope = sc.dataset.scope; drawProduct(); return; }
+  const rs = t.closest("[data-reset]");
+  if (rs && S.drawer) {
+    const f = rs.dataset.reset, { id, scope } = S.drawer;
+    if (scope === "cat") mutate((cat) => { const ov = cat.overrides[id]; if (ov) { delete ov[f]; if (f === "img") { delete ov.imgW; delete ov.imgH; } if (!Object.keys(ov).length) delete cat.overrides[id]; } }, null);
+    else { const b = S.base.products.find((x) => x.id === id); if (b) { for (const k of f === "img" ? ["img", "imgW", "imgH"] : [f]) setLibField(id, k, b[k]); } }
+    setTimeout(drawProduct, 0); return;
+  }
+  const a = t.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  const row = a.closest("[data-id]");
+  const id = row && row.dataset.id;
+  const cat = cur();
+  switch (act) {
+    case "new": if (S.canWrite) newCatalogueBox(); break;
+    case "import": importJSON(); break;
+    case "dup": { const c0 = S.cats[id]; promptBox("Dupliquer", "Nom de la copie", "Copie de " + c0.name, "Dupliquer", (name) => { const c = Model.duplicate(c0, name); S.cats[c.id] = c; saveCat(c.id, true); renderView(); toast("Catalogue dupliqué."); }); break; }
+    case "del": { const c0 = S.cats[id]; confirmBox("Supprimer le catalogue", `« ${c0.name} » sera supprimé pour tout le monde. Les autres catalogues et la bibliothèque ne changent pas.`, "Supprimer", () => { delete S.cats[id]; saveCat(id, true); persistLocal(); renderView(); toast("Catalogue supprimé."); }); break; }
+    case "exportjson": exportJSON(S.cats[id] || cat); break;
+    case "undo": undo(); break;
+    case "pdf": pdfBox(); break;
+    case "collapse": { const k = cat.id + a.dataset.s; S.collapsed[k] = !S.collapsed[k]; renderView(); break; }
+    case "edit": openProduct(id, "cat"); break;
+    case "libedit": openProduct(id, "lib"); break;
+    case "mv": mutate((c) => { const f = findItem(c, id); const j = f.i + +a.dataset.d; if (j < 0 || j >= f.g.items.length) return; [f.g.items[f.i], f.g.items[j]] = [f.g.items[j], f.g.items[f.i]]; }); break;
+    case "addprod": case "libadd": {
+      const inCat = act === "addprod";
+      const sec = inCat ? (cat.sections.find((s) => s.include !== false) || cat.sections[0]) : null;
+      const nid = Model.uid("n");
+      const skey = sec ? sec.key : S.base.sections[0].key;
+      const gname = sec ? sec.groups[0].name : S.base.sections[0].groups[0].name;
+      S.lib[nid] = { custom: true, name: "Nouveau produit", brand: "", kind: "", intro: "", specs: [], uses: [], note: "", price: null, unit: "/ jour", avail: "location", img: "", imgW: 0, imgH: 0, url: "", ref: "", section: skey, group: gname, size: "tiers" };
+      saveLib(nid);
+      for (const c of Object.values(S.cats)) Model.reconcile(c, S.lib);
+      if (inCat) { mutate((c) => { const f = findItem(c, nid); if (f) f.it.on = true; }); }
+      renderView(); openProduct(nid, "lib"); setTimeout(() => { const n = $("#d-name"); if (n) { n.focus(); n.select(); } }, 30);
+      break;
+    }
+    case "dclose": closeDrawer(); renderView(); break;
+    case "dphoto": { const { id: pid } = S.drawer; const p = Model.effProduct(pid, S.lib, S.view === "cat" ? cat : null); pickPhoto("product", p.img, (ph) => { setField("img", ph.path); setField("imgW", ph.w); setField("imgH", ph.h); setTimeout(drawProduct, 20); }); break; }
+    case "dupload": uploadPhoto((ph) => { setField("img", ph.path); setField("imgW", ph.w); setField("imgH", ph.h); setTimeout(drawProduct, 20); }); break;
+    case "specadd": { const sp = readSpecs(); sp.push(["", ""]); $("#specs").innerHTML = sp.map(([k, v], i) => specRow(k, v, i, sp.length, "")).join(""); $$("#specs [data-spec=k]").pop().focus(); break; }
+    case "specdel": { const i = +a.closest(".specrow").dataset.i; const sp = readSpecs(); sp.splice(i, 1); setField("specs", sp); $("#specs").innerHTML = sp.map(([k, v], j) => specRow(k, v, j, sp.length, "")).join(""); break; }
+    case "specmv": { const i = +a.closest(".specrow").dataset.i, j = i + +a.dataset.d; const sp = $$("#specs .specrow").map((r) => [r.querySelector('[data-spec="k"]').value, r.querySelector('[data-spec="v"]').value]); if (j < 0 || j >= sp.length) break; [sp[i], sp[j]] = [sp[j], sp[i]]; setField("specs", sp.filter(([k, v]) => k.trim() || v.trim())); $("#specs").innerHTML = sp.map(([k, v], n) => specRow(k, v, n, sp.length, "")).join(""); break; }
+    case "dresetall": mutate((c) => { delete c.overrides[S.drawer.id]; }); setTimeout(drawProduct, 0); break;
+    case "ddelete": { const pid = S.drawer.id; confirmBox("Supprimer ce produit", "Il disparaîtra de la bibliothèque et de tous les catalogues.", "Supprimer", () => { delete S.lib[pid]; saveLib(pid); for (const c of Object.values(S.cats)) { Model.reconcile(c, S.lib); if (c.overrides[pid]) delete c.overrides[pid]; } closeDrawer(); renderView(); toast("Produit supprimé."); }); break; }
+    case "secopen": { const k = a.closest("[data-s]").dataset.s; S.openSec = S.openSec === k ? null : k; renderView(); break; }
+    case "secmv": { const k = a.closest("[data-s]").dataset.s; mutate((c) => { const i = c.sections.findIndex((s) => s.key === k), j = i + +a.dataset.d; if (j < 0 || j >= c.sections.length) return; [c.sections[i], c.sections[j]] = [c.sections[j], c.sections[i]]; }); break; }
+    case "secphoto": { const k = a.closest("[data-s]").dataset.s; const s = cat.sections.find((x) => x.key === k); pickPhoto("event", s.hero, (ph) => mutate((c) => { c.sections.find((x) => x.key === k).hero = ph.path; })); break; }
+    case "grpmv": { const k = a.closest("[data-s]").dataset.s, gi = +a.dataset.g, j = gi + +a.dataset.d; mutate((c) => { const s = c.sections.find((x) => x.key === k); if (j < 0 || j >= s.groups.length) return; [s.groups[gi], s.groups[j]] = [s.groups[j], s.groups[gi]]; }); break; }
+    case "grpdel": { const k = a.closest("[data-s]").dataset.s, gi = +a.dataset.g; mutate((c) => { const s = c.sections.find((x) => x.key === k); if (!s.groups[gi].items.length) s.groups.splice(gi, 1); }); break; }
+    case "grpadd": { const k = a.closest("[data-s]").dataset.s; promptBox("Nouveau groupe", "Nom du groupe", "", "Ajouter", (name) => mutate((c) => { c.sections.find((x) => x.key === k).groups.push({ name, items: [] }); })); break; }
+    case "secadd": promptBox("Nouvelle section", "Titre de la section", "", "Ajouter", (title) => mutate((c) => { const k = Model.uid("s"); c.sections.push({ key: k, custom: true, include: true, title, short: title, hero: S.base.editorial.fillers[0], heroPos: "50% 50%", lead: "", intro: "", guide: null, showGuide: false, groups: [{ name: title, items: [] }] }); S.openSec = k; })); break;
+    case "secdel": { const k = a.closest("[data-s]").dataset.s; mutate((c) => { c.sections = c.sections.filter((s) => s.key !== k); }); break; }
+    case "coverphoto": pickPhoto("event", cat.cover.photo, (ph) => mutate((c) => { c.cover.photo = ph.path; })); break;
+    case "accentreset": mutate((c) => { c.options.accent = "#209fe8"; }); break;
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey && S.view === "cat" && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); undo(); }
+  if (e.key === "Escape" && S.drawer && !$("#modal").innerHTML) { closeDrawer(); renderView(); }
+  if (e.key === "Enter" && e.target.matches(".cat-card.new")) newCatalogueBox();
+});
+document.addEventListener("change", (e) => {
+  const t = e.target; const a = t.dataset.act; const cat = cur();
+  const row = t.closest("[data-id]"); const id = row && row.dataset.id;
+  if (a === "on") return mutate((c) => { findItem(c, id).it.on = t.checked; });
+  if (a === "size") return mutate((c) => { findItem(c, id).it.size = t.value; });
+  if (a === "sec") return mutate((c) => { const s = c.sections.find((x) => x.key === t.dataset.s); s.groups.forEach((g) => g.items.forEach((it) => (it.on = t.checked))); if (t.checked) s.include = true; });
+  if (a === "grp") return mutate((c) => { const s = c.sections.find((x) => x.key === t.dataset.s); s.groups[+t.dataset.g].items.forEach((it) => (it.on = t.checked)); if (t.checked) s.include = true; });
+  if (a === "secinc") { const k = t.closest("[data-s]").dataset.s; return mutate((c) => { c.sections.find((x) => x.key === k).include = t.checked; }); }
+  if (a === "secguide") { const k = t.closest("[data-s]").dataset.s; return mutate((c) => { c.sections.find((x) => x.key === k).showGuide = t.checked; }); }
+  if (a === "grpname") { const k = t.closest("[data-s]").dataset.s; const v = t.value.trim(); if (!v) { renderView(); return; } return mutate((c) => { c.sections.find((x) => x.key === k).groups[+t.dataset.g].name = v; }); }
+  if (a === "page") return mutate((c) => { c.options.pages[t.dataset.k] = t.checked; });
+  if (a === "opt") return mutate((c) => { c.options[t.dataset.k] = t.checked; });
+  if (a === "cfgauto") return mutate((c) => { if (t.checked) c.options.configs = "auto"; else { const P = Render.paginate(ctxOf(c)); c.options.configs = P.cfgs.map((x) => S.base.configs.find((b) => b.title === x.title).id); } });
+  if (a === "cfg") return mutate((c) => { const l = new Set(Array.isArray(c.options.configs) ? c.options.configs : []); if (t.checked) l.add(t.dataset.id); else l.delete(t.dataset.id); c.options.configs = S.base.configs.map((x) => x.id).filter((x) => l.has(x)); });
+  if (a === "accent") return mutate((c) => { c.options.accent = t.value; });
+  if (t.dataset.sf && t.tagName === "SELECT") { renderView(); return; }
+  if (S.drawer) {
+    const did = S.drawer.id;
+    if (a === "don") return mutate((c) => { findItem(c, did).it.on = t.checked; });
+    if (a === "dsize") return mutate((c) => { findItem(c, did).it.size = t.value; });
+    if (a === "dsec") { mutate((c) => { const f = findItem(c, did); f.g.items.splice(f.i, 1); const s = c.sections.find((x) => x.key === t.value); if (!s.groups.length) s.groups.push({ name: s.title, items: [] }); s.groups[0].items.push(f.it); if (f.it.on) s.include = true; }); setTimeout(drawProduct, 0); return; }
+    if (a === "dgrp") {
+      if (t.value === "new") { promptBox("Nouveau groupe", "Nom du groupe", "", "Créer", (name) => { mutate((c) => { const f = findItem(c, did); f.g.items.splice(f.i, 1); f.s.groups.push({ name, items: [f.it] }); }); setTimeout(drawProduct, 0); }); return; }
+      mutate((c) => { const f = findItem(c, did); f.g.items.splice(f.i, 1); f.s.groups[+t.value].items.push(f.it); }); setTimeout(drawProduct, 0); return;
+    }
+    if (t.dataset.f && (t.tagName === "SELECT")) { setField(t.dataset.f, fieldValue(t.dataset.f, t)); setTimeout(drawProduct, 0); return; }
+    if (t.dataset.f && t.type === "number") { setField(t.dataset.f, fieldValue(t.dataset.f, t)); return; }
+  }
+});
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.id === "q") { S.q = t.value; clearTimeout(S.qt); S.qt = setTimeout(renderView, 160); return; }
+  if (t.id === "zoom") { S.zoom = +t.value; const h = $("#pvhost"); const d = h && h.shadowRoot && h.shadowRoot.querySelector(".doc"); if (d) { d.style.zoom = S.zoom; if (!S.spreads) d.style.gridTemplateColumns = `repeat(${Math.max(1, Math.floor(h.clientWidth / ((210 + 8) * 3.78 * S.zoom)))}, 210mm)`; } return; }
+  if (t.id === "catname") { const v = t.value; mutate((c) => { c.name = v.trim() || c.name; }, "name", false); return; }
+  const cat = cur();
+  if (t.dataset.cf) { const k = t.dataset.cf, v = t.value; mutate((c) => { c.cover[k] = v; }, "cf" + k, false); clearTimeout(S.cpt); S.cpt = setTimeout(renderCoverPreview, 250); return; }
+  if (t.dataset.of) { const k = t.dataset.of, v = t.value; mutate((c) => { c.options[k] = v; }, "of" + k, false); return; }
+  if (t.dataset.catf) { const k = t.dataset.catf, v = t.value; mutate((c) => { c[k] = v; }, "catf" + k, false); return; }
+  if (t.dataset.sf) { const k = t.closest("[data-s]").dataset.s, f = t.dataset.sf, v = t.value; mutate((c) => { c.sections.find((x) => x.key === k)[f] = v; }, "sf" + k + f, false); return; }
+  if (S.drawer && t.dataset.f && t.type !== "number" && t.tagName !== "SELECT") { setField(t.dataset.f, fieldValue(t.dataset.f, t)); return; }
+  if (S.drawer && t.dataset.spec) { setField("specs", readSpecs()); return; }
+});
+
+/* ------------------------------------------------------------ démarrage */
+async function fetchWithProgress(url, onBytes) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + " " + r.status);
+  if (!r.body || !r.body.getReader) return r.text();
+  const rd = r.body.getReader(); const chunks = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); n += value.length; onBytes(n); }
+  return new TextDecoder().decode(await new Blob(chunks).arrayBuffer());
+}
+async function start() {
+  const st = document.createElement("style"); st.textContent = Exporter.fontFaces((f) => "fonts/" + f); document.head.appendChild(st);
+  const v = $("#view");
+  try {
+    let a = 0, b = 0;
+    const upd = () => { const el = $("#bootmsg"); if (el) el.textContent = `Chargement de la base produits : ${Math.round((a + b) / 1024)} Ko`; };
+    const [baseTxt, css] = await Promise.all([fetchWithProgress("data/base.json", (n) => { a = n; upd(); }), fetchWithProgress("catalogue.css", (n) => { b = n; upd(); })]);
+    S.base = JSON.parse(baseTxt); S.css = css; Model.setBase(S.base);
+  } catch (e) { v.innerHTML = `<div class="loading"><b>La base des produits n'a pas pu être chargée.</b><span>Rechargez la page.</span></div>`; return; }
+  const el = $("#bootmsg"); if (el) el.textContent = "Connexion à l'espace partagé de l'association…";
+  setStatus();
+  await initStore();
+  setStatus();
+}
+window.SonoApp = { S, Model, Render, Exporter, ctxOf, renderView };
+start();
+}
+
+</script>
+</body>
+</html>
