@@ -238,13 +238,76 @@ ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 70; background: #0d1115; color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.3); max-width: min(560px, calc(100vw - 32px)); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.top .stbtn { display: flex; align-items: center; gap: 8px; background: none; border: 1px solid #2a343e; border-radius: 999px; padding: 6px 12px; color: inherit; cursor: pointer; font: inherit; }
+.top .stbtn:hover { border-color: var(--brand); }
+.top .status.ro .stbtn { border-color: #f0b45a; color: #fff; }
+
+/* textes et photos */
+.top nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+@media (max-width: 640px) { .top { gap: 10px; } .top nav a { padding: 8px 9px; font-size: 13px; } }
+.linkbtn { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--brand-ink); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+.linkbtn[disabled] { opacity: .5; cursor: default; }
+.own-note { margin: 0 0 14px; padding: 10px 14px; border-radius: var(--r); background: var(--warn-soft); color: var(--warn); font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.secedit .own-note { margin: 0; }
+.ed-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr) minmax(300px, 400px); gap: 22px; align-items: start; }
+.ed-menu { position: sticky; top: 72px; display: grid; gap: 2px; max-height: calc(100vh - 90px); overflow: auto; padding-right: 4px; }
+.ed-menu .g { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px 10px; }
+.ed-menu .g:first-child { margin-top: 0; }
+.ed-menu button { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+.ed-menu button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-menu button:hover { background: var(--surface-2); }
+.ed-menu button[aria-current] { background: var(--brand-soft); color: var(--brand-ink); font-weight: 600; }
+.ed-menu button i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+.ed-menu .mnote { font-size: 12px; color: var(--muted); margin: 14px 10px 0; }
+.ed-form { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 16px; }
+.ed-form .f > span { font-size: 13px; font-weight: 600; color: var(--muted); }
+.ed-form div.f { display: grid; gap: 7px; }
+.ed-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ed-head h2 { margin: 0; font-size: 20px; }
+.ed-form .hint, .ed-pv .hint { margin: 0; font-size: 13px; color: var(--muted); }
+.ed-form textarea { resize: vertical; }
+.edrows, .edlist { display: grid; gap: 10px; }
+.edrow { display: grid; gap: 8px; padding: 10px 12px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); }
+.edrow .rh { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+.edrow .rh b { font-weight: 600; }
+.edli { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.edli .n { font: 400 15px/1 Anton, Impact, sans-serif; color: var(--brand-ink); min-width: 0; }
+.rt { display: flex; }
+.edphotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.edph { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); }
+.edph .rt { justify-content: flex-end; }
+.edpc { display: grid; gap: 6px; }
+.edpc.big { grid-template-columns: 200px minmax(0, 1fr); gap: 12px; align-items: center; }
+.edpc .pv { display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #0d1115; cursor: pointer; color: #c8d2dc; font: inherit; font-size: 13px; }
+.edpc .pv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.edpc .pv:hover { border-color: var(--brand); }
+.edpc .pv[disabled] { cursor: default; }
+.edpc .pa { display: flex; flex-wrap: wrap; gap: 6px; }
+.edrow.withph .edpc { grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 10px; }
+.ed-pv { position: sticky; top: 72px; }
+.ed-pv-in { display: grid; gap: 10px; }
+.ed-pv-host { width: 100%; }
+.ed-form div.f > span { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.ed-form .fnote { font-size: 12px; color: var(--muted); margin-top: -3px; }
+.edrow.inline { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.edrow.inline .rh { grid-column: 1 / -1; }
+label.f.ed-select { display: none; }
+.top nav .sm { display: none; }
+@media (max-width: 640px) { .top nav .lg { display: none; } .top nav .sm { display: inline; } }
+@media (max-width: 1080px) { .ed-layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); } .ed-menu { display: none; } label.f.ed-select { display: grid; grid-column: 1 / -1; max-width: 420px; } }
+@media (max-width: 760px) {
+  .ed-layout { grid-template-columns: 1fr; } .ed-pv { position: static; order: 1; } .ed-form { order: 2; } .ed-select { order: 0; max-width: none; }
+  .ed-pv-in { max-width: 360px; margin: 0 auto; }
+  .edpc.big, .edrow.withph .edpc { grid-template-columns: 1fr; }
+  .edrow.inline { grid-template-columns: 1fr; }
+}
 
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#catalogues"><img src="assets/logo/logo_white.png" alt="Sono ESEO"><span>Catalogues</span></a>
-  <nav aria-label="Navigation"><a href="#catalogues" data-v="home">Catalogues</a><a href="#bibliotheque" data-v="lib">Bibliothèque</a></nav>
+  <nav aria-label="Navigation"><a href="#catalogues" data-v="home">Catalogues</a><a href="#bibliotheque" data-v="lib"><span class="lg">Bibliothèque</span><span class="sm">Produits</span></a><a href="#contenus" data-v="ed"><span class="lg">Textes et photos</span><span class="sm">Textes</span></a></nav>
   <div class="status busy" id="status" role="status"><i></i><b>Chargement…</b></div>
 </header>
 <main id="view"><div class="loading"><b style="font:400 28px/1 Anton, Impact, sans-serif;text-transform:uppercase;color:var(--ink)">Catalogues Sono ESEO</b><span id="bootmsg">Chargement de la base produits…</span></div></main>
@@ -269,7 +332,7 @@ const Render = (() => {
   }
   const txt = (s) => nb(esc(s));
   // texte riche : seul le gras <b> est conservé
-  const rich = (s) => nb(esc(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>"));
+  const rich = (s) => nb(esc(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"));
   const pad2 = (n) => String(n).padStart(2, "0");
   const NUM_FR = ["zéro", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze",
     "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf", "vingt"];
@@ -323,6 +386,7 @@ const Render = (() => {
   /* Paginate : ctx = { cat, prod(id) -> produit effectif, base } */
   function paginate(ctx) {
     const { cat, base } = ctx;
+    const ED = ctx.ed;
     const o = cat.options || {};
     const show = (k) => !o.pages || o.pages[k] !== false;
     const pages = [];
@@ -344,7 +408,7 @@ const Render = (() => {
         if (items.length) groups.push({ name: g.name, items });
       }
       if (!groups.length) continue;
-      secs.push({ ...s, groups });
+      secs.push({ ...(ED.sections[s.key] || {}), ...s, groups });
     }
     const nSec = secs.length;
     secs.forEach((s, idx) => {
@@ -353,7 +417,7 @@ const Render = (() => {
       s.tabTop = 34 + idx * Math.min(21, nSec > 1 ? 205 / (nSec - 1) : 21);
       const intro = add("sintro", { section: s, dark: true });
       s.firstPage = intro.no;
-      if (s.guide && s.showGuide !== false && base.guides[s.guide]) add("guide", { section: s, guide: base.guides[s.guide] });
+      if (s.guide && s.showGuide !== false && ED.guides[s.guide]) add("guide", { section: s, guide: ED.guides[s.guide] });
       for (const g of s.groups) {
         for (const pk of packGroup(g.items)) {
           const pg = add("products", { section: s, group: g.name, layout: pk.layout, prods: pk.prods });
@@ -386,14 +450,14 @@ const Render = (() => {
 
     const E = base.editorial;
     const front = [];
-    if (about) front.push({ no: about.no, ey: "Découvrir", t: "Qui sommes-nous ?", m: "L'association Sono ESEO", img: E.photos.team });
-    if (domains) front.push({ no: domains.no, ey: "Découvrir", t: "Nos domaines d'intervention", m: "Location, conseil, prestations", img: E.domaines[0][1] });
-    if (exp) front.push({ no: exp.no, ey: "Découvrir", t: "Ils nous ont fait confiance", m: "Événements et artistes", img: E.expPhotos[0] });
+    if (about) front.push({ no: about.no, ey: "Découvrir", t: ED.about.title, m: "L'association Sono ESEO", img: ED.about.photo });
+    if (domains) front.push({ no: domains.no, ey: "Découvrir", t: ED.domains.title, m: "Location, conseil, prestations", img: (ED.domains.tiles[0] || [])[1] });
+    if (exp) front.push({ no: exp.no, ey: "Découvrir", t: ED.exp.title, m: "Événements et artistes", img: ED.exp.photos[0] });
     const mid = secs.map((s) => ({ no: s.firstPage, ey: `Section ${s.num}`, t: s.title, m: `${plural(s.count, "référence")} · ${s.groups.map((g) => g.name).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3).join(", ")}`, img: s.hero, sec: true }));
     const backE = [];
     if (cfgPages.length) backE.push({ no: cfgPages[0].no, ey: "Pratique", t: "Nos configurations types", m: `${plural(cfgs.length, "exemple")} d'installation`, img: E.photos.configs });
-    if (presta) backE.push({ no: presta.no, ey: "Pratique", t: "Nos prestations", m: "Son, lumière, vidéo clés en main", img: E.photos.presta1 });
-    if (infos) backE.push({ no: infos.no, ey: "Pratique", t: "Infos pratiques", m: "Conditions de location", img: E.photos.infos });
+    if (presta) backE.push({ no: presta.no, ey: "Pratique", t: ED.presta.title, m: "Son, lumière, vidéo clés en main", img: ED.presta.photo });
+    if (infos) backE.push({ no: infos.no, ey: "Pratique", t: ED.infos.title, m: "Conditions de location", img: ED.infos.photo });
     if (index) backE.push({ no: index.no, ey: "Pratique", t: "Index des références", m: "Toutes les fiches de A à Z", type: "az" });
     if (back) backE.push({ no: back.no, ey: "Pratique", t: "Contact", m: "Devis et renseignements", type: "logo" });
 
@@ -401,20 +465,22 @@ const Render = (() => {
   }
 
   /* ---------------------------------------------------------- rendu */
-  function renderCatalogue(ctx, A) {
+  function renderCatalogue(ctx, A, opt = {}) {
     const { cat, base } = ctx;
     const o = cat.options || {};
     const cv = cat.cover || {};
     const E = base.editorial;
+    const ED = ctx.ed;
     const I = (n) => base.icons[n] || "";
     const P = paginate(ctx);
     const nRefs = P.nRefs;
     const showPrice = o.prices !== false;
-    const fillers = (E.fillers || []).slice();
+    const fillers = (ED.fillers || []).filter(Boolean);
     const photoLabel = (path) => (base.photos.find((x) => x.path === path) || {}).label || "";
     let fillN = 0;
     const filler = (span = "") => {
       if (o.fillers === false) return `<div class="empty"${span}></div>`;
+      if (!fillers.length) return `<div class="empty"${span}></div>`;
       const ph = fillers[fillN++ % fillers.length];
       return `<figure class="filler"${span}><img src="${A(ph)}" alt=""><figcaption>${esc(photoLabel(ph))}</figcaption></figure>`;
     };
@@ -492,10 +558,12 @@ const Render = (() => {
       const labels = P.secs.filter((s) => top.includes(s)).map((s) => s.short || s.title);
       return labels.map((l) => `<span>${esc(l)}</span>`).join("") + `<span>${plural(nRefs, "référence")}</span>`;
     };
-    const statVal = (v) => v.replace("{refs}", nRefs).replace("{sections}", P.secs.length);
+    const vars = (v) => String(v ?? "").replace(/\{refs\}/g, nRefs).replace(/\{sections\}/g, P.secs.length).replace(/\{tarifs\}/g, priceNote);
+    const statVal = vars;
 
     const out = [];
     for (const pg of P.pages) {
+      if (opt.only && !opt.only.has(pg.no)) continue;
       const acc = o.accent || "#209fe8";
       const cls = `page ${pg.kind} ${pg.no % 2 ? "odd" : "even"}${pg.dark ? " dark" : ""}`;
       let h = "";
@@ -527,36 +595,34 @@ const Render = (() => {
           break;
         }
         case "about": {
-          const [st, sl] = [E.photos.stage_wide, E.aboutPhotos[1]];
-          h = `<div class="hero"><img src="${A(E.photos.team)}" alt="L'équipe Sono ESEO"><div class="cap"><div class="kicker" style="color: var(--brand)">L'association</div><h1 class="display">Qui sommes-nous&nbsp;?</h1></div></div>` +
-            `<div class="figs">${E.stats.map(([v, l]) => `<div><b>${txt(statVal(v))}</b><span>${esc(l)}</span></div>`).join("")}</div>` +
-            `<div class="txt"><div><p class="lead">Sono ESEO est une association étudiante de l'ESEO, à Angers, spécialisée dans la sonorisation, l'éclairage et l'animation d'événements musicaux.</p></div><div>` +
-            `<div class="blk"><div class="bh">Notre mission</div><p>${txt("Fournir aux étudiants et aux associations du matériel et une prestation technique de qualité, au coût le plus juste : soirées étudiantes, galas, concerts, spectacles et remises de diplômes, de 100 à 4 000 participants.")}</p></div>` +
-            `<div class="blk"><div class="bh">Notre équipe</div><p>${rich("Des étudiants formés au son, à la lumière et à la vidéo, et passionnés de musique. Notre action est <b>100 % bénévole</b> : le prix des locations sert uniquement à entretenir l'équipement et à investir dans du nouveau matériel.")}</p></div>` +
-            `<div class="blk"><div class="bh">Notre parc</div><p>${txt(`Plus de 100 m² de matériel, ${plural(nRefs, "référence")} dans ce catalogue, et l'expérience de scènes où se sont produits des artistes comme Kavinsky, Quintino ou Bassjackers.`)}</p></div>` +
-            `</div></div><div class="ph"><img src="${A(sl)}" alt=""><img src="${A(st)}" alt=""></div>` + folio(pg);
+          const ab = ED.about;
+          h = `<div class="hero"><img src="${A(ab.photo)}" alt="L'équipe Sono ESEO"><div class="cap"><div class="kicker" style="color: var(--brand)">${esc(ab.kicker)}</div><h1 class="display">${txt(ab.title)}</h1></div></div>` +
+            `<div class="figs">${ab.stats.map(([v, l]) => `<div><b>${txt(statVal(v))}</b><span>${esc(vars(l))}</span></div>`).join("")}</div>` +
+            `<div class="txt"><div><p class="lead">${rich(vars(ab.lead))}</p></div><div>` +
+            ab.blocks.map(([t, d]) => `<div class="blk"><div class="bh">${esc(t)}</div><p>${rich(vars(d))}</p></div>`).join("") +
+            `</div></div><div class="ph"><img src="${A(ab.photoLeft)}" alt=""><img src="${A(ab.photoRight)}" alt=""></div>` + folio(pg);
           break;
         }
         case "domains":
-          h = runhead(pg) + `<div class="inner"><div class="kicker" style="color: var(--brand)">Ce que nous faisons</div><h1 class="display" style="margin-top: 2mm">Nos domaines d'intervention</h1>` +
-            `<p class="sub">${txt("Location de matériel, conseil ou prestation complète : nous accompagnons chaque projet, du simple discours au festival.")}</p><div class="grid">` +
-            E.domaines.map(([t, img, d], i) => `<div class="tile"><img src="${A(img)}" alt=""><div class="txt"><div class="n">${pad2(i + 1)}</div><div class="h3">${esc(t)}</div><p>${txt(d)}</p></div></div>`).join("") +
+          h = runhead(pg) + `<div class="inner"><div class="kicker" style="color: var(--brand)">${esc(ED.domains.kicker)}</div><h1 class="display" style="margin-top: 2mm">${txt(ED.domains.title)}</h1>` +
+            `<p class="sub">${rich(vars(ED.domains.sub))}</p><div class="grid">` +
+            ED.domains.tiles.map(([t, img, d], i) => `<div class="tile"><img src="${A(img)}" alt=""><div class="txt"><div class="n">${pad2(i + 1)}</div><div class="h3">${esc(t)}</div><p>${rich(vars(d))}</p></div></div>`).join("") +
             `</div></div>` + folio(pg);
           break;
         case "exp":
-          h = runhead(pg) + `<div class="inner"><div class="kicker" style="color: var(--brand)">Notre expérience</div><h1 class="display" style="margin-top: 2mm">Ils nous ont fait confiance</h1>` +
-            `<p class="sub">Plus de 340 prestations sont listées sur notre site depuis 2015. Certaines ne sont pas divulguées, à la demande des organisateurs.</p>` +
+          h = runhead(pg) + `<div class="inner"><div class="kicker" style="color: var(--brand)">${esc(ED.exp.kicker)}</div><h1 class="display" style="margin-top: 2mm">${txt(ED.exp.title)}</h1>` +
+            `<p class="sub">${rich(vars(ED.exp.sub))}</p>` +
             `<div class="chart" style="color: var(--accent)"><div class="h3" style="color: var(--text)">Prestations listées par année</div>${E.chart}<p class="note">${txt("Source : sonoeseo.com/prestations. Les années 2020 et 2021 reflètent la crise sanitaire.")}</p></div>` +
-            `<div class="cols"><div><div class="h4">Quelques événements</div><ul>${E.evenements.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>` +
-            `<div><div class="h4">Artistes côtoyés</div><div class="artists">${E.artistes.map((a) => `<span>${esc(a)}</span>`).join("")}</div></div></div></div>` +
-            `<div class="photo-band">${E.expPhotos.map((p) => `<img src="${A(p)}" alt="">`).join("")}</div>`;
+            `<div class="cols"><div><div class="h4">Quelques événements</div><ul>${ED.exp.events.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>` +
+            `<div><div class="h4">Artistes côtoyés</div><div class="artists">${ED.exp.artists.map((x) => `<span>${esc(x)}</span>`).join("")}</div></div></div></div>` +
+            `<div class="photo-band">${ED.exp.photos.map((p) => `<img src="${A(p)}" alt="">`).join("")}</div>`;
           break;
         case "sintro": {
           const s = pg.section;
           const groups = s.groups.map((g) => g.name).filter((v, i, a) => a.indexOf(v) === i);
           h = `<img class="photo" src="${A(s.hero)}" alt="" style="--hp: ${esc(s.heroPos || "50% 50%")}"><div class="shade"></div>` + thumbtab(pg) +
             `<div class="bar"></div><div class="bigtitle"><div class="num">${s.num}</div><h1 aria-label="${s.num} · ${esc(s.title)}">${esc(s.title)}</h1></div>` +
-            `<div class="panel"><div><p class="lead">${txt(s.lead)}</p><p class="body-lg">${txt(s.intro)}</p>` +
+            `<div class="panel"><div><p class="lead">${rich(vars(s.lead))}</p><p class="body-lg">${rich(vars(s.intro))}</p>` +
             `<p class="meta"><b>${s.count}</b> référence${s.count > 1 ? "s" : ""} · ${s.firstPage === s.lastPage ? `page <b>${s.firstPage}</b>` : `pages <b>${s.firstPage}</b> à <b>${s.lastPage}</b>`}</p></div>` +
             `<div class="types"><div class="h4">Dans cette section</div><ul>${groups.slice(0, 7).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` + folio(pg);
           break;
@@ -565,9 +631,9 @@ const Render = (() => {
           const g = pg.guide;
           h = `<div class="band" style="height: calc(var(--bleed) + ${g.band}mm)"><img src="${A(g.photo)}" alt=""><div class="cap"><div class="kicker">Comprendre · ${esc(pg.section.title)}</div><h2 class="display">${esc(g.title)}</h2></div></div>` +
             thumbtab(pg) + `<div class="gbody" style="top: calc(var(--bleed) + ${g.band + 8}mm)"><div class="blocks">` +
-            g.blocks.map(([t, d], i) => `<div class="block"><div class="bh"><span>${pad2(i + 1)}</span>${esc(t)}</div><p>${rich(d)}</p></div>`).join("") + `</div>` +
+            g.blocks.map(([t, d], i) => `<div class="block"><div class="bh"><span>${pad2(i + 1)}</span>${esc(t)}</div><p>${rich(vars(d))}</p></div>`).join("") + `</div>` +
             (g.svg ? `<div class="diagram" style="color: var(--accent)">${g.svg}</div>` : "") +
-            `<div class="tip">${I("bulb")}<div><div class="h4">${esc(g.tip[0])}</div><p>${txt(g.tip[1])}</p></div></div></div>` + folio(pg);
+            `<div class="tip">${I("bulb")}<div><div class="h4">${esc(g.tip[0])}</div><p>${rich(vars(g.tip[1]))}</p></div></div></div>` + folio(pg);
           break;
         }
         case "products":
@@ -583,21 +649,21 @@ const Render = (() => {
             `</div></div>` + folio(pg);
           break;
         case "presta":
-          h = `<div class="hero"><img src="${A(E.photos.presta1)}" alt=""><div class="cap"><div class="kicker" style="color: var(--brand)">Clés en main</div><h1 class="display">Nos prestations</h1>` +
-            `<p>Au-delà de la location, notre équipe conçoit, installe et exploite le son, la lumière et la vidéo de votre événement, puis démonte le tout.</p></div></div>` +
-            `<div class="svc">${E.prestations.map(([t, d], i) => `<div>${I(["speaker", "light", "tools", "sliders", "disc", "screen"][i] || "dot")}<div class="bh">${esc(t)}</div><p>${txt(d)}</p></div>`).join("")}</div>` +
-            `<div class="pstrip"><img src="${A(E.photos.presta2)}" alt=""><img src="${A(E.photos.presta3)}" alt=""><img src="${A(E.photos.presta4)}" alt=""></div>` +
-            `<div class="steps"><div class="h4">Comment ça se passe&nbsp;?</div><ol><li><b>01</b>Vous nous décrivez votre événement via le formulaire de contact.</li><li><b>02</b>Nous vous conseillons le matériel ou la prestation adaptés.</li><li><b>03</b>Vous recevez un devis détaillé.</li><li><b>04</b>Le jour J, installation, réglages et régie.</li><li><b>05</b>Démontage et retour du matériel.</li></ol></div>` + folio(pg);
+          h = `<div class="hero"><img src="${A(ED.presta.photo)}" alt=""><div class="cap"><div class="kicker" style="color: var(--brand)">${esc(ED.presta.kicker)}</div><h1 class="display">${txt(ED.presta.title)}</h1>` +
+            `<p>${rich(vars(ED.presta.intro))}</p></div></div>` +
+            `<div class="svc">${ED.presta.items.map(([t, d], i) => `<div>${I(["speaker", "light", "tools", "sliders", "disc", "screen"][i] || "dot")}<div class="bh">${esc(t)}</div><p>${rich(vars(d))}</p></div>`).join("")}</div>` +
+            `<div class="pstrip">${ED.presta.photos.map((p) => `<img src="${A(p)}" alt="">`).join("")}</div>` +
+            `<div class="steps"><div class="h4">Comment ça se passe&nbsp;?</div><ol>${ED.presta.steps.map((t, i) => `<li><b>${pad2(i + 1)}</b>${rich(vars(t))}</li>`).join("")}</ol></div>` + folio(pg);
           break;
         case "mosaic":
-          h = `<div class="mosaic-grid">${E.mosaic.map(([im, c]) => `<figure><img src="${A(im)}" alt=""><figcaption>${esc(c)}</figcaption></figure>`).join("")}` +
-            `<div class="ttl"><div class="kicker" style="color: var(--brand)">En images</div><h1 class="display">Sur le terrain</h1></div></div>`;
+          h = `<div class="mosaic-grid">${ED.mosaic.photos.map(([im, c]) => `<figure><img src="${A(im)}" alt=""><figcaption>${esc(c)}</figcaption></figure>`).join("")}` +
+            `<div class="ttl"><div class="kicker" style="color: var(--brand)">${esc(ED.mosaic.kicker)}</div><h1 class="display">${txt(ED.mosaic.title)}</h1></div></div>`;
           break;
         case "infos":
-          h = runhead(pg) + `<div class="inner"><div class="kicker" style="color: var(--brand)">Louer chez Sono ESEO</div><h1 class="display" style="margin-top: 2mm">Infos pratiques</h1>` +
-            `<p class="sub">Extrait des conditions générales de location publiées sur sonoeseo.com. Le texte complet fait foi.</p>` +
-            `<div class="igrid">${E.conditions.map(([t, d]) => `<div><div class="bh">${esc(t)}</div><p>${txt(t === "Les tarifs" ? `Les prix indiqués dans ce catalogue sont des tarifs de location journaliers. ${priceNote} Le devis fait foi.` : d)}</p></div>`).join("")}</div></div>` +
-            `<div class="band"><img src="${A(E.photos.infos)}" alt=""></div>` + folio(pg);
+          h = runhead(pg) + `<div class="inner"><div class="kicker" style="color: var(--brand)">${esc(ED.infos.kicker)}</div><h1 class="display" style="margin-top: 2mm">${txt(ED.infos.title)}</h1>` +
+            `<p class="sub">${rich(vars(ED.infos.sub))}</p>` +
+            `<div class="igrid">${ED.infos.conditions.map(([t, d]) => `<div><div class="bh">${esc(t)}</div><p>${rich(vars(d))}</p></div>`).join("")}</div></div>` +
+            `<div class="band"><img src="${A(ED.infos.photo)}" alt=""></div>` + folio(pg);
           break;
         case "index": {
           const key = (p) => p.name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -617,9 +683,9 @@ const Render = (() => {
           h = runhead(pg) + `<div class="inner"><h1 class="display">Notes</h1><div class="lines"></div></div>` + folio(pg);
           break;
         case "back":
-          h = `<img class="photo" src="${A(E.photos.contact)}" alt=""><div class="shade"></div><div class="wrap"><img class="logo" src="${A("logo/logo_white.png")}" alt="Sono ESEO">` +
-            `<h1 aria-label="Contact">Votre prochain événement<br><span>commence ici.</span></h1>` +
-            `<p class="say">${txt("Une soirée, un gala, un concert ? Parlez-nous de votre projet : nous vous aiderons à choisir le bon matériel, ou nous nous occupons de tout.")}</p>` +
+          h = `<img class="photo" src="${A(ED.back.photo)}" alt=""><div class="shade"></div><div class="wrap"><img class="logo" src="${A("logo/logo_white.png")}" alt="Sono ESEO">` +
+            `<h1 aria-label="Contact">${txt(ED.back.line1)}<br><span>${txt(ED.back.line2)}</span></h1>` +
+            `<p class="say">${rich(vars(ED.back.say))}</p>` +
             `<div class="grid"><div class="lines">` +
             `<a href="${esc(E.site)}">${I("globe")}<span><small>Site internet</small>www.sonoeseo.com</span></a>` +
             `<a href="${esc(E.contactUrl)}">${I("mail")}<span><small>Devis et renseignements</small>sonoeseo.com/contact</span></a>` +
@@ -641,6 +707,9 @@ const Render = (() => {
   /* ---------------------------------------------- ajustement du texte */
   function fitPages(root) {
     const report = [];
+    const OVERLAPS = [[".about .txt", ".about .ph"], [".about .hero .cap", ".about .figs"], [".presta .hero .cap", ".presta .svc"], [".presta .svc", ".presta .pstrip"], [".presta .pstrip", ".presta .steps"],
+      [".infos .igrid", ".infos .band"], [".exp .cols", ".exp .photo-band"], [".back .wrap .say", ".back .wrap .grid"]];
+
     root.querySelectorAll(".page.cover").forEach((pg) => {
       const t = pg.querySelector(".ctitle"); if (!t) return;
       const box = pg.querySelector(".titles");
@@ -666,12 +735,17 @@ const Render = (() => {
       p.querySelectorAll(".panel, .gbody, .igrid, .ilist, .cfg .it, .tile .txt, .toc-list").forEach((e) => {
         if (e.scrollHeight > e.clientHeight + 1) report.push({ page: +p.dataset.no, cls: e.className, innerOverflow: e.scrollHeight - e.clientHeight });
       });
+      // un bloc de texte qui descend sur la photo ou le bloc suivant
+      for (const [a, b] of OVERLAPS) {
+        const ea = p.querySelector(a), eb = p.querySelector(b);
+        if (ea && eb && ea.getBoundingClientRect().bottom > eb.getBoundingClientRect().top + 1) report.push({ page: +p.dataset.no, cls: ea.className, overlap: true });
+      }
     });
     return report;
   }
 
   /* titres lisibles pour les signets du PDF (chaîne d'impression pro) */
-  function outlineNames(P) {
+  function outlineNames(P, ED) {
     const n = { "Sommaire": "Sommaire", "Qui sommes-nous ?": "Qui sommes-nous ?", "Nos domaines d'intervention": "Nos domaines d'intervention",
       "Ils nous ont fait confiance": "Ils nous ont fait confiance", "Nos configurations types": "Nos configurations types", "Nos prestations": "Nos prestations",
       "Sur le terrain": "Sur le terrain", "Infos pratiques": "Infos pratiques", "Index des références": "Index des références", "Contact": "Contact", "Notes": "Notes" };
@@ -680,6 +754,7 @@ const Render = (() => {
       n[s.title] = `${s.num} · ${s.title}`;
       for (const g of s.groups) { n[s.title + g.name] = g.name; for (const it of g.items) n[it.p.name] = it.p.name; }
     }
+    if (ED) for (const k of ["about", "domains", "exp", "presta", "mosaic", "infos"]) if (ED[k] && ED[k].title) n[ED[k].title] = ED[k].title;
     for (const c of P.cfgs) n[c.title] = /^configuration/i.test(c.title) ? c.title : `Configuration : ${c.title}`;
     for (const pg of P.pages) if (pg.kind === "guide") n[pg.guide.title] = `Comprendre : ${pg.guide.title}`;
     return n;
@@ -726,13 +801,73 @@ const Model = (() => {
   }
 
   const baseSection = (key) => base.sections.find((s) => s.key === key);
+  // Titre, textes et photo d'une section : valeurs communes (« Textes et photos »), qu'un catalogue peut remplacer pour lui seul.
+  const SEC_FIELDS = ["title", "short", "hero", "heroPos", "lead", "intro"];
   function sectionDefaults(s) {
-    return { key: s.key, include: true, title: s.title, short: s.short, hero: s.hero, heroPos: s.heroPos, lead: s.lead, intro: s.intro, guide: s.guide || null, showGuide: true };
+    return { key: s.key, include: true, guide: s.guide || null, showGuide: true };
   }
+
+  /* ------------------------------------------------ textes et photos communs
+     Valeurs d'origine des pages de présentation ; les modifications faites dans
+     « Textes et photos » (edit) les remplacent champ par champ, pour tous les catalogues. */
+  function editorialDefaults() {
+    const E = base.editorial, P = E.photos;
+    const tarifs = "Les prix indiqués dans ce catalogue sont des tarifs de location journaliers. {tarifs} Le devis fait foi.";
+    return {
+      about: { kicker: "L'association", title: "Qui sommes-nous ?", photo: P.team,
+        lead: "Sono ESEO est une association étudiante de l'ESEO, à Angers, spécialisée dans la sonorisation, l'éclairage et l'animation d'événements musicaux.",
+        blocks: [["Notre mission", "Fournir aux étudiants et aux associations du matériel et une prestation technique de qualité, au coût le plus juste : soirées étudiantes, galas, concerts, spectacles et remises de diplômes, de 100 à 4 000 participants."],
+          ["Notre équipe", "Des étudiants formés au son, à la lumière et à la vidéo, et passionnés de musique. Notre action est **100 % bénévole** : le prix des locations sert uniquement à entretenir l'équipement et à investir dans du nouveau matériel."],
+          ["Notre parc", "Plus de 100 m² de matériel, {refs} références dans ce catalogue, et l'expérience de scènes où se sont produits des artistes comme Kavinsky, Quintino ou Bassjackers."]],
+        stats: E.stats, photoLeft: E.aboutPhotos[1], photoRight: P.stage_wide },
+      domains: { kicker: "Ce que nous faisons", title: "Nos domaines d'intervention",
+        sub: "Location de matériel, conseil ou prestation complète : nous accompagnons chaque projet, du simple discours au festival.", tiles: E.domaines },
+      exp: { kicker: "Notre expérience", title: "Ils nous ont fait confiance",
+        sub: "Plus de 340 prestations sont listées sur notre site depuis 2015. Certaines ne sont pas divulguées, à la demande des organisateurs.",
+        events: E.evenements, artists: E.artistes, photos: E.expPhotos },
+      presta: { kicker: "Clés en main", title: "Nos prestations", photo: P.presta1,
+        intro: "Au-delà de la location, notre équipe conçoit, installe et exploite le son, la lumière et la vidéo de votre événement, puis démonte le tout.",
+        items: E.prestations, photos: [P.presta2, P.presta3, P.presta4],
+        steps: ["Vous nous décrivez votre événement via le formulaire de contact.", "Nous vous conseillons le matériel ou la prestation adaptés.", "Vous recevez un devis détaillé.", "Le jour J, installation, réglages et régie.", "Démontage et retour du matériel."] },
+      mosaic: { kicker: "En images", title: "Sur le terrain", photos: E.mosaic },
+      infos: { kicker: "Louer chez Sono ESEO", title: "Infos pratiques", photo: P.infos,
+        sub: "Extrait des conditions générales de location publiées sur sonoeseo.com. Le texte complet fait foi.",
+        conditions: E.conditions.map(([t, d]) => [t, t === "Les tarifs" ? tarifs : d]) },
+      back: { line1: "Votre prochain événement", line2: "commence ici.", photo: P.contact,
+        say: "Une soirée, un gala, un concert ? Parlez-nous de votre projet : nous vous aiderons à choisir le bon matériel, ou nous nous occupons de tout." },
+      fillers: E.fillers,
+    };
+  }
+  // gras d'origine (<b>…</b>) écrit comme dans l'éditeur (**…**)
+  const b2md = (v, k) => k === "svg" ? v : typeof v === "string" ? v.replace(/<b>(.*?)<\/b>/g, "**$1**") : Array.isArray(v) ? v.map((x) => b2md(x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, b2md(x, kk)])) : v;
+  function editorial(edit) {
+    const D = b2md(editorialDefaults()), e = edit || {};
+    const out = {};
+    for (const [k, v] of Object.entries(D)) out[k] = Array.isArray(v) ? (Array.isArray(e[k]) ? e[k] : v) : { ...v, ...(e[k] || {}) };
+    out.guides = {};
+    for (const [k, g] of Object.entries(base.guides)) out.guides[k] = { ...b2md(g), ...((e.guides || {})[k] || {}) };
+    out.sections = {};
+    for (const s of base.sections) {
+      const d = {}; for (const f of SEC_FIELDS) d[f] = b2md(s[f]);
+      out.sections[s.key] = { ...d, ...((e.sections || {})[s.key] || {}) };
+    }
+    out.site = base.editorial;
+    return out;
+  }
+  // section telle qu'elle s'affiche dans un catalogue : commune, puis remplacements du catalogue
+  function effSection(s, ed) { return { ...(ed.sections[s.key] || {}), ...s }; }
 
   /* Range dans la structure du catalogue les produits de la bibliothèque qu'il ne
      connaît pas encore (décochés), et retire ceux qui n'existent plus. */
   function reconcile(cat, lib) {
+    // anciens catalogues : titres et textes de section recopiés depuis l'origine ; ils suivent désormais les textes communs
+    if (!cat.secv) {
+      for (const s of cat.sections) {
+        const b = baseSection(s.key);
+        if (b && !s.custom) for (const f of SEC_FIELDS) if (s[f] !== undefined && s[f] === b[f]) delete s[f];
+      }
+      cat.secv = 2;
+    }
     const ids = new Set(libIds(lib));
     const seen = new Set();
     for (const s of cat.sections) for (const g of s.groups || []) {
@@ -795,12 +930,12 @@ const Model = (() => {
     return c;
   }
 
-  function context(cat, lib) {
+  function context(cat, lib, edit) {
     const cache = new Map();
-    return { cat, base, prod: (id) => { if (!cache.has(id)) cache.set(id, effProduct(id, lib, cat)); return cache.get(id); } };
+    return { cat, base, ed: editorial(edit), prod: (id) => { if (!cache.has(id)) cache.set(id, effProduct(id, lib, cat)); return cache.get(id); } };
   }
 
-  return { setBase, getBase, libProduct, libIds, effProduct, reconcile, newCatalogue, duplicate, context, PRESETS, SIZES, PAGE_KEYS, FIELDS, uid, clone, today };
+  return { setBase, getBase, libProduct, libIds, effProduct, reconcile, newCatalogue, duplicate, context, editorial, editorialDefaults, effSection, SEC_FIELDS, PRESETS, SIZES, PAGE_KEYS, FIELDS, uid, clone, today };
 })();
 
 /* =====================================================================
@@ -871,7 +1006,7 @@ const Exporter = (() => {
     let body = html;
     for (const [p, token] of used) body = body.split(token).join(Render.esc(urls.get(p) || resolve(p)));
     const W = 210 + 2 * bleed, H = 297 + 2 * bleed;
-    const names = JSON.stringify(Render.outlineNames(P)).replace(/</g, "\\u003c");
+    const names = JSON.stringify(Render.outlineNames(P, ctx.ed)).replace(/</g, "\\u003c");
     const fit = Render.fitPages.toString();
     const doc = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -946,6 +1081,7 @@ const S = {
   base: null, css: "", lib: {}, cats: {}, mode: "loading", canWrite: true, db: null, assets: null, downloads: null,
   view: "home", catId: null, tab: "produits", q: "", show: "all", hist: {}, redo: {}, collapsed: {}, openSec: null,
   zoom: Math.max(0.16, Math.min(0.3, (window.innerWidth - 90) / 1600)), spreads: window.innerWidth > 700, drawer: null, ready: false,
+  edit: {}, edSel: "about", edHist: [],
 };
 const cur = () => S.cats[S.catId];
 
@@ -966,35 +1102,157 @@ function slug(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").rep
 let renderTimer;
 function scheduleRender() { clearTimeout(renderTimer); renderTimer = setTimeout(renderView, 60); }
 
+/* -------------------------------------------------- stockage sur GitHub */
+// Hors de claude.ai, si config.json le demande, les catalogues sont des fichiers JSON
+// d'une branche dédiée du dépôt : catalogues/<id>.json, bibliotheque/<id>.json, photos/*.jpg.
+// Lecture pour tous (dépôt public) ; écriture avec une clé GitHub (jeton) saisie une fois.
+const GH_KEY = "sonoeseo-github-token";
+const GH = {
+  cfg: null, token: null, head: null, shas: new Map(), lock: Promise.resolve(), branchOk: null,
+  get repo() { return this.cfg.depot; },
+  get branch() { return this.cfg.branche || "donnees"; },
+  async api(path, opts = {}, token = this.token) {
+    const headers = { Accept: "application/vnd.github+json", ...(opts.body ? { "Content-Type": "application/json" } : {}), ...(opts.headers || {}) };
+    if (token) headers.Authorization = "Bearer " + token;
+    const r = await fetch("https://api.github.com" + path, { ...opts, headers, cache: "no-store" });
+    if (r.status === 403 && r.headers.get("x-ratelimit-remaining") === "0") { const e = new Error("rate"); e.code = "rate"; throw e; }
+    return r;
+  },
+  rawUrl(ref, path) { return `https://raw.githubusercontent.com/${this.repo}/${ref}/${path}`; },
+  async headSha() {
+    const r = await this.api(`/repos/${this.repo}/branches/${encodeURIComponent(this.branch)}`);
+    if (r.status === 404) { this.branchOk = false; return null; }
+    if (!r.ok) { const e = new Error("http " + r.status); e.code = r.status === 401 ? "auth" : "net"; throw e; }
+    this.branchOk = true;
+    return (await r.json()).commit.sha;
+  },
+  /* Lit tous les catalogues et la bibliothèque ; null si rien n'a changé depuis la dernière lecture. */
+  async loadAll(force) {
+    const sha = await this.headSha();
+    if (!sha) return { cats: {}, lib: {}, edit: null, empty: true };
+    if (sha === this.head && !force) return null;
+    const r = await this.api(`/repos/${this.repo}/git/trees/${sha}?recursive=1`);
+    if (!r.ok) throw Object.assign(new Error("tree"), { code: "net" });
+    const files = (await r.json()).tree.filter((t) => t.type === "blob" && /^(catalogues|bibliotheque|contenus)\/[A-Za-z0-9_-]+\.json$/.test(t.path));
+    const out = { cats: {}, lib: {}, edit: null, empty: false };
+    const jobs = files.slice();
+    const work = async () => {
+      while (jobs.length) {
+        const f = jobs.shift();
+        try {
+          const d = await (await fetch(this.rawUrl(sha, f.path))).json();
+          this.shas.set(f.path, f.sha);
+          const id = f.path.split("/")[1].replace(/\.json$/, "");
+          if (f.path.startsWith("catalogues/")) { if (d && Array.isArray(d.sections)) { d.id = id; out.cats[id] = d; } }
+          else if (f.path.startsWith("contenus/")) { if (id === "main" && d && typeof d === "object" && !Array.isArray(d)) out.edit = d; }
+          else if (d && typeof d === "object") out.lib[id] = d;
+        } catch (e) { console.warn("lecture impossible", f.path, e); }
+      }
+    };
+    await Promise.all([work(), work(), work(), work(), work(), work()]);
+    for (const p of [...this.shas.keys()]) if (!files.some((f) => f.path === p)) this.shas.delete(p);
+    this.head = sha;
+    return out;
+  },
+  async ensureBranch() {
+    if (this.branchOk) return;
+    if ((await this.headSha()) !== null) return;
+    const repo = await (await this.api(`/repos/${this.repo}`)).json();
+    const ref = await (await this.api(`/repos/${this.repo}/git/ref/heads/${encodeURIComponent(repo.default_branch)}`)).json();
+    const r = await this.api(`/repos/${this.repo}/git/refs`, { method: "POST", body: JSON.stringify({ ref: "refs/heads/" + this.branch, sha: ref.object.sha }) });
+    if (!r.ok && r.status !== 422) throw Object.assign(new Error("branche"), { code: r.status === 401 || r.status === 403 ? "auth" : "net" });
+    this.branchOk = true;
+  },
+  b64(bytes) { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); },
+  /* Écritures une par une : deux envois simultanés sur la même branche se gêneraient. */
+  run(fn) { const p = this.lock.then(fn, fn); this.lock = p.catch(() => {}); return p; },
+  put(path, bytes, message) {
+    return this.run(async () => {
+      await this.ensureBranch();
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const body = { message, branch: this.branch, content: this.b64(bytes) };
+        const sha = this.shas.get(path); if (sha) body.sha = sha;
+        const r = await this.api(`/repos/${this.repo}/contents/${path}`, { method: "PUT", body: JSON.stringify(body) });
+        if (r.ok) { const j = await r.json(); this.shas.set(path, j.content.sha); this.head = j.commit.sha; return j; }
+        if (r.status === 401 || r.status === 403) throw Object.assign(new Error("auth"), { code: "auth" });
+        if (r.status === 409 || r.status === 422) {
+          // fichier modifié entre-temps (ou inconnu) : on reprend sa version actuelle ; l'autre version reste dans l'historique
+          const g = await this.api(`/repos/${this.repo}/contents/${path}?ref=${encodeURIComponent(this.branch)}`);
+          if (g.ok) this.shas.set(path, (await g.json()).sha); else this.shas.delete(path);
+          await new Promise((res) => setTimeout(res, 400 + attempt * 600));
+          continue;
+        }
+        throw Object.assign(new Error("http " + r.status), { code: "net" });
+      }
+      throw Object.assign(new Error("conflit"), { code: "net" });
+    });
+  },
+  putJSON(path, data, message) { return this.put(path, new TextEncoder().encode(JSON.stringify(data, null, 1)), message); },
+  remove(path, message) {
+    return this.run(async () => {
+      let sha = this.shas.get(path);
+      if (!sha) {
+        const g = await this.api(`/repos/${this.repo}/contents/${path}?ref=${encodeURIComponent(this.branch)}`);
+        if (!g.ok) return;
+        sha = (await g.json()).sha;
+      }
+      const r = await this.api(`/repos/${this.repo}/contents/${path}`, { method: "DELETE", body: JSON.stringify({ message, sha, branch: this.branch }) });
+      if (r.ok) { const j = await r.json(); this.shas.delete(path); if (j.commit) this.head = j.commit.sha; return; }
+      if (r.status === 404) { this.shas.delete(path); return; }
+      if (r.status === 401 || r.status === 403) throw Object.assign(new Error("auth"), { code: "auth" });
+      throw Object.assign(new Error("http " + r.status), { code: "net" });
+    });
+  },
+  async check(token) {
+    const r = await this.api(`/repos/${this.repo}`, {}, token);
+    if (!r.ok) return false;
+    const j = await r.json();
+    return !!(j.permissions && (j.permissions.push || j.permissions.admin));
+  },
+};
+const ghPath = (coll, id) => `${coll === "catalogues" ? "catalogues" : coll === "editorial" ? "contenus" : "bibliotheque"}/${id}.json`;
+
 /* ------------------------------------------------------------ stockage */
 const pending = new Map(); // chemin -> { busy, next }
 const saveTimers = new Map();
 function setStatus() {
   const el = $("#status"); if (!el) return;
-  const busy = [...pending.values()].some((x) => x.busy || x.next !== undefined) || saveTimers.size > 0;
+  const busy = [...pending.values()].some((x) => x.busy || x.next !== undefined) || saveTimers.size > 0 || !!editTimer;
   let cls = "ok", txt = "Enregistré";
   if (S.mode === "loading") { cls = "busy"; txt = "Connexion…"; }
   else if (S.mode === "local") { cls = "local"; txt = "Enregistré dans ce navigateur"; }
-  else if (!S.canWrite) { cls = "ro"; txt = "Lecture seule"; }
-  else if (busy) { cls = "busy"; txt = "Enregistrement…"; }
+  else if (!S.canWrite) { cls = "ro"; txt = S.mode === "github" ? "Lecture seule · se connecter" : "Lecture seule"; }
+  else if (busy) { cls = "busy"; txt = S.mode === "github" ? "Envoi vers GitHub…" : "Enregistrement…"; }
+  else if (S.mode === "github") { txt = "Enregistré sur GitHub"; }
   el.className = "status " + cls;
-  el.innerHTML = `<i></i><b>${esc(txt)}</b>`;
+  el.innerHTML = S.mode === "github" ? `<button type="button" class="stbtn" data-act="ghlogin"><i></i><b>${esc(txt)}</b></button>` : `<i></i><b>${esc(txt)}</b>`;
 }
 function persistLocal() {
   clearTimeout(persistLocal.t);
   persistLocal.t = setTimeout(() => {
-    try { localStorage.setItem(LS_KEY, JSON.stringify({ lib: S.lib, cats: S.cats })); }
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ lib: S.lib, cats: S.cats, edit: S.edit })); }
     catch (e) { toast("Le navigateur refuse d'enregistrer davantage : exportez vos catalogues en JSON pour les garder."); }
   }, 300);
 }
 function dbWrite(coll, id, data) {
   if (S.mode === "local") { persistLocal(); return; }
-  if (S.mode !== "db" || !S.canWrite) return;
+  if ((S.mode !== "db" && S.mode !== "github") || !S.canWrite) return;
   const path = coll + "/" + id;
   const slot = pending.get(path) || { busy: false, next: undefined };
   slot.next = data; pending.set(path, slot);
-  if (!slot.busy) flush(path, coll, id);
+  if (S.mode === "github") {
+    // une modification = un enregistrement dans l'historique : on attend une courte pause avant d'envoyer
+    clearTimeout(slot.t);
+    slot.t = setTimeout(() => { if (!slot.busy) flush(path, coll, id); }, 2500);
+  } else if (!slot.busy) flush(path, coll, id);
   setStatus();
+}
+async function backendWrite(coll, id, data) {
+  if (S.mode === "db") { const ref = S.db.collection(coll).doc(id); if (data === null) await ref.delete(); else await ref.set(data); return; }
+  const path = ghPath(coll, id);
+  const label = coll === "catalogues" ? `Catalogue « ${(data && data.name) || id} »` : coll === "editorial" ? "Textes et photos" : `Bibliothèque : ${(data && data.name) || (Model.libProduct(id, S.lib) || {}).name || id}`;
+  if (data === null) await GH.remove(path, `${label} supprimé`);
+  else await GH.putJSON(path, data, `${label} modifié`);
 }
 async function flush(path, coll, id) {
   const slot = pending.get(path); slot.busy = true;
@@ -1002,11 +1260,12 @@ async function flush(path, coll, id) {
     const data = slot.next; slot.next = undefined;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const ref = S.db.collection(coll).doc(id);
-        if (data === null) await ref.delete(); else await ref.set(data);
+        await backendWrite(coll, id, data);
         break;
       } catch (e) {
         const code = e && e.code;
+        if (code === "auth") { S.canWrite = false; try { localStorage.removeItem(GH_KEY); } catch (x) {} GH.token = null; toast("La clé GitHub n'est plus acceptée : reconnectez-vous pour enregistrer."); renderView(); break; }
+        if (code === "rate") { toast("GitHub limite temporairement les échanges : réessayez dans quelques minutes."); break; }
         if (code === "unavailable" && attempt === 0) { await new Promise((r) => setTimeout(r, 600 + Math.random() * 900)); continue; }
         if (code === "invalid_argument" && data && JSON.stringify(data).length > 250000) toast("Ce catalogue est devenu trop volumineux pour être enregistré : retirez quelques textes ou photos importées.");
         else if (code === "invalid_argument") { S.canWrite = false; toast("Vous pouvez consulter les catalogues, mais pas les modifier."); renderView(); }
@@ -1016,7 +1275,9 @@ async function flush(path, coll, id) {
       }
     }
   }
-  slot.busy = false; pending.delete(path); setStatus();
+  slot.busy = false;
+  if (slot.next === undefined) pending.delete(path);
+  setStatus();
 }
 function saveCat(id, now = false) {
   const go = () => { saveTimers.delete(id); const c = S.cats[id]; if (c) dbWrite("catalogues", id, c); else dbWrite("catalogues", id, null); setStatus(); };
@@ -1028,19 +1289,47 @@ function saveLib(id) {
   const d = S.lib[id];
   dbWrite("library", id, d && Object.keys(d).length ? d : null);
 }
-const isPending = (coll, id) => pending.has(coll + "/" + id) || (coll === "catalogues" && saveTimers.has(id));
+/* textes et photos communs : un seul document, editorial/main */
+let editTimer = null;
+function saveEdit(now = false) {
+  const go = () => { editTimer = null; dbWrite("editorial", "main", Object.keys(S.edit).length ? S.edit : null); setStatus(); };
+  clearTimeout(editTimer); editTimer = null;
+  if (now) go(); else editTimer = setTimeout(go, 700);
+  setStatus();
+}
+function flushAllNow() {
+  if (editTimer) saveEdit(true);
+  for (const [id, t] of saveTimers) { clearTimeout(t); saveTimers.delete(id); const c = S.cats[id]; dbWrite("catalogues", id, c || null); }
+  for (const [path, slot] of pending) {
+    if (slot.t) { clearTimeout(slot.t); slot.t = null; }
+    if (!slot.busy && slot.next !== undefined) { const i = path.indexOf("/"); flush(path, path.slice(0, i), path.slice(i + 1)); }
+  }
+}
+const hasPending = () => saveTimers.size > 0 || !!editTimer || [...pending.values()].some((x) => x.busy || x.next !== undefined);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && S.mode === "github") flushAllNow(); });
+window.addEventListener("beforeunload", (e) => {
+  if (S.mode !== "github" || !hasPending()) return;
+  flushAllNow(); e.preventDefault(); e.returnValue = "";
+});
+const isPending = (coll, id) => pending.has(coll + "/" + id) || (coll === "catalogues" && saveTimers.has(id)) || (coll === "editorial" && !!editTimer);
+function setEditData(d) { const v = d && typeof d === "object" ? clone(d) : {}; if (same(v, S.edit)) return false; S.edit = v; edCache = null; return true; }
 
 async function initStore() {
   const use = window.claude && window.claude.use ? (n) => Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 20000))]).catch(() => null) : null;
   const db = use ? await use("db") : null;
+  if (!db && !use) {
+    let cfg = null;
+    try { const r = await fetch("config.json", { cache: "no-store" }); if (r.ok) cfg = await r.json(); } catch (e) {}
+    if (cfg && cfg.stockage === "github" && /^[\w.-]+\/[\w.-]+$/.test(cfg.depot || "")) return initGitHub(cfg);
+  }
   if (!db) return initLocal();
   S.db = db; S.mode = "db";
   use("assets").then((a) => (S.assets = a));
   use("downloads").then((d) => (S.downloads = d));
   use("user").then(async (u) => { if (!u) return; const w = await u.can("data.write"); if (w === false) { S.canWrite = false; setStatus(); renderView(); } });
-  let gotCats = false, gotLib = false;
-  const timer = setTimeout(() => { if (!gotCats || !gotLib) { S.ready = true; toast("L'espace partagé répond lentement : les catalogues affichés peuvent ne pas être à jour."); renderView(); } }, 10000);
-  const done = () => { if (gotCats && gotLib && !S.ready) { S.ready = true; clearTimeout(timer); for (const c of Object.values(S.cats)) Model.reconcile(c, S.lib); route(); } };
+  let gotCats = false, gotLib = false, gotEd = false;
+  const timer = setTimeout(() => { if (!gotCats || !gotLib || !gotEd) { S.ready = true; toast("L'espace partagé répond lentement : les catalogues affichés peuvent ne pas être à jour."); renderView(); } }, 10000);
+  const done = () => { if (gotCats && gotLib && gotEd && !S.ready) { S.ready = true; clearTimeout(timer); for (const c of Object.values(S.cats)) Model.reconcile(c, S.lib); route(); } };
   db.collection("library").onSnapshot((snap) => {
     for (const ch of snap.docChanges()) {
       const id = ch.doc.id;
@@ -1051,6 +1340,16 @@ async function initStore() {
     if (S.ready) { for (const c of Object.values(S.cats)) Model.reconcile(c, S.lib); scheduleRender(); }
     done();
   }, () => { gotLib = true; done(); });
+  db.collection("editorial").onSnapshot((snap) => {
+    let ch = false;
+    for (const c of snap.docChanges()) {
+      if (c.doc.id !== "main" || isPending("editorial", "main") || (c.doc.metadata && c.doc.metadata.hasPendingWrites)) continue;
+      ch = setEditData(c.type === "removed" ? null : c.doc.data()) || ch;
+    }
+    if (!snap.metadata.fromCache) gotEd = true;
+    if (S.ready && ch) scheduleRender();
+    done();
+  }, () => { gotEd = true; done(); });
   db.collection("catalogues").onSnapshot((snap) => {
     for (const ch of snap.docChanges()) {
       const id = ch.doc.id;
@@ -1067,16 +1366,104 @@ async function initStore() {
     done();
   }, () => { gotCats = true; done(); });
 }
+function presetsInMemory() {
+  // aucun catalogue enregistré : modèles de départ en mémoire, enregistrés à la première modification
+  const t0 = Date.now();
+  ["complet", "sono", "lumiere", "dj"].forEach((id, i) => { const c = Model.newCatalogue(id, S.lib); c.id = "cat-" + id; c.createdAt = c.updatedAt = new Date(t0 - i * 1000).toISOString(); S.cats[c.id] = c; });
+}
+async function initGitHub(cfg) {
+  S.mode = "github"; GH.cfg = cfg;
+  let tok = null; try { tok = localStorage.getItem(GH_KEY); } catch (e) {}
+  S.canWrite = false;
+  if (tok) {
+    try { if (await GH.check(tok)) { GH.token = tok; S.canWrite = true; } else toast("La clé GitHub enregistrée n'est plus valide : reconnectez-vous pour modifier."); }
+    catch (e) { GH.token = tok; S.canWrite = true; }
+  }
+  const el = $("#bootmsg"); if (el) el.textContent = "Lecture des catalogues sur GitHub…";
+  try {
+    const d = await GH.loadAll(true);
+    S.lib = d.lib; S.cats = {}; setEditData(d.edit); S.remoteEdit = !!d.edit;
+    for (const [id, c] of Object.entries(d.cats)) S.cats[id] = Model.reconcile(c, S.lib);
+    S.remoteIds = new Set(Object.keys(d.cats));
+    S.remoteLib = new Set(Object.keys(d.lib));
+  } catch (e) {
+    toast(e.code === "rate" ? "GitHub limite les lectures sans connexion : réessayez dans quelques minutes." : "Les catalogues n'ont pas pu être lus sur GitHub : vérifiez la connexion.");
+    S.loadFailed = true;
+  }
+  if (!Object.keys(S.cats).length) presetsInMemory();
+  S.ready = true;
+  route();
+  // nouvelles versions enregistrées par d'autres membres
+  const every = () => (GH.token ? 60000 : 300000);
+  const poll = async () => {
+    if (document.visibilityState === "visible" && !S.loadFailed) {
+      try {
+        const d = await GH.loadAll(false);
+        if (d && !d.empty) applyRemote(d);
+      } catch (e) {}
+    }
+    setTimeout(poll, every());
+  };
+  setTimeout(poll, every());
+}
+function applyRemote(d) {
+  if (!isPending("editorial", "main") && (d.edit || S.remoteEdit)) setEditData(d.edit);
+  S.remoteEdit = !!d.edit;
+  for (const [id, v] of Object.entries(d.lib)) if (!isPending("library", id)) S.lib[id] = v;
+  for (const id of Object.keys(S.lib)) if (!(id in d.lib) && !isPending("library", id) && (S.remoteLib || new Set()).has(id)) delete S.lib[id];
+  S.remoteLib = new Set(Object.keys(d.lib));
+  let changed = false;
+  for (const [id, c] of Object.entries(d.cats)) {
+    if (isPending("catalogues", id)) continue;
+    const local = S.cats[id];
+    if (!local || (c.updatedAt || "") > (local.updatedAt || "")) { S.cats[id] = Model.reconcile(c, S.lib); changed = true; }
+  }
+  for (const id of Object.keys(S.cats)) if (!(id in d.cats) && (S.remoteIds || new Set()).has(id) && !isPending("catalogues", id)) { delete S.cats[id]; changed = true; }
+  S.remoteIds = new Set(Object.keys(d.cats));
+  for (const c of Object.values(S.cats)) Model.reconcile(c, S.lib);
+  if (changed && S.view === "cat" && !S.cats[S.catId]) location.hash = "catalogues";
+  scheduleRender();
+}
+function ghLoginBox() {
+  const m = $("#modal");
+  const repo = GH.cfg.depot, br = GH.branch;
+  m.innerHTML = `<div class="modal" role="dialog" aria-label="Connexion GitHub"><div class="card"><h2>${S.canWrite ? "Enregistrement sur GitHub" : "Se connecter pour modifier"}</h2>
+    ${S.canWrite ? `<p style="margin:0">Les catalogues sont enregistrés automatiquement dans le dépôt <b>${esc(repo)}</b>, branche <b>${esc(br)}</b>. Chaque enregistrement est conservé : l'historique permet de retrouver n'importe quelle version.</p>
+      <p style="margin:0"><a href="https://github.com/${esc(repo)}/commits/${esc(br)}" target="_blank" rel="noopener">Voir l'historique des enregistrements sur GitHub</a></p>
+      <div class="foot"><button class="btn danger" data-c="out">Se déconnecter de ce navigateur</button><button class="btn primary" data-c="0">Fermer</button></div>`
+    : `<p style="margin:0">Tout le monde peut consulter les catalogues et générer les PDF. Pour les modifier, collez la clé GitHub de l'association (un « jeton d'accès personnel » qui autorise l'écriture dans <b>${esc(repo)}</b>). Elle reste enregistrée dans ce navigateur.</p>
+      <form id="ghform" style="display:grid;gap:12px"><label class="f"><span>Clé GitHub</span><input type="text" id="ghtok" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required></label>
+      <small id="ghmsg" style="color:var(--muted)"></small>
+      <details><summary>Créer une clé (une seule fois, avec le compte propriétaire du dépôt)</summary><ol class="steps" style="margin-top:8px">
+        <li>Sur GitHub : photo de profil › Settings › Developer settings › Personal access tokens › <b>Fine-grained tokens</b> › Generate new token.</li>
+        <li>Nom : « Catalogues Sono ESEO ». Durée : au choix (un an au maximum conseillé).</li>
+        <li>Repository access : <b>Only select repositories</b> › ${esc(repo)}.</li>
+        <li>Permissions › Repository permissions › <b>Contents : Read and write</b>. Rien d'autre.</li>
+        <li>Generate token, copiez la clé et collez-la ici. Ne la publiez nulle part.</li></ol></details>
+      <div class="foot"><button class="btn" type="button" data-c="0">Annuler</button><button class="btn primary" type="submit">Se connecter</button></div></form>`}
+  </div></div>`;
+  m.onclick = (e) => {
+    if (e.target.closest('[data-c="0"]') || e.target.classList.contains("modal")) m.innerHTML = "";
+    if (e.target.closest('[data-c="out"]')) { try { localStorage.removeItem(GH_KEY); } catch (x) {} GH.token = null; S.canWrite = false; m.innerHTML = ""; renderView(); toast("Déconnecté : consultation seule sur ce navigateur."); }
+  };
+  const f = $("#ghform");
+  if (f) f.onsubmit = async (e) => {
+    e.preventDefault();
+    const tok = $("#ghtok").value.trim(); const msg = $("#ghmsg");
+    msg.textContent = "Vérification…";
+    let ok = false; try { ok = await GH.check(tok); } catch (x) {}
+    if (!ok) { msg.textContent = "Cette clé ne permet pas d'écrire dans " + repo + ". Vérifiez le dépôt choisi et la permission « Contents : Read and write »."; return; }
+    GH.token = tok; S.canWrite = true; try { localStorage.setItem(GH_KEY, tok); } catch (x) {}
+    m.innerHTML = ""; renderView(); toast("Connecté : vos modifications sont enregistrées sur GitHub.");
+  };
+  if ($("#ghtok")) $("#ghtok").focus();
+}
 function initLocal() {
   S.mode = "local";
   let data = null;
   try { data = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) {}
-  if (data && data.cats) { S.lib = data.lib || {}; S.cats = data.cats; for (const c of Object.values(S.cats)) Model.reconcile(c, S.lib); }
-  else {
-    // premier lancement hors espace partagé : modèles de départ en mémoire, enregistrés à la première modification
-    const t0 = Date.now();
-    ["complet", "sono", "lumiere", "dj"].forEach((id, i) => { const c = Model.newCatalogue(id, S.lib); c.id = "cat-" + id; c.createdAt = c.updatedAt = new Date(t0 - i * 1000).toISOString(); S.cats[c.id] = c; });
-  }
+  if (data && data.cats) { S.lib = data.lib || {}; S.cats = data.cats; setEditData(data.edit); for (const c of Object.values(S.cats)) Model.reconcile(c, S.lib); }
+  else presetsInMemory();
   S.ready = true;
   route();
 }
@@ -1109,7 +1496,10 @@ function undo() {
 }
 
 /* ----------------------------------------------------------- produits */
-const ctxOf = (cat) => Model.context(cat, S.lib);
+const ctxOf = (cat) => Model.context(cat, S.lib, S.edit);
+let edCache = null;
+const EDc = () => edCache || (edCache = Model.editorial(S.edit));
+const secOf = (s) => Model.effSection(s, EDc());
 const findItem = (cat, id) => { for (const s of cat.sections) for (const g of s.groups) { const i = g.items.findIndex((x) => x.id === id); if (i >= 0) return { s, g, i, it: g.items[i] }; } return null; };
 function libVal(id, f) { const p = Model.libProduct(id, S.lib); return p ? p[f] : undefined; }
 function setCatField(id, f, v) {
@@ -1131,12 +1521,15 @@ function setLibField(id, f, v) {
   setStatus();
   scheduleListRefresh();
 }
+// champ de section propre à un catalogue ; identique au texte commun, il n'est pas gardé
+function setSecField(s, f, v) { const com = (EDc().sections[s.key] || {})[f]; if (!s.custom && v === com) delete s[f]; else s[f] = v; }
 function scheduleListRefresh() { clearTimeout(scheduleListRefresh.t); scheduleListRefresh.t = setTimeout(renderView, 400); }
 
 /* -------------------------------------------------------------- routage */
 function route() {
   const h = location.hash.replace(/^#/, "");
   if (h === "bibliotheque") { S.view = "lib"; }
+  else if (h === "contenus") { S.view = "ed"; }
   else if (h.startsWith("cat-") || h.startsWith("cat")) {
     const id = h; if (S.cats[id]) { if (S.catId !== id) { S.tab = "produits"; } S.view = "cat"; S.catId = id; } else { S.view = "home"; }
   } else S.view = "home";
@@ -1147,7 +1540,8 @@ function route() {
 window.addEventListener("hashchange", route);
 
 function nav() {
-  $$(".top nav a").forEach((a) => a.toggleAttribute("aria-current", (a.dataset.v === "home" && S.view !== "lib") || (a.dataset.v === "lib" && S.view === "lib")));
+  const v = S.view === "lib" || S.view === "ed" ? S.view : "home";
+  $$(".top nav a").forEach((a) => a.toggleAttribute("aria-current", a.dataset.v === v));
 }
 
 /* --------------------------------------------------------------- rendu */
@@ -1159,10 +1553,12 @@ function renderView() {
   const focused = document.activeElement && document.activeElement.id;
   if (S.view === "home") v.innerHTML = homeHTML();
   else if (S.view === "lib") v.innerHTML = libHTML();
+  else if (S.view === "ed") v.innerHTML = edHTML();
   else if (S.view === "cat" && cur()) v.innerHTML = catHTML();
   else { v.innerHTML = homeHTML(); }
   if (S.view === "cat" && S.tab === "apercu") renderPreview();
   if (S.view === "cat" && S.tab === "pages") renderCoverPreview();
+  if (S.view === "ed") renderEdPreview();
   if (focused && document.getElementById(focused)) { const el = document.getElementById(focused); el.focus({ preventScroll: true }); if (el.setSelectionRange && el.value != null && el.type !== "number") { try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} } }
   window.scrollTo(0, y);
 }
@@ -1195,6 +1591,8 @@ function homeHTML() {
         <a class="btn" href="#bibliotheque">Bibliothèque produits</a>
         <button class="btn ghost" data-act="import" ${S.canWrite ? "" : "disabled"}>Importer un catalogue</button></div></div>
     ${S.mode === "local" ? `<p class="notice warn" style="margin-bottom:18px">Les catalogues sont enregistrés dans ce navigateur uniquement. Exportez-les en JSON pour les sauvegarder ou les transmettre.</p>` : ""}
+    ${S.mode === "github" && !S.canWrite ? `<div class="notice" style="margin-bottom:18px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:240px">Consultation : vous voyez les catalogues enregistrés sur GitHub et pouvez générer leurs PDF. Pour les modifier, connectez-vous avec la clé GitHub de l'association.</span><button class="btn primary sm" data-act="ghlogin">Se connecter</button></div>` : ""}
+    ${S.mode === "github" && S.canWrite ? `<p class="notice" style="margin-bottom:18px">Chaque modification est enregistrée automatiquement sur GitHub (dépôt ${esc(GH.cfg.depot)}, branche ${esc(GH.branch)}) et conservée dans l'historique.</p>` : ""}
     <div class="cat-grid">${cards}${S.canWrite ? `<div class="cat-card new" data-act="new" role="button" tabindex="0"><div><b>Nouveau catalogue</b><span class="lede" style="font-size:14px">À partir d'un modèle ou d'un catalogue existant</span></div></div>` : ""}</div>
     ${!cats.length ? `<p class="empty-note">Aucun catalogue pour l'instant. Créez-en un à partir d'un modèle.</p>` : ""}
   </section>`;
@@ -1251,9 +1649,9 @@ function productsHTML(cat) {
     if (!rows && (q || S.show !== "all")) continue;
     const collapsed = S.collapsed[cat.id + s.key];
     html += `<div class="sec-block${s.include === false ? " off" : ""}">
-      <div class="sec-top"><label class="chk"><input type="checkbox" data-act="sec" data-s="${esc(s.key)}" ${on === all.length && all.length ? "checked" : ""} ${S.canWrite ? "" : "disabled"} aria-label="Toute la section ${esc(s.title)}"></label>
+      <div class="sec-top"><label class="chk"><input type="checkbox" data-act="sec" data-s="${esc(s.key)}" ${on === all.length && all.length ? "checked" : ""} ${S.canWrite ? "" : "disabled"} aria-label="Toute la section ${esc(secOf(s).title)}"></label>
         <span class="num">${s.include === false ? "–" : nums[s.key] || "–"}</span>
-        <h2>${esc(s.title)} <small>${on} / ${all.length} cochées${s.include === false ? " · section masquée" : ""}</small></h2>
+        <h2>${esc(secOf(s).title)} <small>${on} / ${all.length} cochées${s.include === false ? " · section masquée" : ""}</small></h2>
         <button class="ib" data-act="collapse" data-s="${esc(s.key)}" aria-expanded="${!collapsed}" aria-label="Replier">${collapsed ? ICON.down : ICON.up}</button></div>
       ${collapsed ? "" : rows}</div>`;
   }
@@ -1289,8 +1687,11 @@ function sectionsHTML(cat) {
   const P = Render.paginate(ctxOf(cat));
   const nums = {}; P.secs.forEach((s) => (nums[s.key] = s));
   const dis = S.canWrite ? "" : "disabled";
-  return `<p class="lede" style="margin:0 0 16px">L'ordre des sections ici est celui du catalogue. Une section sans référence cochée n'apparaît pas dans le PDF.</p>` +
-    cat.sections.map((s, i) => {
+  return `<p class="lede" style="margin:0 0 16px">L'ordre des sections ici est celui du catalogue. Une section sans référence cochée n'apparaît pas dans le PDF.
+      Les titres, textes et photos d'ouverture sont communs à tous les catalogues : changez-les dans <a href="#contenus">Textes et photos</a>. Une modification faite ici ne vaut que pour ce catalogue.</p>` +
+    cat.sections.map((s0, i) => {
+      const s = secOf(s0);
+      const own = !s0.custom && Model.SEC_FIELDS.some((f) => s0[f] !== undefined);
       const info = nums[s.key];
       const open = S.openSec === s.key;
       const total = s.groups.reduce((a, g) => a + g.items.length, 0);
@@ -1303,6 +1704,7 @@ function sectionsHTML(cat) {
         <button class="ib" data-act="secmv" data-d="1" ${i === cat.sections.length - 1 ? "disabled" : dis} aria-label="Descendre">${ICON.down}</button>
         <button class="btn sm ghost" data-act="secopen">${open ? "Fermer" : "Modifier"}</button></div>
         ${open ? `<div class="inner">
+          ${own ? `<div class="own-note">Ce catalogue a ses propres textes ou sa propre photo pour cette section. <button class="btn sm" data-act="secreset" ${dis}>Revenir aux textes communs</button></div>` : ""}
           <div class="two"><label class="f"><span>Titre</span><input type="text" id="s-title" data-sf="title" value="${esc(s.title)}" ${dis}></label>
             <label class="f"><span>Libellé court (bandeau de couverture)</span><input type="text" id="s-short" data-sf="short" value="${esc(s.short || "")}" ${dis}></label></div>
           <label class="f"><span>Accroche</span><input type="text" id="s-lead" data-sf="lead" value="${esc(s.lead || "")}" ${dis}></label>
@@ -1347,7 +1749,7 @@ function pagesHTML(cat) {
       </fieldset>
       <fieldset class="box"><legend>Pages du catalogue</legend><div class="checks">
         ${Model.PAGE_KEYS.map(([k, l]) => `<label class="chk"><input type="checkbox" data-act="page" data-k="${k}" ${o.pages[k] !== false ? "checked" : ""} ${dis}> ${esc(l)}</label>`).join("")}
-      </div><p style="margin:0;color:var(--muted);font-size:13px">Les pages « Comprendre » se règlent section par section, dans l'onglet Sections.</p></fieldset>
+      </div><p style="margin:0;color:var(--muted);font-size:13px">Les pages « Comprendre » se règlent section par section, dans l'onglet Sections. Les textes et photos de ces pages, communs à tous les catalogues, se modifient dans <a href="#contenus">Textes et photos</a>.</p></fieldset>
       <fieldset class="box"><legend>Tarifs</legend>
         <label class="chk"><input type="checkbox" data-act="opt" data-k="prices" ${o.prices !== false ? "checked" : ""} ${dis}> Afficher les tarifs sur les fiches</label>
         <label class="f"><span>Mention sur les tarifs (infos pratiques et dernière page)</span><input type="text" id="o-pricenote" data-of="priceNote" value="${esc(o.priceNote || "")}" ${dis}></label></fieldset>
@@ -1404,11 +1806,11 @@ function showWarnings(cat, ctx, P, rep) {
   const w = [];
   const byPage = {};
   for (const r of rep) {
-    if (r.still || r.overflowPage || r.innerOverflow > 2) {
+    if (r.still || r.overflowPage || r.innerOverflow > 2 || r.overlap) {
       const p = r.id && ctx.prod(r.id);
       const k = r.page + (p ? p.id : r.cls);
       if (byPage[k]) continue; byPage[k] = 1;
-      w.push(`<li>Page ${r.page} : ${p ? `le texte de « ${esc(p.name)} » dépasse de sa fiche. Raccourcissez-le ou passez la fiche à un format plus grand.` : "un bloc dépasse de la page."} <button data-goto="${r.page}">Voir</button></li>`);
+      w.push(`<li>Page ${r.page} : ${p ? `le texte de « ${esc(p.name)} » dépasse de sa fiche. Raccourcissez-le ou passez la fiche à un format plus grand.` : r.overlap ? "un texte trop long empiète sur une photo ou le bloc suivant (Textes et photos)." : "un bloc dépasse de la page."} <button data-goto="${r.page}">Voir</button></li>`);
     }
   }
   const low = [];
@@ -1462,7 +1864,7 @@ function libHTML() {
   const ids = Model.libIds(S.lib);
   const order = new Map(); S.base.sections.forEach((s) => s.groups.forEach((g) => g.items.forEach((it) => order.set(it.id, order.size))));
   const prods = ids.map((id) => Model.libProduct(id, S.lib)).sort((a, b) => (order.get(a.id) ?? 1e9) - (order.get(b.id) ?? 1e9)).filter((p) => !q || [p.name, p.brand, p.kind, p.ref].some((x) => String(x || "").toLowerCase().includes(q)));
-  const secs = S.base.sections.map((s) => ({ key: s.key, title: s.title }));
+  const secs = S.base.sections.map((s) => ({ key: s.key, title: secOf(s).title }));
   let html = "";
   for (const s of secs) {
     const ps = prods.filter((p) => (p.section || secs[0].key) === s.key);
@@ -1519,7 +1921,7 @@ function drawProduct() {
     <div class="body">
       ${loc ? `<fieldset class="box"><legend>Dans ce catalogue</legend>
         <label class="chk"><input type="checkbox" data-act="don" ${loc.it.on ? "checked" : ""} ${dis}> Inclure cette référence</label>
-        <div class="three"><label class="f"><span>Section</span><select id="d-sec" data-act="dsec" ${dis}>${cat.sections.map((s) => `<option value="${esc(s.key)}" ${s === loc.s ? "selected" : ""}>${esc(s.title)}</option>`).join("")}</select></label>
+        <div class="three"><label class="f"><span>Section</span><select id="d-sec" data-act="dsec" ${dis}>${cat.sections.map((s) => `<option value="${esc(s.key)}" ${s === loc.s ? "selected" : ""}>${esc(secOf(s).title)}</option>`).join("")}</select></label>
           <label class="f"><span>Groupe</span><select id="d-grp" data-act="dgrp" ${dis}>${loc.s.groups.map((g, gi) => `<option value="${gi}" ${g === loc.g ? "selected" : ""}>${esc(g.name)}</option>`).join("")}<option value="new">Nouveau groupe…</option></select></label>
           <label class="f"><span>Format de la fiche</span><select id="d-size" data-act="dsize" ${dis}>${Model.SIZES.map(([k, l]) => `<option value="${k}" ${loc.it.size === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label></div></fieldset>` : ""}
       <div class="photo-edit"><div class="pv">${p.img ? `<img src="${esc(ASSET(p.img))}" alt="">` : "Pas de photo"}</div>
@@ -1566,6 +1968,244 @@ function fieldValue(f, el) {
   return el.value;
 }
 
+/* ---------------------------------------------------- textes et photos
+   Pages de présentation, ouvertures de section, pages « Comprendre » et photos de complément :
+   communes à tous les catalogues, enregistrées dans editorial/main (GitHub : contenus/main.json). */
+let EDD = null;
+const edDefaults = () => EDD || (EDD = Model.editorial({}));
+const getIn = (o, p) => p.reduce((x, k) => (x == null ? x : x[k]), o);
+function edSplit(path) {
+  const p = path.split(".");
+  if (p[0] === "fillers") return { blk: [], field: "fillers", rest: p.slice(1) };
+  const n = p[0] === "sections" || p[0] === "guides" ? 2 : 1;
+  return { blk: p.slice(0, n), field: p[n], rest: p.slice(n + 1) };
+}
+const edVal = (path) => getIn(EDc(), path.split("."));
+const edDef = (path) => getIn(edDefaults(), path.split("."));
+function pushEdHist(group) {
+  const h = S.edHist, now = Date.now();
+  if (group && h.lastGroup === group && now - h.lastAt < 1500) { h.lastAt = now; return; }
+  h.push(JSON.stringify(S.edit)); if (h.length > 60) h.shift();
+  h.lastGroup = group; h.lastAt = now;
+}
+function undoEd() {
+  const h = S.edHist; if (!h.length || !S.canWrite) return;
+  S.edit = JSON.parse(h.pop()); h.lastGroup = null; edCache = null;
+  saveEdit(); renderView(); toast("Modification annulée.");
+}
+function pruneEd() {
+  for (const k of ["sections", "guides"]) if (S.edit[k]) { for (const [kk, v] of Object.entries(S.edit[k])) if (!Object.keys(v).length) delete S.edit[k][kk]; }
+  for (const [k, v] of Object.entries(S.edit)) if (v && typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length) delete S.edit[k];
+}
+// une valeur, un élément de liste ou une cellule de tableau ; identique à l'origine, elle n'est pas gardée
+function setEd(path, v, group) {
+  if (!S.canWrite) { toast(S.mode === "github" ? "Lecture seule : connectez-vous (en haut à droite) pour modifier." : "Lecture seule : vous ne pouvez pas modifier ces contenus."); return false; }
+  const { blk, field, rest } = edSplit(path);
+  let nv = v;
+  if (rest.length) {
+    nv = clone(getIn(EDc(), [...blk, field]));
+    let o = nv; for (let i = 0; i < rest.length - 1; i++) o = o[rest[i]];
+    o[rest[rest.length - 1]] = v;
+  }
+  pushEdHist(group === undefined ? "ed:" + path : group);
+  let o = S.edit; for (const k of blk) o = o[k] = o[k] || {};
+  if (same(nv, getIn(edDefaults(), [...blk, field]))) delete o[field]; else o[field] = clone(nv);
+  pruneEd(); edCache = null;
+  saveEdit();
+  return true;
+}
+function resetEdBlock(sel) {
+  if (!S.canWrite) return;
+  pushEdHist(null);
+  if (sel.startsWith("sec:")) { if (S.edit.sections) delete S.edit.sections[sel.slice(4)]; }
+  else if (sel.startsWith("guide:")) { if (S.edit.guides) delete S.edit.guides[sel.slice(6)]; }
+  else delete S.edit[sel];
+  pruneEd(); edCache = null; saveEdit(); renderView(); toast("Contenus d'origine rétablis pour ce bloc.");
+}
+const edChanged = (sel) => sel.startsWith("sec:") ? !!(S.edit.sections || {})[sel.slice(4)] : sel.startsWith("guide:") ? !!(S.edit.guides || {})[sel.slice(6)] : S.edit[sel] !== undefined;
+
+/* description des blocs modifiables */
+const T = (k, l, extra) => ({ t: "text", k, l, ...extra });
+const AR = (k, l, rows, extra) => ({ t: "area", k, l, rows: rows || 3, ...extra });
+const PH = (k, l) => ({ t: "photo", k, l });
+const TXT = { t: "text", l: "Titre" }, ARE = { t: "area", l: "Texte" }, PHO = { t: "photo", l: "Photo" };
+function edMenu() {
+  const ed = EDc();
+  return [
+    ["Pages de présentation", [["about", ed.about.title, "about"], ["domains", ed.domains.title, "domains"], ["exp", ed.exp.title, "exp"],
+      ["presta", ed.presta.title, "presta"], ["mosaic", ed.mosaic.title, "mosaic"], ["infos", ed.infos.title, "infos"], ["back", "Dernière page (contact)", "back"]]],
+    ["Ouvertures de section", S.base.sections.map((s) => ["sec:" + s.key, ed.sections[s.key].title, "sintro"])],
+    ["Pages « Comprendre »", S.base.sections.filter((s) => s.guide && ed.guides[s.guide]).map((s) => ["guide:" + s.guide, ed.sections[s.key].title, "guide"])],
+    ["Photos", [["fillers", "Photos de complément", null]]],
+  ];
+}
+function edSchema(sel) {
+  const KT = [T("kicker", "Surtitre"), T("title", "Titre")];
+  if (sel.startsWith("sec:")) {
+    const k = sel.slice(4);
+    return { prefix: "sections." + k, help: "Page d'ouverture de la section : grande photo, titre, accroche et texte d'introduction.",
+      fields: [T("title", "Titre de la section"), T("short", "Libellé court (couverture, onglets, sommaire)"), PH("hero", "Photo d'ouverture"), { t: "pos", k: "heroPos", l: "Cadrage de la photo" },
+        AR("lead", "Accroche", 2), AR("intro", "Texte d'introduction", 5)] };
+  }
+  if (sel.startsWith("guide:")) {
+    const k = sel.slice(6);
+    return { prefix: "guides." + k, help: "Page de conseils placée en tête de la section. Le schéma reste celui d'origine.",
+      fields: [T("title", "Titre"), PH("photo", "Photo du bandeau"), { t: "rows", k: "blocks", l: "Blocs de conseils", cols: [TXT, ARE], fixed: true, item: "Bloc" },
+        { t: "pair", k: "tip", l: "Encadré « astuce »", cols: [{ t: "text", l: "Titre de l'encadré" }, { t: "area", l: "Texte de l'encadré" }] }] };
+  }
+  switch (sel) {
+    case "about": return { prefix: "about", help: "Page « Qui sommes-nous ? » : photo de groupe, chiffres clés et présentation de l'association.",
+      fields: [...KT, PH("photo", "Photo de groupe (en haut de page)"), { t: "rows", k: "stats", l: "Chiffres clés (5)", cols: [{ t: "text", l: "Chiffre" }, { t: "text", l: "Légende" }], fixed: true, item: "Chiffre", note: "{refs} et {sections} sont remplacés par le nombre de références et de sections de chaque catalogue." },
+        AR("lead", "Texte d'introduction", 3), { t: "rows", k: "blocks", l: "Paragraphes (3)", cols: [TXT, ARE], fixed: true, item: "Paragraphe" },
+        PH("photoLeft", "Photo du bas, à gauche"), PH("photoRight", "Photo du bas, à droite")] };
+    case "domains": return { prefix: "domains", help: "Six domaines, chacun avec une photo, un titre et un court texte.",
+      fields: [...KT, AR("sub", "Texte d'introduction", 2), { t: "rows", k: "tiles", l: "Domaines (6)", cols: [TXT, PHO, ARE], fixed: true, item: "Domaine" }] };
+    case "exp": return { prefix: "exp", help: "Expérience de l'association. Le graphique des prestations par année reste celui d'origine.",
+      fields: [...KT, AR("sub", "Texte d'introduction", 2), { t: "list", k: "events", l: "Quelques événements", item: "Événement", add: "un événement" }, { t: "list", k: "artists", l: "Artistes côtoyés", item: "Artiste", add: "un artiste" },
+        { t: "photos", k: "photos", l: "Bandeau de photos en bas de page (3)", fixed: true }] };
+    case "presta": return { prefix: "presta", help: "Prestations clés en main : photo, six services, trois photos et les étapes.",
+      fields: [...KT, PH("photo", "Grande photo (en haut de page)"), AR("intro", "Texte d'introduction", 3), { t: "rows", k: "items", l: "Services (6)", cols: [TXT, ARE], fixed: true, item: "Service" },
+        { t: "photos", k: "photos", l: "Bande de photos (3)", fixed: true }, { t: "list", k: "steps", l: "« Comment ça se passe ? » (5 étapes)", fixed: true, item: "Étape", area: true }] };
+    case "mosaic": return { prefix: "mosaic", help: "Page de photos pleine page. La première photo occupe toute la largeur.",
+      fields: [...KT, { t: "rows", k: "photos", l: "Photos et légendes (5)", cols: [PHO, { t: "text", l: "Légende" }], fixed: true, item: "Photo" }] };
+    case "infos": return { prefix: "infos", help: "Conditions de location. Dans le texte, {tarifs} est remplacé par la note de tarifs du catalogue.",
+      fields: [...KT, AR("sub", "Texte d'introduction", 2), { t: "rows", k: "conditions", l: "Rubriques", cols: [TXT, ARE], item: "Rubrique", add: "une rubrique", max: 8 }, PH("photo", "Photo du bas de page")] };
+    case "back": return { prefix: "back", help: "Dernière page : photo de fond, accroche et coordonnées (les coordonnées restent celles d'origine).",
+      fields: [T("line1", "Titre, première ligne"), T("line2", "Titre, deuxième ligne (en couleur)"), AR("say", "Texte", 3), PH("photo", "Photo de fond")] };
+    case "fillers": return { prefix: "fillers", help: "Photos d'événements utilisées pour compléter les pages produits qui ne sont pas pleines, à tour de rôle.",
+      fields: [{ t: "photos", k: "", l: "Photos de complément", item: "Photo", add: "une photo" }] };
+  }
+  return null;
+}
+function edField(f, prefix, dis) {
+  const path = f.k ? prefix + "." + f.k : prefix;
+  const val = edVal(path);
+  const mod = !same(val, edDef(path));
+  const lab = (l) => `<span>${esc(l)}<span class="rs" data-rs="${esc(path)}">${mod ? resetBtn(path, dis) : ""}</span></span>`;
+  const id = "ed-" + path.replace(/\./g, "-");
+  const note = f.note ? `<small class="fnote">${esc(f.note)}</small>` : "";
+  const cell = (c, p, v) => c.t === "photo" ? photoCell(p, v, dis)
+    : c.t === "area" ? `<textarea id="ed-${p.replace(/\./g, "-")}" data-ed="${esc(p)}" rows="${c.rows || 3}" aria-label="${esc(c.l)}" placeholder="${esc(c.l)}" ${dis}>${esc(v ?? "")}</textarea>`
+    : `<input type="text" id="ed-${p.replace(/\./g, "-")}" data-ed="${esc(p)}" value="${esc(v ?? "")}" aria-label="${esc(c.l)}" placeholder="${esc(c.l)}" ${dis}>`;
+  const tools = (i, n) => f.fixed ? "" : `<span class="rt"><button type="button" class="ib" data-edarr="${esc(path)}" data-op="up" data-i="${i}" ${i === 0 ? "disabled" : dis} aria-label="Monter">${ICON.up}</button><button type="button" class="ib" data-edarr="${esc(path)}" data-op="down" data-i="${i}" ${i === n - 1 ? "disabled" : dis} aria-label="Descendre">${ICON.down}</button><button type="button" class="ib" data-edarr="${esc(path)}" data-op="del" data-i="${i}" ${dis} aria-label="Retirer">${ICON.x}</button></span>`;
+  const add = (kind) => f.fixed || (f.max && (val || []).length >= f.max) ? "" : `<div><button type="button" class="btn sm" data-edarr="${esc(path)}" data-op="add" data-kind="${kind}" data-cols="${(f.cols || []).map((c) => c.t).join(",")}" ${dis}>${ICON.plus}Ajouter ${esc(f.add || "un élément")}</button></div>`;
+  switch (f.t) {
+    case "text": return `<label class="f">${lab(f.l)}<input type="text" id="${id}" data-ed="${esc(path)}" value="${esc(val ?? "")}" ${dis}></label>`;
+    case "area": return `<label class="f">${lab(f.l)}<textarea id="${id}" data-ed="${esc(path)}" rows="${f.rows}" ${dis}>${esc(val ?? "")}</textarea></label>`;
+    case "photo": return `<div class="f">${lab(f.l)}${photoCell(path, val, dis, true)}</div>`;
+    case "pos": return `<label class="f">${lab(f.l)}<select id="${id}" data-ed="${esc(path)}" ${dis}>${POS.map(([v, l]) => `<option value="${v}" ${val === v ? "selected" : ""}>${l}</option>`).join("")}${POS.some(([v]) => v === val) ? "" : `<option selected value="${esc(val || "50% 50%")}">Personnalisé</option>`}</select></label>`;
+    case "pair": return `<div class="f">${lab(f.l)}<div class="edrows"><div class="edrow">${f.cols.map((c, j) => cell(c, path + "." + j, (val || [])[j])).join("")}</div></div></div>`;
+    case "list": return `<div class="f">${lab(f.l)}<div class="edlist">${(val || []).map((v, i, arr) => `<div class="edli"><span class="n">${f.fixed ? String(i + 1).padStart(2, "0") : ""}</span>${cell(f.area ? { t: "area", l: f.item, rows: 2 } : { t: "text", l: f.item }, path + "." + i, v)}${tools(i, arr.length)}</div>`).join("")}</div>${add("list")}</div>`;
+    case "photos": return `<div class="f">${lab(f.l)}<div class="edphotos">${(val || []).map((v, i, arr) => `<div class="edph">${photoCell(path + "." + i, v, dis)}${tools(i, arr.length)}</div>`).join("")}</div>${add("photos")}</div>`;
+    case "rows": return `<div class="f">${lab(f.l)}${note}<div class="edrows">${(val || []).map((row, i, arr) => `<div class="edrow${f.cols.some((c) => c.t === "photo") ? " withph" : f.cols.every((c) => c.t === "text") ? " inline" : ""}"><div class="rh"><b>${esc(f.item)} ${i + 1}</b>${tools(i, arr.length)}</div>${f.cols.map((c, j) => cell(c, path + "." + i + "." + j, row[j])).join("")}</div>`).join("")}</div>${add("rows")}</div>`;
+  }
+  return "";
+}
+const resetBtn = (path, dis) => `<button type="button" class="linkbtn" data-edreset="${esc(path)}" ${dis}>Rétablir l'original</button>`;
+function photoCell(path, v, dis, big) {
+  return `<div class="edpc${big ? " big" : ""}"><button type="button" class="pv" data-edphoto="${esc(path)}" ${dis} aria-label="Changer la photo">${v ? `<img src="${esc(THUMB(v))}" alt="" loading="lazy">` : "<span>Choisir une photo</span>"}</button>
+    <span class="pa">${big ? `<button type="button" class="btn sm" data-edphoto="${esc(path)}" ${dis}>Choisir…</button><button type="button" class="btn sm ghost" data-edupload="${esc(path)}" ${dis}>Importer…</button>` : `<button type="button" class="btn sm" data-edphoto="${esc(path)}" ${dis}>Changer…</button>`}</span></div>`;
+}
+function edHTML() {
+  const menu = edMenu();
+  if (!edSchema(S.edSel)) S.edSel = "about";
+  const sch = edSchema(S.edSel);
+  const dis = S.canWrite ? "" : "disabled";
+  const cur0 = menu.flatMap(([, it]) => it).find(([k]) => k === S.edSel);
+  const nmod = (Object.keys(S.edit).filter((k) => k !== "sections" && k !== "guides").length) + Object.keys(S.edit.sections || {}).length + Object.keys(S.edit.guides || {}).length;
+  return `<section class="band"><div class="home-head"><div><h1 class="big">Textes et photos</h1>
+      <p class="lede">Les pages de présentation, les ouvertures de section et les pages de conseils, communes à tous les catalogues. Chaque modification s'enregistre automatiquement et s'applique partout.</p></div>
+      <div class="actions"><button class="btn" data-edundo="1" ${S.edHist.length && S.canWrite ? "" : "disabled"}>Annuler</button></div></div>
+    ${S.canWrite ? "" : `<p class="own-note">${S.mode === "github" ? `Lecture seule : <button type="button" class="linkbtn" data-act="ghlogin">connectez-vous</button> avec la clé de l'association pour modifier.` : "Lecture seule : vous pouvez consulter ces contenus, pas les modifier."}</p>`}
+    <div class="ed-layout">
+      <label class="f ed-select"><span>Bloc à modifier</span><select id="edsel">${menu.map(([g, items]) => `<optgroup label="${esc(g)}">${items.map(([k, l]) => `<option value="${esc(k)}" ${k === S.edSel ? "selected" : ""}>${esc(l)}${edChanged(k) ? " ●" : ""}</option>`).join("")}</optgroup>`).join("")}</select></label>
+      <nav class="ed-menu" aria-label="Blocs à modifier">${menu.map(([g, items]) => `<div class="g">${esc(g)}</div>` + items.map(([k, l]) => `<button type="button" data-edsel="${esc(k)}" ${k === S.edSel ? 'aria-current="true"' : ""}><span>${esc(l)}</span>${edChanged(k) ? '<i title="Modifié"></i>' : ""}</button>`).join("")).join("")}
+        <p class="mnote">${nmod ? `${nmod} bloc${nmod > 1 ? "s" : ""} modifié${nmod > 1 ? "s" : ""} par rapport à l'origine.` : "Tout est tel qu'à l'origine."}</p></nav>
+      <div class="ed-form" id="edform"><div class="ed-head"><h2>${esc(cur0 ? cur0[1] : "")}</h2><span id="edblk">${edChanged(S.edSel) ? `<button type="button" class="btn sm ghost" data-edresetblk="1" ${dis}>Tout rétablir</button>` : ""}</span></div>
+        <p class="hint">${esc(sch.help)}</p>
+        ${sch.fields.map((f) => edField(f, sch.prefix, dis)).join("")}
+        ${S.edSel === "fillers" ? "" : `<p class="hint">Pour mettre des mots en gras, entourez-les de deux astérisques : **100 % bénévole**.</p>`}</div>
+      <aside class="ed-pv"><div class="ed-pv-in"><div class="ed-pv-host" id="edpv"></div><div id="edwarn"></div></div></aside>
+    </div></section>`;
+}
+// page du catalogue complet correspondant au bloc choisi
+function edPreviewPages(P) {
+  const sel = S.edSel;
+  if (sel.startsWith("sec:")) return P.pages.filter((p) => p.kind === "sintro" && p.section.key === sel.slice(4));
+  if (sel.startsWith("guide:")) return P.pages.filter((p) => p.kind === "guide" && p.section.guide === sel.slice(6));
+  if (sel === "fillers") return P.pages.filter((p) => p.kind === "products" && ((p.layout === "feature2" && p.prods.length < 3) || ({ duo: 2, trio: 3, quad: 4, six: 6 }[p.layout] || 0) > p.prods.length)).slice(0, 2);
+  return P.pages.filter((p) => p.kind === sel);
+}
+let edPvSeq = 0;
+async function renderEdPreview() {
+  const host = $("#edpv"); if (!host) return;
+  const seq = ++edPvSeq;
+  const ref = Model.newCatalogue("complet", S.lib);
+  ref.options.pages = Object.fromEntries(Model.PAGE_KEYS.map(([k]) => [k, true]));
+  const ctx = Model.context(ref, S.lib, S.edit);
+  const P = Render.paginate(ctx);
+  const pages = edPreviewPages(P);
+  const sh = host.shadowRoot || host.attachShadow({ mode: "open" });
+  if (!pages.length) { sh.innerHTML = ""; $("#edwarn").innerHTML = `<p class="hint">Aucune page à afficher pour ce bloc.</p>`; return; }
+  const { html } = Render.renderCatalogue(ctx, (p) => esc(ASSET(p)), { only: new Set(pages.map((p) => p.no)) });
+  const z = host.clientWidth / 793.7;
+  sh.innerHTML = `<style>${S.css} .doc{--bleed:0mm;display:grid;gap:12px} .doc>.page{box-shadow:0 2mm 6mm rgba(0,0,0,.35)}</style><div class="doc" style="zoom:1">${html}</div>`;
+  try { await document.fonts.ready; } catch (e) {}
+  await Promise.all([...sh.querySelectorAll("img")].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 6000); }))));
+  if (seq !== edPvSeq) return;
+  const rep = Render.fitPages(sh);
+  sh.querySelector(".doc").style.zoom = z.toFixed(4);
+  const bad = rep.filter((r) => r.still || r.overflowPage || r.innerOverflow > 2 || r.overlap);
+  const w = $("#edwarn");
+  if (w) w.innerHTML = bad.length ? `<div class="warns"><div><b>Texte trop long :</b> il ${bad.some((r) => r.overlap) ? "empiète sur une photo ou sur le bloc suivant" : "dépasse de son emplacement"}. Raccourcissez-le pour que la page reste propre.</div></div>`
+    : `<p class="hint">Aperçu de la page${pages.length > 1 ? "s" : ""} ${pages.map((p) => p.no).join(" et ")} du catalogue complet.</p>`;
+}
+function edRefreshSoon() { clearTimeout(edRefreshSoon.t); edRefreshSoon.t = setTimeout(() => { renderEdPreview(); edMarks(); }, 350); }
+// pastilles « modifié » du menu et liens « Rétablir », sans redessiner le formulaire en cours de saisie
+function edMarks() {
+  $$(".ed-menu [data-edsel]").forEach((b) => { const on = edChanged(b.dataset.edsel); const i = b.querySelector("i"); if (on && !i) b.insertAdjacentHTML("beforeend", '<i title="Modifié"></i>'); if (!on && i) i.remove(); });
+  const u = $("[data-edundo]"); if (u) u.disabled = !S.edHist.length || !S.canWrite;
+  const dis = S.canWrite ? "" : "disabled";
+  $$("[data-rs]").forEach((el) => { const p = el.dataset.rs, mod = !same(edVal(p), edDef(p)); if (mod !== !!el.firstElementChild) el.innerHTML = mod ? resetBtn(p, dis) : ""; });
+  const b = $("#edblk"); if (b) { const on = edChanged(S.edSel); if (on !== !!b.firstElementChild) b.innerHTML = on ? `<button type="button" class="btn sm ghost" data-edresetblk="1" ${dis}>Tout rétablir</button>` : ""; }
+}
+function edArr(path, op, i, kind, cols) {
+  const arr = clone(edVal(path) || []);
+  const push = (item) => { arr.push(item); if (setEd(path, arr, null)) { renderView(); setTimeout(() => { const el = $$(`[data-ed^="${path}."]`).pop(); if (el && el.focus) el.focus(); }, 30); } };
+  if (op === "add") {
+    if (kind === "list") return push("");
+    const pi = kind === "photos" ? -1 : cols.indexOf("photo");
+    if (kind === "rows" && pi < 0) return push(cols.map(() => ""));
+    return pickPhoto("event", "", (ph) => push(kind === "photos" ? ph.path : cols.map((c, j) => (j === pi ? ph.path : ""))));
+  }
+  if (op === "del") arr.splice(i, 1);
+  else { const j = i + (op === "up" ? -1 : 1); if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  if (setEd(path, arr, null)) renderView();
+}
+document.addEventListener("click", (e) => {
+  if (S.view !== "ed") return;
+  const t = e.target;
+  const sel = t.closest("[data-edsel]"); if (sel) { S.edSel = sel.dataset.edsel; renderView(); const f = $("#edform"); if (f && window.innerWidth < 980) f.scrollIntoView({ block: "start" }); return; }
+  if (t.closest("[data-edundo]")) { undoEd(); return; }
+  if (t.closest("[data-edresetblk]")) { confirmBox("Tout rétablir", "Les textes et photos d'origine de ce bloc reviendront dans tous les catalogues.", "Rétablir", () => resetEdBlock(S.edSel)); return; }
+  const rs = t.closest("[data-edreset]"); if (rs) { e.preventDefault(); const p = rs.dataset.edreset; if (setEd(p, clone(edDef(p)), null)) renderView(); return; }
+  const ph = t.closest("[data-edphoto]"); if (ph) { const p = ph.dataset.edphoto; pickPhoto("event", edVal(p), (x) => { if (setEd(p, x.path, null)) renderView(); }); return; }
+  const up = t.closest("[data-edupload]"); if (up) { const p = up.dataset.edupload; uploadPhoto((x) => { if (setEd(p, x.path, null)) renderView(); }); return; }
+  const ar = t.closest("[data-edarr]"); if (ar) { edArr(ar.dataset.edarr, ar.dataset.op, +ar.dataset.i, ar.dataset.kind, (ar.dataset.cols || "").split(",")); return; }
+});
+document.addEventListener("input", (e) => {
+  const t = e.target; if (S.view !== "ed" || !t.dataset.ed) return;
+  if (t.tagName === "SELECT") return;
+  if (setEd(t.dataset.ed, t.value)) edRefreshSoon();
+});
+document.addEventListener("change", (e) => {
+  const t = e.target; if (S.view !== "ed") return;
+  if (t.id === "edsel") { S.edSel = t.value; renderView(); return; }
+  if (!t.dataset.ed) return;
+  if (t.tagName === "SELECT" && setEd(t.dataset.ed, t.value, null)) renderView();
+});
+let edResizeT; window.addEventListener("resize", () => { if (S.view !== "ed") return; clearTimeout(edResizeT); edResizeT = setTimeout(renderEdPreview, 200); });
+
 /* --------------------------------------------------- sélecteur de photos */
 function pickPhoto(kind, current, onPick) {
   const m = $("#modal");
@@ -1592,7 +2232,16 @@ function uploadPhoto(onPick) {
     let bmp; try { bmp = await createImageBitmap(f); } catch (e) { toast("Cette image n'a pas pu être lue. Essayez un fichier JPEG ou PNG."); return; }
     const w = bmp.width, h = bmp.height;
     try {
-      if (S.assets) {
+      if (S.mode === "github" && S.canWrite) {
+        toast("Envoi de la photo sur GitHub…", 15000);
+        const k = Math.min(1, 1600 / Math.max(w, h));
+        const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+        const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+        const blob = await new Promise((res) => c.toBlob(res, "image/jpeg", 0.86));
+        const path = "photos/" + Model.uid("p") + ".jpg";
+        await GH.put(path, new Uint8Array(await blob.arrayBuffer()), "Photo importée : " + f.name.slice(0, 60));
+        onPick({ path: GH.rawUrl(GH.branch, path), w: c.width, h: c.height }); toast("Photo importée.");
+      } else if (S.assets) {
         toast("Import de la photo…", 8000);
         const r = await S.assets.upload(f);
         onPick({ path: "/_blob/" + r.id, w, h }); toast("Photo importée.");
@@ -1707,9 +2356,11 @@ function importJSON() {
   inp.onchange = async () => {
     try {
       const d = JSON.parse(await inp.files[0].text());
-      if (d.format !== "sonoeseo-catalogue" || !d.catalogue || !Array.isArray(d.catalogue.sections)) throw new Error("format");
+      // export de l'application, ou fichier brut d'un catalogue (par exemple une ancienne version récupérée dans l'historique GitHub)
+      const src = d && d.format === "sonoeseo-catalogue" ? d.catalogue : d;
+      if (!src || !Array.isArray(src.sections)) throw new Error("format");
       for (const [id, v] of Object.entries(d.library || {})) if (v && v.custom && !S.lib[id]) { S.lib[id] = v; saveLib(id); }
-      const c = Model.duplicate(d.catalogue, d.catalogue.name || "Catalogue importé");
+      const c = Model.duplicate(src, (src.name || "Catalogue importé") + (d.format ? "" : " (version restaurée)"));
       Model.reconcile(c, S.lib);
       S.cats[c.id] = c; saveCat(c.id, true); location.hash = c.id; toast("Catalogue importé.");
     } catch (e) { toast("Ce fichier n'est pas un catalogue exporté depuis cette application."); }
@@ -1751,6 +2402,7 @@ document.addEventListener("click", (e) => {
     case "del": { const c0 = S.cats[id]; confirmBox("Supprimer le catalogue", `« ${c0.name} » sera supprimé pour tout le monde. Les autres catalogues et la bibliothèque ne changent pas.`, "Supprimer", () => { delete S.cats[id]; saveCat(id, true); persistLocal(); renderView(); toast("Catalogue supprimé."); }); break; }
     case "exportjson": exportJSON(S.cats[id] || cat); break;
     case "undo": undo(); break;
+    case "ghlogin": if (S.mode === "github") ghLoginBox(); break;
     case "pdf": pdfBox(); break;
     case "collapse": { const k = cat.id + a.dataset.s; S.collapsed[k] = !S.collapsed[k]; renderView(); break; }
     case "edit": openProduct(id, "cat"); break;
@@ -1779,7 +2431,8 @@ document.addEventListener("click", (e) => {
     case "ddelete": { const pid = S.drawer.id; confirmBox("Supprimer ce produit", "Il disparaîtra de la bibliothèque et de tous les catalogues.", "Supprimer", () => { delete S.lib[pid]; saveLib(pid); for (const c of Object.values(S.cats)) { Model.reconcile(c, S.lib); if (c.overrides[pid]) delete c.overrides[pid]; } closeDrawer(); renderView(); toast("Produit supprimé."); }); break; }
     case "secopen": { const k = a.closest("[data-s]").dataset.s; S.openSec = S.openSec === k ? null : k; renderView(); break; }
     case "secmv": { const k = a.closest("[data-s]").dataset.s; mutate((c) => { const i = c.sections.findIndex((s) => s.key === k), j = i + +a.dataset.d; if (j < 0 || j >= c.sections.length) return; [c.sections[i], c.sections[j]] = [c.sections[j], c.sections[i]]; }); break; }
-    case "secphoto": { const k = a.closest("[data-s]").dataset.s; const s = cat.sections.find((x) => x.key === k); pickPhoto("event", s.hero, (ph) => mutate((c) => { c.sections.find((x) => x.key === k).hero = ph.path; })); break; }
+    case "secphoto": { const k = a.closest("[data-s]").dataset.s; const s = cat.sections.find((x) => x.key === k); pickPhoto("event", secOf(s).hero, (ph) => mutate((c) => { setSecField(c.sections.find((x) => x.key === k), "hero", ph.path); })); break; }
+    case "secreset": { const k = a.closest("[data-s]").dataset.s; mutate((c) => { const s = c.sections.find((x) => x.key === k); for (const f of Model.SEC_FIELDS) delete s[f]; }); break; }
     case "grpmv": { const k = a.closest("[data-s]").dataset.s, gi = +a.dataset.g, j = gi + +a.dataset.d; mutate((c) => { const s = c.sections.find((x) => x.key === k); if (j < 0 || j >= s.groups.length) return; [s.groups[gi], s.groups[j]] = [s.groups[j], s.groups[gi]]; }); break; }
     case "grpdel": { const k = a.closest("[data-s]").dataset.s, gi = +a.dataset.g; mutate((c) => { const s = c.sections.find((x) => x.key === k); if (!s.groups[gi].items.length) s.groups.splice(gi, 1); }); break; }
     case "grpadd": { const k = a.closest("[data-s]").dataset.s; promptBox("Nouveau groupe", "Nom du groupe", "", "Ajouter", (name) => mutate((c) => { c.sections.find((x) => x.key === k).groups.push({ name, items: [] }); })); break; }
@@ -1790,7 +2443,7 @@ document.addEventListener("click", (e) => {
   }
 });
 document.addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey && S.view === "cat" && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); undo(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey && (S.view === "cat" || S.view === "ed") && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); if (S.view === "ed") undoEd(); else undo(); }
   if (e.key === "Escape" && S.drawer && !$("#modal").innerHTML) { closeDrawer(); renderView(); }
   if (e.key === "Enter" && e.target.matches(".cat-card.new")) newCatalogueBox();
 });
@@ -1832,7 +2485,7 @@ document.addEventListener("input", (e) => {
   if (t.dataset.cf) { const k = t.dataset.cf, v = t.value; mutate((c) => { c.cover[k] = v; }, "cf" + k, false); clearTimeout(S.cpt); S.cpt = setTimeout(renderCoverPreview, 250); return; }
   if (t.dataset.of) { const k = t.dataset.of, v = t.value; mutate((c) => { c.options[k] = v; }, "of" + k, false); return; }
   if (t.dataset.catf) { const k = t.dataset.catf, v = t.value; mutate((c) => { c[k] = v; }, "catf" + k, false); return; }
-  if (t.dataset.sf) { const k = t.closest("[data-s]").dataset.s, f = t.dataset.sf, v = t.value; mutate((c) => { c.sections.find((x) => x.key === k)[f] = v; }, "sf" + k + f, false); return; }
+  if (t.dataset.sf) { const k = t.closest("[data-s]").dataset.s, f = t.dataset.sf, v = t.value; mutate((c) => { setSecField(c.sections.find((x) => x.key === k), f, v); }, "sf" + k + f, false); return; }
   if (S.drawer && t.dataset.f && t.type !== "number" && t.tagName !== "SELECT") { setField(t.dataset.f, fieldValue(t.dataset.f, t)); return; }
   if (S.drawer && t.dataset.spec) { setField("specs", readSpecs()); return; }
 });
@@ -1860,7 +2513,7 @@ async function start() {
   await initStore();
   setStatus();
 }
-window.SonoApp = { S, Model, Render, Exporter, ctxOf, renderView };
+window.SonoApp = { S, Model, Render, Exporter, ctxOf, renderView, GH };
 start();
 }
 
