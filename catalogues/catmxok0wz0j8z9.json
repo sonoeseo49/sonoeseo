@@ -3,7 +3,7 @@
  "name": "Catalogue Général (Arthur)",
  "description": "Toutes les sections et toutes les références louables.",
  "createdAt": "2026-12-15T10:24:10.476Z",
- "updatedAt": "2026-12-15T10:37:09.202Z",
+ "updatedAt": "2026-12-15T10:37:57.913Z",
  "cover": {
   "kicker": "",
   "line1": "Catalogue",
@@ -757,7 +757,8 @@
       }
      ]
     }
-   ]
+   ],
+   "hero": "events/GALA_IFEPSA_-_2k23/GALA_IFEPSA_2023-24_1_.jpg"
   },
   {
    "key": "vid",
