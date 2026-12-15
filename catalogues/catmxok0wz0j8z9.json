@@ -3,7 +3,7 @@
  "name": "Catalogue Général (Arthur)",
  "description": "Toutes les sections et toutes les références louables.",
  "createdAt": "2026-12-15T10:24:10.476Z",
- "updatedAt": "2026-12-15T10:27:14.055Z",
+ "updatedAt": "2026-12-15T10:27:36.280Z",
  "cover": {
   "kicker": "",
   "line1": "Catalogue",
@@ -192,7 +192,7 @@
      ]
     }
    ],
-   "hero": "events/GALA_ASAES_-_2k23/Gala_ASAES-9.jpg"
+   "hero": "site/slidertest.jpg"
   },
   {
    "key": "mic",
