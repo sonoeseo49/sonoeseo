@@ -3,7 +3,7 @@
  "name": "Catalogue Général (Arthur)",
  "description": "Toutes les sections et toutes les références louables.",
  "createdAt": "2026-12-15T10:24:10.476Z",
- "updatedAt": "2026-12-15T10:54:21.367Z",
+ "updatedAt": "2026-12-15T10:55:28.838Z",
  "cover": {
   "kicker": "",
   "line1": "Catalogue",
@@ -572,6 +572,11 @@
      "name": "Stroboscopes",
      "items": [
       {
+       "id": "467",
+       "size": "quart",
+       "on": true
+      },
+      {
        "id": "432",
        "size": "quart",
        "on": true
@@ -583,11 +588,6 @@
       },
       {
        "id": "234",
-       "size": "quart",
-       "on": true
-      },
-      {
-       "id": "467",
        "size": "quart",
        "on": true
       }
