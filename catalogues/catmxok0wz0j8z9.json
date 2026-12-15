@@ -3,7 +3,7 @@
  "name": "Catalogue Général (Arthur)",
  "description": "Toutes les sections et toutes les références louables.",
  "createdAt": "2026-12-15T10:24:10.476Z",
- "updatedAt": "2026-12-15T10:38:21.876Z",
+ "updatedAt": "2026-12-15T10:38:32.029Z",
  "cover": {
   "kicker": "",
   "line1": "Catalogue",
@@ -985,7 +985,8 @@
       }
      ]
     }
-   ]
+   ],
+   "hero": "events/MINIMOON_-_2k24/DSC02805-10.jpg"
   },
   {
    "key": "elec",
