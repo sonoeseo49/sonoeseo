@@ -3,7 +3,7 @@
  "name": "Catalogue Général (Arthur)",
  "description": "Toutes les sections et toutes les références louables.",
  "createdAt": "2026-12-15T10:24:10.476Z",
- "updatedAt": "2026-12-15T10:55:28.838Z",
+ "updatedAt": "2026-12-15T10:55:46.679Z",
  "cover": {
   "kicker": "",
   "line1": "Catalogue",
@@ -537,7 +537,7 @@
      "name": "Projecteurs traditionnels",
      "items": [
       {
-       "id": "28",
+       "id": "254",
        "size": "tiers",
        "on": true
       },
@@ -547,7 +547,7 @@
        "on": true
       },
       {
-       "id": "254",
+       "id": "28",
        "size": "tiers",
        "on": true
       }
