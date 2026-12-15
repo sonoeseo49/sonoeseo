@@ -3,7 +3,7 @@
  "name": "Catalogue Général (Arthur)",
  "description": "Toutes les sections et toutes les références louables.",
  "createdAt": "2026-12-15T10:24:10.476Z",
- "updatedAt": "2026-12-15T10:30:48.334Z",
+ "updatedAt": "2026-12-15T10:31:45.086Z",
  "cover": {
   "kicker": "",
   "line1": "Catalogue",
@@ -342,7 +342,7 @@
      ]
     }
    ],
-   "hero": "events/JETLAG_ESSCA/ESSCA-JETLAG-OPENAIR_2023-27.jpg"
+   "hero": "site/artistes.jpg"
   },
   {
    "key": "trt",
