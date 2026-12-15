@@ -3,7 +3,7 @@
  "name": "Catalogue Général (Arthur)",
  "description": "Toutes les sections et toutes les références louables.",
  "createdAt": "2026-12-15T10:24:10.476Z",
- "updatedAt": "2026-12-15T10:29:37.953Z",
+ "updatedAt": "2026-12-15T10:29:41.746Z",
  "cover": {
   "kicker": "",
   "line1": "Catalogue",
@@ -342,7 +342,8 @@
      ]
     }
    ],
-   "hero": "events/GALA_ST_CECILE_-_2k24/SainteCecile_2k23-161.jpg"
+   "hero": "events/GALA_ST_CECILE_-_2k24/SainteCecile_2k23-161.jpg",
+   "heroPos": "50% 80%"
   },
   {
    "key": "trt",
