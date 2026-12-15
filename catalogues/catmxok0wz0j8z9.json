@@ -3,7 +3,7 @@
  "name": "Catalogue Général (Arthur)",
  "description": "Toutes les sections et toutes les références louables.",
  "createdAt": "2026-12-15T10:24:10.476Z",
- "updatedAt": "2026-12-15T10:52:09.106Z",
+ "updatedAt": "2026-12-15T10:54:21.367Z",
  "cover": {
   "kicker": "",
   "line1": "Catalogue",
@@ -497,12 +497,12 @@
      "name": "Lyres Wash",
      "items": [
       {
-       "id": "329",
+       "id": "456",
        "size": "demi",
        "on": true
       },
       {
-       "id": "456",
+       "id": "329",
        "size": "demi",
        "on": true
       }
