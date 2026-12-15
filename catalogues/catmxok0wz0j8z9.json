@@ -3,7 +3,7 @@
  "name": "Catalogue Général (Arthur)",
  "description": "Toutes les sections et toutes les références louables.",
  "createdAt": "2026-12-15T10:24:10.476Z",
- "updatedAt": "2026-12-15T10:42:12.989Z",
+ "updatedAt": "2026-12-15T10:43:01.288Z",
  "cover": {
   "kicker": "",
   "line1": "Catalogue",
@@ -145,11 +145,6 @@
      "name": "Systèmes passifs et amplificateurs",
      "items": [
       {
-       "id": "17",
-       "size": "tiers",
-       "on": true
-      },
-      {
        "id": "442",
        "size": "tiers",
        "on": true
@@ -161,6 +156,11 @@
       },
       {
        "id": "16",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "17",
        "size": "tiers",
        "on": true
       },
