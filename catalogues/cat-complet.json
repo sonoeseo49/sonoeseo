@@ -4,7 +4,7 @@
  "description": "Toutes les sections et toutes les références louables.",
  "preset": "complet",
  "createdAt": "2026-12-15T10:21:49.334Z",
- "updatedAt": "2026-12-15T10:23:30.760Z",
+ "updatedAt": "2026-12-15T10:23:35.888Z",
  "cover": {
   "kicker": "Association étudiante de l'ESEO · Angers",
   "line1": "Catalogue",
@@ -32,7 +32,7 @@
   "pad4": true,
   "fillers": true,
   "configs": "auto",
-  "runTitle": "Catalogue Général",
+  "runTitle": "Catalogue matériel",
   "priceNote": "Tarifs indicatifs relevés sur sonoeseo.com le 8 décembre 2026."
  },
  "sections": [
