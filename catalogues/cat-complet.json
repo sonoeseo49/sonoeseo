@@ -1,0 +1,1155 @@
+{
+ "id": "cat-complet",
+ "name": "Catalogue complet",
+ "description": "Toutes les sections et toutes les références louables.",
+ "preset": "complet",
+ "createdAt": "2026-12-15T10:21:49.334Z",
+ "updatedAt": "2026-12-15T10:23:30.760Z",
+ "cover": {
+  "kicker": "Association étudiante de l'ESEO · Angers",
+  "line1": "Catalogue",
+  "line2": "matériel",
+  "tagline": "Le matériel au service de vos événements.",
+  "edition": "décembre 2026",
+  "client": "",
+  "photo": "events/CATHOCALYPSE_-_2k23/Cathocalypse2k23-14_1_.jpg"
+ },
+ "options": {
+  "pages": {
+   "toc": true,
+   "about": true,
+   "domains": true,
+   "exp": true,
+   "configs": true,
+   "presta": true,
+   "mosaic": true,
+   "infos": true,
+   "index": true,
+   "back": true
+  },
+  "prices": true,
+  "accent": "#209fe8",
+  "pad4": true,
+  "fillers": true,
+  "configs": "auto",
+  "runTitle": "Catalogue Général",
+  "priceNote": "Tarifs indicatifs relevés sur sonoeseo.com le 8 décembre 2026."
+ },
+ "sections": [
+  {
+   "key": "son",
+   "include": true,
+   "guide": "son",
+   "showGuide": true,
+   "groups": [
+    {
+     "name": "Enceintes actives",
+     "items": [
+      {
+       "id": "500",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "318",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "409",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Caissons de basses",
+     "items": [
+      {
+       "id": "322",
+       "size": "demi",
+       "on": true
+      },
+      {
+       "id": "468",
+       "size": "demi",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Line array",
+     "items": [
+      {
+       "id": "338",
+       "size": "une2",
+       "on": true
+      },
+      {
+       "id": "339",
+       "size": "une2",
+       "on": true
+      },
+      {
+       "id": "382",
+       "size": "une2",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Consoles de mixage",
+     "items": [
+      {
+       "id": "425",
+       "size": "une",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Consoles et régie",
+     "items": [
+      {
+       "id": "426",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "267",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "232",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "334",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "434",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "156",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Systèmes passifs et amplificateurs",
+     "items": [
+      {
+       "id": "17",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "442",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "443",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "16",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "1",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "3",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Accroches line array",
+     "items": [
+      {
+       "id": "340",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "397",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "mic",
+   "include": true,
+   "guide": "mic",
+   "showGuide": true,
+   "groups": [
+    {
+     "name": "Systèmes sans fil",
+     "items": [
+      {
+       "id": "458",
+       "size": "demi",
+       "on": true
+      },
+      {
+       "id": "253",
+       "size": "demi",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Micros voix",
+     "items": [
+      {
+       "id": "37",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "200",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "40",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "39",
+       "size": "quart",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Micros instruments",
+     "items": [
+      {
+       "id": "38",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "413",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "360",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "415",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "411",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "312",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "175",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "176",
+       "size": "quart",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Batterie, mesure et DI",
+     "items": [
+      {
+       "id": "177",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "399",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "194",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "43",
+       "size": "quart",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Micros d'appoint et pieds",
+     "items": [
+      {
+       "id": "313",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "314",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "2",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "262",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "158",
+       "size": "sixieme",
+       "on": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "trt",
+   "include": true,
+   "guide": null,
+   "showGuide": true,
+   "groups": [
+    {
+     "name": "Processeurs et interface",
+     "items": [
+      {
+       "id": "352",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "444",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "400",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Filtres, dynamique et effets",
+     "items": [
+      {
+       "id": "205",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "259",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "260",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "42",
+       "size": "quart",
+       "on": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "dj",
+   "include": true,
+   "guide": "dj",
+   "showGuide": true,
+   "groups": [
+    {
+     "name": "Lecteurs DJ",
+     "items": [
+      {
+       "id": "473",
+       "size": "une2",
+       "on": true
+      },
+      {
+       "id": "401",
+       "size": "une2",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Tout-en-un et tables",
+     "items": [
+      {
+       "id": "457",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "126",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "428",
+       "size": "quart",
+       "on": false
+      },
+      {
+       "id": "306",
+       "size": "quart",
+       "on": false
+      },
+      {
+       "id": "123",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "333",
+       "size": "quart",
+       "on": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lum",
+   "include": true,
+   "guide": "lum",
+   "showGuide": true,
+   "groups": [
+    {
+     "name": "Lyres Beam",
+     "items": [
+      {
+       "id": "446",
+       "size": "une",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Lyres Beam et Spot",
+     "items": [
+      {
+       "id": "367",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "417",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "261",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Lyres Wash",
+     "items": [
+      {
+       "id": "329",
+       "size": "demi",
+       "on": true
+      },
+      {
+       "id": "456",
+       "size": "demi",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Projecteurs PAR LED",
+     "items": [
+      {
+       "id": "240",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "354",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "374",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "459",
+       "size": "quart",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Projecteurs traditionnels",
+     "items": [
+      {
+       "id": "28",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "172",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "254",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Barres et rampes",
+     "items": [
+      {
+       "id": "421",
+       "size": "demi",
+       "on": true
+      },
+      {
+       "id": "199",
+       "size": "demi",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Stroboscopes",
+     "items": [
+      {
+       "id": "432",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "49",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "234",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "467",
+       "size": "quart",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Blinders",
+     "items": [
+      {
+       "id": "226",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "463",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "356",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Effets",
+     "items": [
+      {
+       "id": "321",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "327",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "337",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "248",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "225",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "326",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "308",
+       "size": "quart",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Kits tout-en-un",
+     "items": [
+      {
+       "id": "501",
+       "size": "demi",
+       "on": true
+      },
+      {
+       "id": "430",
+       "size": "demi",
+       "on": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ctl",
+   "include": true,
+   "guide": null,
+   "showGuide": true,
+   "groups": [
+    {
+     "name": "Console lumière",
+     "items": [
+      {
+       "id": "455",
+       "size": "une",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Interfaces et distribution DMX",
+     "items": [
+      {
+       "id": "244",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "245",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "373",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Laser et MIDI",
+     "items": [
+      {
+       "id": "358",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "324",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "325",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "fx",
+   "include": true,
+   "guide": null,
+   "showGuide": true,
+   "groups": [
+    {
+     "name": "Effets spéciaux",
+     "items": [
+      {
+       "id": "272",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "476",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "502",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "vid",
+   "include": true,
+   "guide": null,
+   "showGuide": true,
+   "groups": [
+    {
+     "name": "Écran LED Ayrton Dreampanel",
+     "items": [
+      {
+       "id": "438",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "440",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "441",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Photo et captation",
+     "items": [
+      {
+       "id": "410",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "423",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "424",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "str",
+   "include": true,
+   "guide": "str",
+   "showGuide": true,
+   "groups": [
+    {
+     "name": "Pieds à treuil",
+     "items": [
+      {
+       "id": "27",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "25",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "485",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "236",
+       "size": "quart",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Têtes de pied et barres",
+     "items": [
+      {
+       "id": "26",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "151",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "170",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "235",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "370",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "266",
+       "size": "sixieme",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Pieds d'enceinte",
+     "items": [
+      {
+       "id": "106",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "469",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "204",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Structures aluminium",
+     "items": [
+      {
+       "id": "23",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "369",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "435",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "436",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "375",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "460",
+       "size": "sixieme",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Embases et accessoires",
+     "items": [
+      {
+       "id": "361",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "365",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "201",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "143",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "213",
+       "size": "sixieme",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Accroche et levage",
+     "items": [
+      {
+       "id": "491",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "492",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "493",
+       "size": "quart",
+       "on": true
+      },
+      {
+       "id": "494",
+       "size": "quart",
+       "on": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "elec",
+   "include": true,
+   "guide": "elec",
+   "showGuide": true,
+   "groups": [
+    {
+     "name": "Armoires électriques",
+     "items": [
+      {
+       "id": "402",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "209",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "429",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "465",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "279",
+       "size": "tiers",
+       "on": true
+      },
+      {
+       "id": "145",
+       "size": "tiers",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Prolongateurs triphasés",
+     "items": [
+      {
+       "id": "147",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "169",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "173",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "186",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "396",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "210",
+       "size": "sixieme",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Prolongateurs et blocs de puissance",
+     "items": [
+      {
+       "id": "395",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "405",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "404",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "45",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "171",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "246",
+       "size": "sixieme",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "Distribution et multipaires",
+     "items": [
+      {
+       "id": "41",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "227",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "228",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "412",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "229",
+       "size": "sixieme",
+       "on": true
+      },
+      {
+       "id": "230",
+       "size": "sixieme",
+       "on": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hab",
+   "include": true,
+   "guide": null,
+   "showGuide": true,
+   "groups": [
+    {
+     "name": "Rideaux et mesure",
+     "items": [
+      {
+       "id": "372",
+       "size": "demi",
+       "on": true
+      },
+      {
+       "id": "159",
+       "size": "demi",
+       "on": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "overrides": {},
+ "secv": 2
+}
