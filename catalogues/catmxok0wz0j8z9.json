@@ -3,7 +3,7 @@
  "name": "Catalogue Général (Arthur)",
  "description": "Toutes les sections et toutes les références louables.",
  "createdAt": "2026-12-15T10:24:10.476Z",
- "updatedAt": "2026-12-15T10:38:42.530Z",
+ "updatedAt": "2026-12-15T10:38:56.548Z",
  "cover": {
   "kicker": "",
   "line1": "Catalogue",
@@ -1158,7 +1158,8 @@
       }
      ]
     }
-   ]
+   ],
+   "hero": "site/slides/slide_bm_2018.jpg"
   }
  ],
  "overrides": {},
