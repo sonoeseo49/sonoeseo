@@ -3,7 +3,7 @@
  "name": "Catalogue Général (Arthur)",
  "description": "Toutes les sections et toutes les références louables.",
  "createdAt": "2026-12-15T10:24:10.476Z",
- "updatedAt": "2026-12-15T10:44:17.452Z",
+ "updatedAt": "2026-12-15T10:45:54.401Z",
  "cover": {
   "kicker": "",
   "line1": "Catalogue",
@@ -300,12 +300,12 @@
        "on": true
       },
       {
-       "id": "194",
+       "id": "43",
        "size": "quart",
        "on": true
       },
       {
-       "id": "43",
+       "id": "194",
        "size": "quart",
        "on": true
       }
