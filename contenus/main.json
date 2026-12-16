@@ -1,5 +1,39 @@
 {
  "about": {
   "photo": "https://raw.githubusercontent.com/sonoeseo49/sonoeseo/donnees/photos/pmxhlkzvvocce.jpg"
+ },
+ "domains": {
+  "tiles": [
+   [
+    "Sonorisation",
+    "site/mentions.jpg",
+    "Des enceintes actives au line array dB Technologies, avec consoles numériques Midas et micros Shure pour les discours comme pour les concerts."
+   ],
+   [
+    "Éclairage",
+    "events/GALA_ST_CECILE_-_2k24/SainteCecile_2k23-6.jpg",
+    "Lyres Beam, Spot et Wash, projecteurs LED, stroboscopes, lasers et effets, pilotés depuis une console MA dot2."
+   ],
+   [
+    "Régie DJ",
+    "site/slides/slide-2.jpg",
+    "Lecteurs Pioneer CDJ-3000 et CDJ-2000NXS2, système tout-en-un XDJ-RX2 : le standard des clubs, prêt pour vos soirées."
+   ],
+   [
+    "Installation scénique",
+    "events/MINIMOON_-_2k24/DSC02805-10.jpg",
+    "Pieds à treuil, structures aluminium, accroches et pendrillons pour construire une vraie scène."
+   ],
+   [
+    "Vidéo & énergie",
+    "events/GALA_IFEPSA_-_2k23/GALA_IFEPSA_2023-5.jpg",
+    "Écran LED Ayrton Dreampanel avec technicien, et distribution électrique jusqu'à l'armoire Powerlock 250 A."
+   ],
+   [
+    "Prestations clés en main",
+    "events/GALA_ACEPA_-_2k23/Gala-ACEPA-25.jpg",
+    "Conception, installation, régie et démontage par notre équipe, sur des événements de 100 à 4 000 personnes."
+   ]
+  ]
  }
 }
