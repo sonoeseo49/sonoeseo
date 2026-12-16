@@ -69,5 +69,33 @@
     "Cathocalypse 2023"
    ]
   ]
+ },
+ "infos": {
+  "conditions": [
+   [
+    "Pour qui ?",
+    "Nos services de location, de prestation et de conseil sont disponibles "
+   ],
+   [
+    "Les tarifs",
+    "Les prix indiqués dans ce catalogue sont des tarifs de location journaliers. {tarifs} Le devis fait foi."
+   ],
+   [
+    "Retrait et retour",
+    "Les départs et retours se font du lundi au vendredi, aux dates et heures indiquées sur le devis, sauf accord particulier."
+   ],
+   [
+    "Retard",
+    "Tout retard est majoré de 10 % du prix de location par heure entamée, dans la limite de 200 € par jour ou du prix de la location s'il est inférieur."
+   ],
+   [
+    "Responsabilité",
+    "Le preneur est responsable de l'utilisation du matériel ; il ne peut ni le confier à un tiers, ni le modifier. Un matériel manquant ou irréparable est remplacé à ses frais (caution)."
+   ],
+   [
+    "Matériel sous conditions",
+    "Le line array DVA, l'armoire Powerlock et l'écran LED (avec technicien) sont loués sous conditions : contactez-nous."
+   ]
+  ]
  }
 }
