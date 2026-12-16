@@ -45,5 +45,29 @@
  },
  "presta": {
   "photo": "events/PP_-_ADEMA_-_2k23/PP_ADEMA_2023-9.jpg"
+ },
+ "mosaic": {
+  "photos": [
+   [
+    "events/GALA_ST_CECILE_-_2k24/SainteCecile_2k23-161.jpg",
+    "Nuit de la Sainte-Cécile 2024"
+   ],
+   [
+    "events/GALA_ESEO_-_2k23/GalaESEO_2023-11_1_.jpg",
+    "Gala ESEO 2023"
+   ],
+   [
+    "events/MINIMOON_-_2k24/DSC03025-27.jpg",
+    "MiniMoon 2024"
+   ],
+   [
+    "events/GALA_ASAES_-_2k23/Gala_ASAES-34.jpg",
+    "Gala ASAES 2023"
+   ],
+   [
+    "events/CATHOCALYPSE_-_2k23/Cathocalypse2k23-35_1_.jpg",
+    "Cathocalypse 2023"
+   ]
+  ]
  }
 }
